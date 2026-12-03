@@ -1,0 +1,22 @@
+name: Unpack deploy zip
+on:
+  push:
+    branches: [main]
+    paths: ['tractorent-deploy.zip']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack and commit
+        run: |
+          if [ ! -f tractorent-deploy.zip ]; then echo "no zip, nothing to do"; exit 0; fi
+          unzip -o tractorent-deploy.zip
+          rm tractorent-deploy.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Unpack tractorent-deploy.zip (finished Tractorent site)" || echo "nothing to commit"
+          git push
