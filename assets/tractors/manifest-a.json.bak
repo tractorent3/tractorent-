@@ -1,0 +1,283 @@
+[
+  {
+    "model": "Steyr 6150 Profi (Stage V)",
+    "files": [
+      "steyr-6150-profi.jpg"
+    ],
+    "source_url": [
+      "https://commons.wikimedia.org/wiki/File:Steyr_6150_Profi_CVT_Agritechnica_2025_%28DSC08448%29.jpg"
+    ],
+    "license": [
+      "CC BY-SA 4.0"
+    ],
+    "verified": true,
+    "notes": "Photo unique exacte sur Commons. '6150 PROFI CVT' lisible sur le panneau du stand et '6150 PROFI' sur le capot ; tracteur rouge/blanc Steyr. Attention : version forestiere exposee a Agritechnica 2025, equipee d'une grue forestiere Kneidinger 1880 et d'un arceau de protection rouge — pas la version standard nue.",
+    "photos": [
+      {
+        "file": "steyr-6150-profi.jpg",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Steyr_6150_Profi_CVT_Agritechnica_2025_%28DSC08448%29.jpg",
+        "license": "CC BY-SA 4.0",
+        "commons_title": "File:Steyr 6150 Profi CVT Agritechnica 2025 (DSC08448).jpg",
+        "view": "3/4 avant droit, salon Agritechnica 2025, avec grue forestiere"
+      }
+    ]
+  },
+  {
+    "model": "Lamborghini Spark (125 VRT)",
+    "files": [],
+    "source_url": [],
+    "license": [],
+    "verified": false,
+    "notes": "MANQUANT. Aucune photo sur Wikimedia Commons pour le modele exact : recherches 'Lamborghini Spark 125', 'Spark 125 VRT', intitle — 0 resultat (seuls Spark 165 VRT, 230 VRT et 185.4 existent, autres modeles : non substitues). Page officielle Lamborghini Trattori 'Spark R' (115/125/135, Stage V) existe : https://www.lamborghini-tractors.com/en-eu/tractors/open-field/3863-spark-r — mais son image principale est une photo de gamme 400x263 px, designation '125' non lisible : rejetee (resolution trop faible, modele non verifiable). Piste : brochure officielle Spark R (telechargement sur le site Lamborghini) ou photo d'un concessionnaire, a verifier.",
+    "photos": []
+  },
+  {
+    "model": "Fendt 728 Vario (Gen7 Profi+)",
+    "files": [
+      "fendt-728-vario.jpg",
+      "fendt-728-vario-2.jpg",
+      "fendt-728-vario-3.jpg"
+    ],
+    "source_url": [
+      "https://commons.wikimedia.org/wiki/File:Fendt_728_Vario_Gen_7_Profi%2B_agra_2026_%28DSC1798%29.jpg",
+      "https://commons.wikimedia.org/wiki/File:Fendt_728_Vario_Gen7_Agritechnica_2023_%28DSC05086%29.jpg",
+      "https://commons.wikimedia.org/wiki/File:Fendt_728_Vario%2C_Agritechnica_2023%2C_Hanover_%28P1140873%29.jpg"
+    ],
+    "license": [
+      "CC BY-SA 4.0",
+      "CC BY-SA 4.0",
+      "CC BY-SA 4.0"
+    ],
+    "verified": true,
+    "notes": "Photo principale = le modele exact 'Gen 7 Profi+' (agra 2026), Fendt vert, 3/4 avant, tracteur seul bien cadre. Photos 2 et 3 : Agritechnica 2023, tracteur attele a une remorque Fendt Tigo (le tracteur est plus petit dans le cadre, la remorque domine).",
+    "photos": [
+      {
+        "file": "fendt-728-vario.jpg",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Fendt_728_Vario_Gen_7_Profi%2B_agra_2026_%28DSC1798%29.jpg",
+        "license": "CC BY-SA 4.0",
+        "commons_title": "File:Fendt 728 Vario Gen 7 Profi+ agra 2026 (DSC1798).jpg",
+        "view": "3/4 avant, salon agra 2026, tracteur seul"
+      },
+      {
+        "file": "fendt-728-vario-2.jpg",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Fendt_728_Vario_Gen7_Agritechnica_2023_%28DSC05086%29.jpg",
+        "license": "CC BY-SA 4.0",
+        "commons_title": "File:Fendt 728 Vario Gen7 Agritechnica 2023 (DSC05086).jpg",
+        "view": "3/4 avant, Agritechnica 2023, avec remorque Tigo"
+      },
+      {
+        "file": "fendt-728-vario-3.jpg",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Fendt_728_Vario%2C_Agritechnica_2023%2C_Hanover_%28P1140873%29.jpg",
+        "license": "CC BY-SA 4.0",
+        "commons_title": "File:Fendt 728 Vario, Agritechnica 2023, Hanover (P1140873).jpg",
+        "view": "profil, Agritechnica 2023, avec remorque Tigo"
+      }
+    ]
+  },
+  {
+    "model": "Claas Arion 570 (CMATIC CEBIS)",
+    "files": [
+      "claas-arion-570.jpg",
+      "claas-arion-570-2.jpg"
+    ],
+    "source_url": [
+      "https://www.claas.com/en-gb/press/press-releases/2025-02-11-arion-570-en-gb",
+      "https://www.claas.com/en-gb/press/press-releases/2025-02-11-arion-570-en-gb"
+    ],
+    "license": [
+      "© CLAAS — photo presse, tous droits réservés (autorisation d'usage à confirmer avant publication)",
+      "© CLAAS — photo presse, tous droits réservés (autorisation d'usage à confirmer avant publication)"
+    ],
+    "verified": true,
+    "notes": "Aucune photo sur Commons (modele nouveau, lance en fevrier 2025 : recherches 'Arion 570' / intitle = 0 resultat). Photos presse officielles CLAAS, tirees du communique de lancement du 11 fevrier 2025 — provenance verifiee, tracteur vert CLAAS serie Arion 500, 'ARION' lisible sur le toit de cabine (photo 1). ATTENTION LICENCE : ce ne sont PAS des images libres — © CLAAS, tous droits reserves. Ne pas publier sur le site sans autorisation de CLAAS (ou sans remplacer par une photo libre quand elle existera). Designation '570' non lisible sur les images (tracteur a distance / en action) : l'identification repose sur la source officielle.",
+    "photos": [
+      {
+        "file": "claas-arion-570.jpg",
+        "source_url": "https://www.claas.com/caas/v1/media/1170246/data/cde756c2955303a451c49f84ca4de3cb/landscape_ratio3x2/1249/2025-02-11-de-de-arion-570-article-2-pic.jpg",
+        "license": "© CLAAS — photo presse, tous droits réservés (autorisation d'usage à confirmer avant publication)",
+        "commons_title": null,
+        "view": "3/4 avant, au champ avec cultivateur, photo presse CLAAS article-2"
+      },
+      {
+        "file": "claas-arion-570-2.jpg",
+        "source_url": "https://www.claas.com/caas/v1/media/1170256/data/20892eab17e1556db28d5dc338ec08d2/landscape_ratio3x2/1249/2025-02-11-de-de-arion-570-article-1-pic.jpg",
+        "license": "© CLAAS — photo presse, tous droits réservés (autorisation d'usage à confirmer avant publication)",
+        "commons_title": null,
+        "view": "profil, au crépuscule avec presse/ramasseuse, photo presse CLAAS article-1"
+      }
+    ]
+  },
+  {
+    "model": "New Holland T6.180 (Auto Command)",
+    "files": [
+      "new-holland-t6-180.jpg",
+      "new-holland-t6-180-2.jpg",
+      "new-holland-t6-180-3.jpg"
+    ],
+    "source_url": [
+      "https://commons.wikimedia.org/wiki/File:New_Holland_T6.180.jpg",
+      "https://commons.wikimedia.org/wiki/File:New_Holland_T6.180_Agritechnica_2019_-_Front_and_right_side.jpg",
+      "https://commons.wikimedia.org/wiki/File:New_Holland_T6.180_Agritechnica_2025_%28DSC00717%29.jpg"
+    ],
+    "license": [
+      "CC BY-SA 4.0",
+      "CC BY-SA 4.0",
+      "CC BY-SA 4.0"
+    ],
+    "verified": true,
+    "notes": "Photo principale : 'T6.180' et 'NEW HOLLAND' lisibles sur le capot, 3/4 arriere chez un concessionnaire, tracteur bleu bien cadre. Photo 2 : Agritechnica 2019, 'T6.180 Dynamic Command' lisible sur le panneau, 3/4 avant. Photo 3 : Agritechnica 2025, plan large — le tracteur est petit dans le cadre, partiellement masque par un outil frontal et une grosse citerne rouge a gauche.",
+    "photos": [
+      {
+        "file": "new-holland-t6-180.jpg",
+        "source_url": "https://commons.wikimedia.org/wiki/File:New_Holland_T6.180.jpg",
+        "license": "CC BY-SA 4.0",
+        "commons_title": "File:New Holland T6.180.jpg",
+        "view": "3/4 arriere, concessionnaire"
+      },
+      {
+        "file": "new-holland-t6-180-2.jpg",
+        "source_url": "https://commons.wikimedia.org/wiki/File:New_Holland_T6.180_Agritechnica_2019_-_Front_and_right_side.jpg",
+        "license": "CC BY-SA 4.0",
+        "commons_title": "File:New Holland T6.180 Agritechnica 2019 - Front and right side.jpg",
+        "view": "3/4 avant, Agritechnica 2019"
+      },
+      {
+        "file": "new-holland-t6-180-3.jpg",
+        "source_url": "https://commons.wikimedia.org/wiki/File:New_Holland_T6.180_Agritechnica_2025_%28DSC00717%29.jpg",
+        "license": "CC BY-SA 4.0",
+        "commons_title": "File:New Holland T6.180 Agritechnica 2025 (DSC00717).jpg",
+        "view": "plan large, Agritechnica 2025, avec citerne et outil frontal"
+      }
+    ]
+  },
+  {
+    "model": "John Deere 6210R (Premium Edition)",
+    "files": [
+      "john-deere-6210r.jpg"
+    ],
+    "source_url": [
+      "https://commons.wikimedia.org/wiki/File:John_Deere_6210R.jpg"
+    ],
+    "license": [
+      "CC BY-SA 4.0"
+    ],
+    "verified": true,
+    "notes": "'6210R' et 'JOHN DEERE' lisibles sur le capot, vert/jaune standard, 3/4 avant. Seconde photo candidate ('John Deere 6210R im Tiefbaueinsatz') REJETEE apres verification visuelle : tracteur repeint en jaune integral (version travaux publics) — meme modele mais couleur non standard, trompeuse pour une fiche location.",
+    "photos": [
+      {
+        "file": "john-deere-6210r.jpg",
+        "source_url": "https://commons.wikimedia.org/wiki/File:John_Deere_6210R.jpg",
+        "license": "CC BY-SA 4.0",
+        "commons_title": "File:John Deere 6210R.jpg",
+        "view": "3/4 avant, en exterieur"
+      }
+    ]
+  },
+  {
+    "model": "Kubota M7-171 (Premium KVT)",
+    "files": [],
+    "source_url": [],
+    "license": [],
+    "verified": false,
+    "notes": "MANQUANT. Aucune photo sur Commons pour le modele exact : recherches 'Kubota M7-171' / 'M7-171' = 0 resultat. Commons a seulement M7-153, M7-154, M7-173 et M7-174 Premium KVT — autres modeles de la meme gamme, NON substitues (regle absolue). Modele de 2015 (serie M7-1), remplace depuis par la serie M7-2 : le site officiel Kubota ne le liste plus. Piste : photo presse d'epoque Kubota ou photo de concessionnaire, a verifier.",
+    "photos": []
+  },
+  {
+    "model": "Case IH Puma 240 (CVXDrive)",
+    "files": [
+      "case-ih-puma-240.jpg"
+    ],
+    "source_url": [
+      "https://commons.wikimedia.org/wiki/File:Case_IH_Puma_240_%2853350352302%29.jpg"
+    ],
+    "license": [
+      "CC BY-SA 2.0"
+    ],
+    "verified": true,
+    "notes": "Photo unique exacte sur Commons. '240' et 'CASE IH' lisibles sur le capot, rouge/noir, 3/4 avant, tracteur bien cadre. Contexte : photo prise pendant une manifestation d'agriculteurs en rue de ville (drapeaux, pancartes, passants) — contexte peu ideal pour une fiche location, mais modele exact et bien visible.",
+    "photos": [
+      {
+        "file": "case-ih-puma-240.jpg",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Case_IH_Puma_240_%2853350352302%29.jpg",
+        "license": "CC BY-SA 2.0",
+        "commons_title": "File:Case IH Puma 240 (53350352302).jpg",
+        "view": "3/4 avant, rue de ville pendant une manifestation"
+      }
+    ]
+  },
+  {
+    "model": "Massey Ferguson 6712S (Dyna-6)",
+    "files": [],
+    "source_url": [],
+    "license": [],
+    "verified": false,
+    "notes": "MANQUANT. Aucune photo sur Commons : recherches 'Massey Ferguson 6712S', '6712S', 'Massey Ferguson 6712' = 0 resultat (aucune photo de la serie MF 6700S sur Commons). Modele produit 2017-2021, arrete : le site officiel Massey Ferguson ne le liste plus (gamme actuelle MF 6S). Piste : brochure d'epoque MF 6700S ou photo de concessionnaire, a verifier.",
+    "photos": []
+  },
+  {
+    "model": "Deutz-Fahr 6180 TTV (Agrotron)",
+    "files": [
+      "deutz-fahr-6180-ttv.jpg",
+      "deutz-fahr-6180-ttv-2.jpg",
+      "deutz-fahr-6180-ttv-3.jpg"
+    ],
+    "source_url": [
+      "https://commons.wikimedia.org/wiki/File:Deutz-Fahr_6180_TTV_agra_2024_%28DSC02577%29.jpg",
+      "https://commons.wikimedia.org/wiki/File:Deutz-Fahr_6180_TTV_Agritechnica_2023_%28DSC04908%29.jpg",
+      "https://commons.wikimedia.org/wiki/File:Deutz-Fahr_6180_TTV_30_Jahre_Agrotron_Agritechnica_2025_%28DSC08553%29.jpg"
+    ],
+    "license": [
+      "CC BY-SA 4.0",
+      "CC BY-SA 4.0",
+      "CC BY-SA 4.0"
+    ],
+    "verified": true,
+    "notes": "Photo principale : '6180 TTV' et 'DEUTZ-FAHR' lisibles sur le capot, vert/noir, 3/4 avant en exterieur (agra 2024). Photo 2 : Agritechnica 2023, 3/4 avant propre, 'DEUTZ-FAHR' lisible. Photo 3 : Agritechnica 2025 '30 Jahre Agrotron', un panneau en verre (selfie-challenge) masque partiellement la cabine.",
+    "photos": [
+      {
+        "file": "deutz-fahr-6180-ttv.jpg",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Deutz-Fahr_6180_TTV_agra_2024_%28DSC02577%29.jpg",
+        "license": "CC BY-SA 4.0",
+        "commons_title": "File:Deutz-Fahr 6180 TTV agra 2024 (DSC02577).jpg",
+        "view": "3/4 avant, exterieur agra 2024"
+      },
+      {
+        "file": "deutz-fahr-6180-ttv-2.jpg",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Deutz-Fahr_6180_TTV_Agritechnica_2023_%28DSC04908%29.jpg",
+        "license": "CC BY-SA 4.0",
+        "commons_title": "File:Deutz-Fahr 6180 TTV Agritechnica 2023 (DSC04908).jpg",
+        "view": "3/4 avant, Agritechnica 2023"
+      },
+      {
+        "file": "deutz-fahr-6180-ttv-3.jpg",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Deutz-Fahr_6180_TTV_30_Jahre_Agrotron_Agritechnica_2025_%28DSC08553%29.jpg",
+        "license": "CC BY-SA 4.0",
+        "commons_title": "File:Deutz-Fahr 6180 TTV 30 Jahre Agrotron Agritechnica 2025 (DSC08553).jpg",
+        "view": "profil, Agritechnica 2025, panneau verre devant la cabine"
+      }
+    ]
+  },
+  {
+    "model": "Valtra T235 (Direct)",
+    "files": [
+      "valtra-t235.jpg"
+    ],
+    "source_url": [
+      "https://commons.wikimedia.org/wiki/File:Valtra_T235_agra_2024_%28DSC03917%29.jpg"
+    ],
+    "license": [
+      "CC BY-SA 4.0"
+    ],
+    "verified": true,
+    "notes": "'VALTRA' lisible sur le capot, vert, 3/4 avant avec chargeur frontal monte ; designation 'T235' non lisible sur l'image (identification par le titre exact du fichier Commons), autocollant de prix '200' sur le pare-brise. Seconde photo candidate ('Valtra T235 with Vaderstad Rapid 400C seed drill') REJETEE apres verification : le semoir rouge domine le cadre, le tracteur est petit et sombre au fond, modele non verifiable visuellement.",
+    "photos": [
+      {
+        "file": "valtra-t235.jpg",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Valtra_T235_agra_2024_%28DSC03917%29.jpg",
+        "license": "CC BY-SA 4.0",
+        "commons_title": "File:Valtra T235 agra 2024 (DSC03917).jpg",
+        "view": "3/4 avant, salon agra 2024, avec chargeur frontal"
+      }
+    ]
+  }
+]
