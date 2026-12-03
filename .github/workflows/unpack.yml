@@ -2,7 +2,10 @@ name: Unpack deploy zip
 on:
   push:
     branches: [main]
-    paths: ['tractorent-deploy.zip']
+    paths:
+      - 'tractorent-deploy.zip.00'
+      - 'tractorent-deploy.zip.01'
+      - 'tractorent-deploy.zip.02'
 permissions:
   contents: write
 jobs:
@@ -10,11 +13,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unpack and commit
+      - name: Reassemble and unpack
         run: |
-          if [ ! -f tractorent-deploy.zip ]; then echo "no zip, nothing to do"; exit 0; fi
+          if [ ! -f tractorent-deploy.zip.00 ] || [ ! -f tractorent-deploy.zip.01 ] || [ ! -f tractorent-deploy.zip.02 ]; then
+            echo "parts missing, skipping"
+            exit 0
+          fi
+          cat tractorent-deploy.zip.00 tractorent-deploy.zip.01 tractorent-deploy.zip.02 > tractorent-deploy.zip
           unzip -o tractorent-deploy.zip
-          rm tractorent-deploy.zip
+          rm tractorent-deploy.zip tractorent-deploy.zip.00 tractorent-deploy.zip.01 tractorent-deploy.zip.02
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A
