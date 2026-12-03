@@ -24,9 +24,9 @@
   "email": "admintractorent@gmail.com"
 }
 </script>
-<link rel="preconnect" href="https://ynqgxdhfxljxebxmrbbo.supabase.co" crossorigin />
+<link rel="preconnect" href="https://ayitymjheylkefblcqic.supabase.co" crossorigin />
 <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
-<link rel="dns-prefetch" href="https://ynqgxdhfxljxebxmrbbo.supabase.co" />
+<link rel="dns-prefetch" href="https://ayitymjheylkefblcqic.supabase.co" />
 <link rel="dns-prefetch" href="https://images.unsplash.com" />
 
 
@@ -1395,6 +1395,58 @@ const TRANSLATIONS = {
     "cs": "Článek na blogu",
     "hu": "Blogbejegyzés",
     "es": "Artículo del blog"
+  },
+  "blog_readMore": {
+    "en": "Read the full guide →",
+    "ru": "Читать полное руководство →",
+    "de": "Den vollständigen Guide lesen →",
+    "fr": "Lire le guide complet →",
+    "pl": "Przeczytaj pełny przewodnik →",
+    "uk": "Читати повний посібник →",
+    "it": "Leggi la guida completa →",
+    "ro": "Citește ghidul complet →",
+    "cs": "Přečíst celý průvodce →",
+    "hu": "Teljes útmutató olvasása →",
+    "es": "Leer la guía completa →"
+  },
+  "blog_close": {
+    "en": "Close",
+    "ru": "Закрыть",
+    "de": "Schließen",
+    "fr": "Fermer",
+    "pl": "Zamknij",
+    "uk": "Закрити",
+    "it": "Chiudi",
+    "ro": "Închide",
+    "cs": "Zavřít",
+    "hu": "Bezárás",
+    "es": "Cerrar"
+  },
+  "blog_faq": {
+    "en": "Frequently asked questions",
+    "ru": "Частые вопросы",
+    "de": "Häufige Fragen",
+    "fr": "Questions fréquentes",
+    "pl": "Częste pytania",
+    "uk": "Часті запитання",
+    "it": "Domande frequenti",
+    "ro": "Întrebări frecvente",
+    "cs": "Časté dotazy",
+    "hu": "Gyakori kérdések",
+    "es": "Preguntas frecuentes"
+  },
+  "blog_configureCta": {
+    "en": "Configure your rental →",
+    "ru": "Настроить аренду →",
+    "de": "Miete konfigurieren →",
+    "fr": "Configurer votre location →",
+    "pl": "Skonfiguruj wynajem →",
+    "uk": "Налаштувати оренду →",
+    "it": "Configura il noleggio →",
+    "ro": "Configurează închirierea →",
+    "cs": "Nakonfigurovat pronájem →",
+    "hu": "Bérlés beállítása →",
+    "es": "Configurar su alquiler →"
   },
   "booking_closeAria": {
     "en": "Close booking window",
@@ -4038,8 +4090,8 @@ function ChatWidget({
     }
   }, tt('chat_send')))));
 }
-const SUPABASE_URL = "https://ynqgxdhfxljxebxmrbbo.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_OV5MzVCKs7JLiabwzQ4_GA_wlJKktVx";
+const SUPABASE_URL = "https://ayitymjheylkefblcqic.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_dGB2vuzN2ho5Np9x6G_jog_tMdNBwV5";
 const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 // ===========================================================================
@@ -4376,6 +4428,7 @@ function App() {
   const [blogPosts, setBlogPosts] = React.useState([]);
   const [isBlogLoading, setIsBlogLoading] = React.useState(false);
   const [blogError, setBlogError] = React.useState(false);
+  const [openArticle, setOpenArticle] = React.useState(null);
   const defaultTractors = [{
     "id": 1,
     "name": "Steyr 6150 Profi",
@@ -4955,7 +5008,7 @@ function App() {
   const fetchBlogPosts = () => {
     setIsBlogLoading(true);
     setBlogError(false);
-    fetch('https://tractorrent.github.io/tractorrent-blog-cron/feed.json').then(res => res.ok ? res.json() : Promise.reject()).then(data => {
+    fetch('./feed.json').then(res => res.ok ? res.json() : Promise.reject()).then(data => {
       setBlogPosts(Array.isArray(data) ? data : [data]);
       setIsBlogLoading(false);
     }).catch(() => {
@@ -4967,6 +5020,14 @@ function App() {
   React.useEffect(() => {
     fetchBlogPosts();
   }, []);
+  React.useEffect(() => {
+    if (!openArticle) return;
+    const onKey = e => {
+      if (e.key === 'Escape') setOpenArticle(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [openArticle]);
   const handleInputChange = e => {
     const {
       name,
@@ -6816,11 +6877,17 @@ function App() {
       gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))',
       gap: '14px'
     }
-  }, blogPosts.map((p, i) => /*#__PURE__*/React.createElement("a", {
+  }, blogPosts.map((p, i) => /*#__PURE__*/React.createElement("div", {
     key: i,
-    href: p.url || p.link || 'https://tractorrent.github.io/tractorrent-blog-cron/',
-    target: "_blank",
-    rel: "noopener noreferrer",
+    onClick: () => setOpenArticle(p),
+    role: "button",
+    tabIndex: 0,
+    onKeyDown: e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        setOpenArticle(p);
+      }
+    },
     style: {
       backgroundColor: theme.surface,
       borderRadius: '10px',
@@ -6828,7 +6895,8 @@ function App() {
       textDecoration: 'none',
       color: '#fff',
       border: '1px solid #2a2a2a',
-      display: 'block'
+      display: 'block',
+      cursor: 'pointer'
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
@@ -6838,10 +6906,165 @@ function App() {
     }
   }, p.title || tt('blog_defaultTitle')), /*#__PURE__*/React.createElement("div", {
     style: {
+      fontSize: '11px',
+      opacity: 0.55,
+      marginBottom: '6px'
+    }
+  }, [p.category, p.date].filter(Boolean).join(' · ')), /*#__PURE__*/React.createElement("div", {
+    style: {
       fontSize: '12px',
       opacity: 0.6
     }
-  }, p.excerpt || p.description || '')))))) :
+  }, p.excerpt || p.description || ''), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: '12px',
+      fontWeight: 700,
+      color: '#4ade80',
+      marginTop: '10px'
+    }
+  }, tt('blog_readMore')))))), openArticle && /*#__PURE__*/React.createElement("div", {
+    onClick: () => setOpenArticle(null),
+    role: "dialog",
+    "aria-modal": "true",
+    "aria-label": openArticle.title || tt('blog_defaultTitle'),
+    style: {
+      position: 'fixed',
+      inset: 0,
+      backgroundColor: 'rgba(0,0,0,0.94)',
+      zIndex: 2000,
+      overflowY: 'auto',
+      padding: '20px',
+      animationDuration: '0ms'
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    onClick: e => {
+      e.stopPropagation();
+      setOpenArticle(null);
+    },
+    role: "button",
+    tabIndex: 0,
+    "aria-label": tt('blog_close'),
+    style: {
+      position: 'fixed',
+      top: '18px',
+      right: '20px',
+      color: '#fff',
+      fontSize: '28px',
+      cursor: 'pointer',
+      lineHeight: 1,
+      zIndex: 2001
+    }
+  }, "✕"), /*#__PURE__*/React.createElement("div", {
+    onClick: e => e.stopPropagation(),
+    style: {
+      backgroundColor: theme.surface,
+      borderRadius: '12px',
+      border: '1px solid #2a2a2a',
+      maxWidth: '760px',
+      margin: '40px auto',
+      padding: '28px 24px 32px',
+      color: '#fff'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: '12px',
+      opacity: 0.6,
+      marginBottom: '10px'
+    }
+  }, [openArticle.category, openArticle.date].filter(Boolean).join(' · ')), /*#__PURE__*/React.createElement("h1", {
+    style: {
+      fontSize: '24px',
+      lineHeight: 1.3,
+      margin: '0 0 12px',
+      color: '#fff'
+    }
+  }, openArticle.title || tt('blog_defaultTitle')), /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontSize: '15px',
+      lineHeight: 1.65,
+      opacity: 0.9,
+      margin: '0 0 18px',
+      fontStyle: 'italic'
+    }
+  }, openArticle.description || openArticle.excerpt || ''), (openArticle.body || []).map((b, bi) => b.h2 ? /*#__PURE__*/React.createElement("h2", {
+    key: bi,
+    style: {
+      fontSize: '18px',
+      margin: '26px 0 10px',
+      color: '#fff'
+    }
+  }, b.h2) : b.ul ? /*#__PURE__*/React.createElement("ul", {
+    key: bi,
+    style: {
+      fontSize: '14px',
+      lineHeight: 1.65,
+      opacity: 0.92,
+      paddingLeft: '20px',
+      margin: '0 0 12px'
+    }
+  }, b.ul.map((li, lii) => /*#__PURE__*/React.createElement("li", {
+    key: lii,
+    style: {
+      marginBottom: '6px'
+    }
+  }, li))) : /*#__PURE__*/React.createElement("p", {
+    key: bi,
+    style: {
+      fontSize: '14px',
+      lineHeight: 1.65,
+      opacity: 0.92,
+      margin: '0 0 12px'
+    }
+  }, b.p || '')), openArticle.faq && openArticle.faq.length ? /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: '28px',
+      borderTop: '1px solid #2a2a2a',
+      paddingTop: '18px'
+    }
+  }, /*#__PURE__*/React.createElement("h2", {
+    style: {
+      fontSize: '18px',
+      margin: '0 0 14px',
+      color: '#fff'
+    }
+  }, tt('blog_faq')), openArticle.faq.map((f, fi) => /*#__PURE__*/React.createElement("div", {
+    key: fi,
+    style: {
+      marginBottom: '14px'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontWeight: 700,
+      fontSize: '14px',
+      marginBottom: '4px'
+    }
+  }, f.q), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: '14px',
+      lineHeight: 1.65,
+      opacity: 0.85
+    }
+  }, f.a)))) : null, /*#__PURE__*/React.createElement("button", {
+    onClick: () => {
+      setOpenArticle(null);
+      const el = document.getElementById('configurateur');
+      if (el) el.scrollIntoView({
+        behavior: 'smooth'
+      });
+    },
+    style: {
+      marginTop: '26px',
+      backgroundColor: '#1b9842',
+      color: '#fff',
+      border: 'none',
+      borderRadius: '10px',
+      padding: '14px 22px',
+      fontSize: '15px',
+      fontWeight: 700,
+      cursor: 'pointer',
+      width: '100%'
+    }
+  }, tt('blog_configureCta'))))) :
   /*#__PURE__*/
   /* ============================= PANNEAU ADMIN ============================= */
   React.createElement("div", {
