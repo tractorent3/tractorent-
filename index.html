@@ -5414,35 +5414,16 @@ function App() {
     }).catch(() => null);
   };
 
-  // Empêche deux clients de réserver le même tracteur sur des dates qui se chevauchent.
-  // S'appuie sur la vue publique "reservation_availability" (voir instructions SQL) qui n'expose
-  // que tractor_name / start_date / duration / status — jamais les coordonnées des clients.
+  // Règle de So (9 déc. 2026) : un tracteur n'est JAMAIS indisponible.
+  // Il y a plusieurs exemplaires de chaque modèle en flotte : même si 1 000 clients
+  // choisissent les mêmes dates, la réponse est toujours « disponible ». La demande
+  // est toujours enregistrée et l'admin attribue ensuite les unités. On ne bloque
+  // donc jamais une demande pour chevauchement de dates.
   const checkAvailabilityConflict = (tractorName, startDate, days) => {
-    const reqStart = new Date(startDate);
-    const reqEnd = new Date(reqStart);
-    reqEnd.setDate(reqEnd.getDate() + days - 1);
-    return supabase.from('reservation_availability').select('start_date,duration,status').eq('tractor_name', tractorName).then(({
-      data,
-      error
-    }) => {
-      if (error || !data) return {
-        conflict: false,
-        verified: false
-      }; // vue absente ou inaccessible → on ne bloque pas (l'admin confirmera manuellement), mais on le signale à l'étape 1
-      return {
-        conflict: data.some(r => {
-          if ((r.status || '').includes('Annulée')) return false;
-          const exStart = new Date(r.start_date);
-          const exEnd = new Date(exStart);
-          exEnd.setDate(exEnd.getDate() + (parseInt(r.duration, 10) || 1) - 1);
-          return reqStart <= exEnd && exStart <= reqEnd;
-        }),
-        verified: true
-      };
-    }).catch(() => ({
+    return Promise.resolve({
       conflict: false,
-      verified: false
-    }));
+      verified: true
+    });
   };
   const cancelReservationAdmin = id => {
     // Une réservation payée ne peut pas être annulée (décision du 3 déc. 2026) :
