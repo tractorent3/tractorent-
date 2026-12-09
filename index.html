@@ -5132,8 +5132,8 @@ function App() {
   };
   const finalizeBooking = daysNum => {
     const totalPrice = calculateTotal();
-    const durationLabel = daysNum + ' jour(s)' + (bookingData.durationUnit === 'months' ? ' (' + bookingData.days + ' mois)' : bookingData.durationUnit === 'weeks' ? ' (' + bookingData.days + ' semaine(s))' : '');
-    const messageToAdmin = 'Bonjour, je sollicite une réservation pour le tracteur ' + selectedTractor.name + ' (Modèle : ' + selectedTractor.model + '). Période : ' + durationLabel + ' à partir du ' + bookingData.startDate + '. Montant : ' + totalPrice + ' €. Veuillez communiquer l\u2019IBAN pour paiement. Nom : ' + bookingData.name + ', Email : ' + bookingData.email + ', Téléphone : ' + bookingData.phone + '.';
+    const durationLabel = daysNum + ' day(s)' + (bookingData.durationUnit === 'months' ? ' (' + bookingData.days + ' month(s))' : bookingData.durationUnit === 'weeks' ? ' (' + bookingData.days + ' week(s))' : '');
+    const messageToAdmin = 'Hello, I would like to book the tractor ' + selectedTractor.name + ' (Model: ' + selectedTractor.model + '). Period: ' + durationLabel + ' from ' + bookingData.startDate + '. Amount: ' + totalPrice + ' €. Please send the IBAN for payment. Name: ' + bookingData.name + ', Email: ' + bookingData.email + ', Phone: ' + bookingData.phone + '.';
     const resData = {
       tractorName: selectedTractor.name,
       model: selectedTractor.model,
@@ -5154,6 +5154,9 @@ function App() {
         from_name: bookingData.name,
         from_email: bookingData.email,
         message: messageToAdmin,
+        name: bookingData.name,
+        email: bookingData.email,
+        time: new Date().toLocaleString('en-GB'),
         phone: bookingData.phone,
         tractor_name: selectedTractor.name
       }).then(() => {
@@ -5179,7 +5182,7 @@ function App() {
       setMessage(id ? tt('success_demoMode_tpl', { id: id }) : tt('warn_notRecorded'));
       setTimeout(() => setMessage(''), 7000);
     });
-    const mailtoLink = 'mailto:' + settings.adminEmail + '?subject=' + encodeURIComponent('Demande de réservation — ' + selectedTractor.name) + '&body=' + encodeURIComponent(messageToAdmin);
+    const mailtoLink = 'mailto:' + settings.adminEmail + '?subject=' + encodeURIComponent('Booking request — ' + selectedTractor.name) + '&body=' + encodeURIComponent(messageToAdmin);
     window.open(mailtoLink, '_blank');
   };
   // Convertit la saisie (jours OU mois) en un nombre de jours réel utilisé pour le prix,
@@ -5240,14 +5243,14 @@ function App() {
   };
   const submitOfferRequest = (startDate, daysNum) => {
     const optNames = {
-      guidance: 'Guidage GPS',
-      rtk: 'Direction RTK',
-      frontPto: 'Prise de force avant',
-      frontHitch: 'Relevage avant'
+      guidance: 'GPS guidance',
+      rtk: 'RTK steering',
+      frontPto: 'Front PTO',
+      frontHitch: 'Front hitch'
     };
     const opts = Object.keys(cfgOptions).filter(k => cfgOptions[k]).map(k => optNames[k]).join(', ') || 'Aucun';
-    const priceText = cfgHasPrice ? cfgTotal + ' € (' + cfgMonthly + ' €/mois, ' + cfgHourly.toFixed(2) + ' €/h)' : 'prix sur demande';
-    const messageToAdmin = 'Bonjour, je sollicite une offre de location pour le tracteur ' + cfgTractor.name + ' (Modèle : ' + cfgTractor.model + '). Période : ' + cfgMonths + ' mois à partir du ' + startDate + '. Heures d\u2019utilisation : ' + cfgHours + ' h. Franchise souhaitée : ' + cfgDeductible + ' €. Équipements : ' + opts + '. Prix estimé : ' + priceText + '. Nom : ' + cfgContact.name + ', Email : ' + cfgContact.email + ', Téléphone : ' + cfgContact.phone + '.';
+    const priceText = cfgHasPrice ? cfgTotal + ' € (' + cfgMonthly + ' €/month, ' + cfgHourly.toFixed(2) + ' €/h)' : 'price on request';
+    const messageToAdmin = 'Hello, I would like a rental quote for the tractor ' + cfgTractor.name + ' (Model: ' + cfgTractor.model + '). Period: ' + cfgMonths + ' month(s) from ' + startDate + '. Hours of use: ' + cfgHours + ' h. Desired deductible: ' + cfgDeductible + ' €. Equipment: ' + opts + '. Estimated price: ' + priceText + '. Name: ' + cfgContact.name + ', Email: ' + cfgContact.email + ', Phone: ' + cfgContact.phone + '.';
     const resData = {
       tractorName: cfgTractor.name,
       model: cfgTractor.model,
@@ -5268,6 +5271,9 @@ function App() {
         from_name: cfgContact.name,
         from_email: cfgContact.email,
         message: messageToAdmin,
+        name: cfgContact.name,
+        email: cfgContact.email,
+        time: new Date().toLocaleString('en-GB'),
         phone: cfgContact.phone,
         tractor_name: cfgTractor.name
       }).then(() => {
@@ -5296,7 +5302,7 @@ function App() {
       }) : tt('warn_notRecorded'));
       setTimeout(() => setMessage(''), 7000);
     });
-    const mailtoLink = 'mailto:' + settings.adminEmail + '?subject=' + encodeURIComponent('Demande de location — ' + cfgTractor.name) + '&body=' + encodeURIComponent(messageToAdmin);
+    const mailtoLink = 'mailto:' + settings.adminEmail + '?subject=' + encodeURIComponent('Rental request — ' + cfgTractor.name) + '&body=' + encodeURIComponent(messageToAdmin);
     window.open(mailtoLink, '_blank');
   };
   const submitOffer = e => {
