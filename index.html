@@ -4187,9 +4187,9 @@ function App() {
   };
   const getTractorHp = specs => {
     if (!specs) return null;
-    const line = specs.find(s => s.indexOf('Puissance') === 0);
+    const line = specs.find(s => s.indexOf('Puissance') === 0 || s.indexOf('Power') === 0);
     if (!line) return null;
-    const m = line.match(/(\d+)\s*ch/);
+    const m = line.match(/(\d+)\s*(?:ch|hp)/);
     return m ? m[1] : null;
   };
   const translatedDescription = t => {
@@ -4440,400 +4440,444 @@ function App() {
   const [isBlogLoading, setIsBlogLoading] = React.useState(false);
   const [blogError, setBlogError] = React.useState(false);
   const [openArticle, setOpenArticle] = React.useState(null);
-  const defaultTractors = [{
-    "id": 1,
-    "name": "Steyr 6150 Profi",
-    "model": "Stage V",
-    "pricePerDay": 250,
-    "category": "Premium",
-    "description": "Steyr 6150 Profi (Stage V) — tracteur premium de 145 ch (175 ch en pointe avec boost). Moteur 6 cylindres common-rail de 6,7 L développant jusqu'à 740 Nm de couple, conforme à la norme Stage V / Tier 5. Transmission à variation continue avec mode Eco à 50 km/h. Cabine surélevée à toit panoramique, climatisation, suspension mécanique de cabine et siège à suspension pneumatique Grammer Dual Motion pour un confort optimal sur de longues journées de travail. Équipé en série d'un attelage 3 points arrière automatique, d'une prise de force à 3 régimes (540/540E/1000 tr/min), d'un essieu avant suspendu et freiné, d'un joystick électronique et de 4 distributeurs électriques configurables. Entretenu et contrôlé avant chaque location, prêt pour les travaux de labour, transport et traction agricole les plus exigeants.",
-    "specs": ["Puissance : 145 ch (175 ch avec boost)", "Année : 2026", "Heures d'utilisation : 140 h", "Numéro interne : 68972", "État général : Très bon (Classe 1)", "Moteur : 6 cylindres common-rail", "Cylindrée : 6,7 L", "Couple maximal : 740 Nm", "Norme d'émission : Stage V / Tier 5", "Transmission : Transmission à variation continue (CVT), mode Eco 50 km/h", "Vitesse maximale : 50 km/h", "Vitesse de prise de force (tr/min) : 540/540E/1000", "Traction : 4 roues motrices", "Poids à vide (kg) : 6 890", "Poids total autorisé en charge (kg) : 10 500", "Charge utile : 3 610 kg", "Pneu avant : 540/65R28", "Pneu arrière : 650/65R38", "Profondeur pneu avant (%) : 100", "Profondeur pneu arrière (%) : 100", "Distributeurs électriques : 4", "Attelage 3 points arrière : automatique, catégorie 3.5", "Direction : volant réglable et colonne de direction télescopique", "Joystick : électronique (3 boutons)", "Cabine : cabine surélevée à toit panoramique, climatisation manuelle, suspension mécanique, siège Grammer Dual Motion à suspension pneumatique", "Freinage : freins à disques refroidis à l'huile, essieu avant suspendu et freiné, système pneumatique de freinage remorque à deux lignes", "ISOBUS : de série", "Éclairage de travail avant : 8", "Éclairage de travail arrière : 8", "Suralimentation : turbo avec intercooler"],
-    "images": ["assets/tractors/steyr-6150-profi.jpg", "assets/tractors/steyr-6150-profi-2.jpg", "assets/tractors/steyr-6150-profi-3.jpg", "assets/tractors/steyr-6150-profi-4.jpg", "assets/tractors/steyr-6150-profi-5.jpg", "assets/tractors/steyr-6150-profi-6.jpg", "assets/tractors/steyr-6150-profi-7.jpg", "assets/tractors/steyr-6150-profi-8.jpg", "assets/tractors/steyr-6150-profi-9.jpg", "assets/tractors/steyr-6150-profi-10.jpg"]
-  }, {
-    "id": 2,
-    "name": "Lamborghini Spark",
-    "model": "125 VRT",
-    "pricePerDay": 315,
-    "category": "Premium",
-    "description": "Lamborghini Spark (125 VRT) — tracteur premium de 125 ch, motorisation deutz. Entretenu et contrôlé avant chaque location, disponible avec attelage 3 points arrière et prise de force, idéal pour les travaux de labour, transport et traction agricole.",
-    "specs": ["Puissance : 125 ch", "Année : 2022", "Heures d'utilisation : 850 h", "Poids à vide (kg) : 4 800 - 5 500", "Moteur : 4 cylindres, motorisation Deutz", "Transmission : Transmission à variation continue (VRT)", "Attelage 3 points arrière + prise de force", "Cabine climatisée avec suspension"],
-    "images": ["assets/tractors/lamborghini-spark-125-1.jpg", "assets/tractors/lamborghini-spark-125-2.jpg", "assets/tractors/lamborghini-spark-125-3.jpg", "assets/tractors/lamborghini-spark-125-4.jpg", "assets/tractors/lamborghini-spark-125-5.jpg", "assets/tractors/lamborghini-spark-125-6.jpg", "assets/tractors/lamborghini-spark-125-7.jpg", "assets/tractors/lamborghini-spark-125-8.jpg", "assets/tractors/lamborghini-spark-125-9.jpg", "assets/tractors/lamborghini-spark-125-10.jpg", "assets/tractors/lamborghini-spark-125-11.jpg", "assets/tractors/lamborghini-spark-125-12.jpg", "assets/tractors/lamborghini-spark-125-13.jpg"]
-  }, {
-    "id": 3,
-    "name": "Fendt 728 Vario",
-    "model": "Gen7 Profi+",
-    "pricePerDay": 380,
-    "category": "Premium",
-    "description": "Fendt 728 Vario (Gen7 Profi+) — tracteur premium de 279 ch, moteur deutz tcd 7.8l. Entretenu et contrôlé avant chaque location, disponible avec attelage 3 points arrière et prise de force, idéal pour les travaux de labour, transport et traction agricole.",
-    "specs": ["Puissance : 279 ch (300 ch avec boost)", "Année : 2022", "Heures d'utilisation : 1 100 h", "Poids à vide (kg) : 8 800 - 10 200", "Moteur : 6 cylindres, moteur Deutz TCD 7.8L", "Transmission : Transmission à variation continue Vario", "Attelage 3 points arrière + prise de force", "Cabine climatisée avec suspension"],
-    "images": ["assets/tractors/fendt-728-vario.jpg", "assets/tractors/fendt-728-vario-2.jpg", "assets/tractors/fendt-728-vario-3.jpg", "assets/tractors/fendt-728-vario-4.jpg", "assets/tractors/fendt-728-vario-5.jpg", "assets/tractors/fendt-728-vario-6.jpg", "assets/tractors/fendt-728-vario-7.jpg", "assets/tractors/fendt-728-vario-8.jpg", "assets/tractors/fendt-728-vario-9.jpg", "assets/tractors/fendt-728-vario-10.jpg"]
-  }, {
-    "id": 4,
-    "name": "Claas Arion 570",
-    "model": "CMATIC CEBIS",
-    "pricePerDay": 215,
-    "category": "Standard",
-    "description": "Claas Arion 570 (CMATIC CEBIS) — tracteur standard de 165 ch, cabine cebis. Entretenu et contrôlé avant chaque location, disponible avec attelage 3 points arrière et prise de force, idéal pour les travaux de labour, transport et traction agricole.",
-    "specs": ["Puissance : 165 ch (197 ch avec boost)", "Année : 2023", "Heures d'utilisation : 1 350 h", "Poids à vide (kg) : 6 000 - 6 800", "Moteur : 6 cylindres, cabine CEBIS", "Transmission : Transmission à variation continue CMATIC", "Attelage 3 points arrière + prise de force", "Cabine climatisée avec suspension"],
-    "images": ["assets/tractors/claas-arion-570.jpg", "assets/tractors/claas-arion-570-2.jpg", "assets/tractors/claas-arion-570-3.jpg"]
-  }, {
-    "id": 5,
-    "name": "New Holland T6.180",
-    "model": "Auto Command",
-    "pricePerDay": 170,
-    "category": "Standard",
-    "description": "New Holland T6.180 (Auto Command) — tracteur standard de 145 ch, moteur fpt. Entretenu et contrôlé avant chaque location, disponible avec attelage 3 points arrière et prise de force, idéal pour les travaux de labour, transport et traction agricole.",
-    "specs": ["Puissance : 145 ch (175 ch avec boost)", "Année : 2023", "Heures d'utilisation : 1 580 h", "Poids à vide (kg) : 6 000 - 6 800", "Moteur : 6 cylindres, moteur FPT", "Transmission : Transmission à variation continue Auto Command", "Attelage 3 points arrière + prise de force", "Cabine climatisée avec suspension"],
-    "images": ["assets/tractors/new-holland-t6-180.jpg", "assets/tractors/new-holland-t6-180-2.jpg", "assets/tractors/new-holland-t6-180-3.jpg", "assets/tractors/new-holland-t6-180-4.jpg", "assets/tractors/new-holland-t6-180-5.jpg", "assets/tractors/new-holland-t6-180-6.jpg", "assets/tractors/new-holland-t6-180-7.jpg", "assets/tractors/new-holland-t6-180-8.jpg", "assets/tractors/new-holland-t6-180-9.jpg", "assets/tractors/new-holland-t6-180-10.jpg"]
-  }, {
-    "id": 6,
-    "name": "John Deere 6210R",
-    "model": "Premium Edition",
-    "pricePerDay": 350,
-    "category": "Premium",
-    "description": "John Deere 6210R (Premium Edition) — tracteur premium de 210 ch, motorisation john deere powertech. Entretenu et contrôlé avant chaque location, disponible avec attelage 3 points arrière et prise de force, idéal pour les travaux de labour, transport et traction agricole.",
-    "specs": ["Puissance : 210 ch (235 ch avec boost)", "Année : 2024", "Heures d'utilisation : 1 920 h", "Poids à vide (kg) : 7 200 - 8 200", "Moteur : 6 cylindres, motorisation John Deere PowerTech", "Transmission : Transmission PowrQuad Plus / IVT en option", "Attelage 3 points arrière + prise de force", "Cabine climatisée avec suspension"],
-    "images": ["assets/tractors/john-deere-6210r.jpg", "assets/tractors/john-deere-6210r-2.jpg", "assets/tractors/john-deere-6210r-3.jpg", "assets/tractors/john-deere-6210r-4.jpg", "assets/tractors/john-deere-6210r-5.jpg", "assets/tractors/john-deere-6210r-6.jpg", "assets/tractors/john-deere-6210r-7.jpg", "assets/tractors/john-deere-6210r-8.jpg", "assets/tractors/john-deere-6210r-9.jpg", "assets/tractors/john-deere-6210r-10.jpg"]
-  }, {
-    "id": 7,
-    "name": "Kubota M7-171",
-    "model": "Premium KVT",
-    "pricePerDay": 145,
-    "category": "Standard",
-    "description": "Kubota M7-171 (Premium KVT) — tracteur standard de 170 ch, moteur kubota v6108. Entretenu et contrôlé avant chaque location, disponible avec attelage 3 points arrière et prise de force, idéal pour les travaux de labour, transport et traction agricole.",
-    "specs": ["Puissance : 170 ch", "Année : 2021", "Heures d'utilisation : 2 150 h", "Poids à vide (kg) : 6 000 - 6 800", "Moteur : 6 cylindres, moteur Kubota V6108", "Transmission : Transmission à variation continue KVT", "Attelage 3 points arrière + prise de force", "Cabine climatisée avec suspension"],
-    "images": ["assets/tractors/kubota-m7-171-1.jpg", "assets/tractors/kubota-m7-171-2.jpg", "assets/tractors/kubota-m7-171-3.jpg", "assets/tractors/kubota-m7-171-4.jpg", "assets/tractors/kubota-m7-171-5.jpg", "assets/tractors/kubota-m7-171-6.jpg", "assets/tractors/kubota-m7-171-7.jpg", "assets/tractors/kubota-m7-171-8.jpg", "assets/tractors/kubota-m7-171-9.jpg", "assets/tractors/kubota-m7-171-10.jpg"]
-  }, {
-    "id": 8,
-    "name": "Case IH Puma 240",
-    "model": "CVXDrive",
-    "pricePerDay": 280,
-    "category": "Premium",
-    "description": "Case IH Puma 240 (CVXDrive) — tracteur premium de 240 ch, motorisation fpt. Entretenu et contrôlé avant chaque location, disponible avec attelage 3 points arrière et prise de force, idéal pour les travaux de labour, transport et traction agricole.",
-    "specs": ["Puissance : 240 ch (270 ch avec boost)", "Année : 2022", "Heures d'utilisation : 480 h", "Poids à vide (kg) : 8 800 - 10 200", "Moteur : 6 cylindres, motorisation FPT", "Transmission : Transmission à variation continue CVXDrive", "Attelage 3 points arrière + prise de force", "Cabine climatisée avec suspension"],
-    "images": ["assets/tractors/case-ih-puma-240.jpg", "assets/tractors/case-ih-puma-240-2.jpg", "assets/tractors/case-ih-puma-240-3.jpg", "assets/tractors/case-ih-puma-240-4.jpg", "assets/tractors/case-ih-puma-240-5.jpg", "assets/tractors/case-ih-puma-240-6.jpg", "assets/tractors/case-ih-puma-240-7.jpg", "assets/tractors/case-ih-puma-240-8.jpg", "assets/tractors/case-ih-puma-240-9.jpg", "assets/tractors/case-ih-puma-240-10.jpg", "assets/tractors/case-ih-puma-240-11.jpg"]
-  }, {
-    "id": 9,
-    "name": "Massey Ferguson 6712S",
-    "model": "Dyna-6",
-    "pricePerDay": 190,
-    "category": "Standard",
-    "description": "Massey Ferguson 6712S (Dyna-6) — tracteur standard de 120 ch, motorisation agco power. Entretenu et contrôlé avant chaque location, disponible avec attelage 3 points arrière et prise de force, idéal pour les travaux de labour, transport et traction agricole.",
-    "specs": ["Puissance : 120 ch", "Année : 2022", "Heures d'utilisation : 940 h", "Poids à vide (kg) : 4 800 - 5 500", "Moteur : 4 cylindres, motorisation AGCO Power", "Transmission : Boîte powershift Dyna-6 (6 rapports x 4 gammes)", "Attelage 3 points arrière + prise de force", "Cabine climatisée avec suspension"],
-    "images": ["assets/tractors/massey-ferguson-6712s.jpg", "assets/tractors/massey-ferguson-6712s-2.jpg", "assets/tractors/massey-ferguson-6712s-3.jpg", "assets/tractors/massey-ferguson-6712s-4.jpg", "assets/tractors/massey-ferguson-6712s-5.jpg", "assets/tractors/massey-ferguson-6712s-6.jpg", "assets/tractors/massey-ferguson-6712s-7.jpg", "assets/tractors/massey-ferguson-6712s-8.jpg", "assets/tractors/massey-ferguson-6712s-9.jpg", "assets/tractors/massey-ferguson-6712s-10.jpg"]
-  }, {
-    "id": 10,
-    "name": "Deutz-Fahr 6180 TTV",
-    "model": "Agrotron",
-    "pricePerDay": 205,
-    "category": "Standard",
-    "description": "Deutz-Fahr 6180 TTV (Agrotron) — tracteur standard de 180 ch, moteur deutz tcd. Entretenu et contrôlé avant chaque location, disponible avec attelage 3 points arrière et prise de force, idéal pour les travaux de labour, transport et traction agricole.",
-    "specs": ["Puissance : 180 ch", "Année : 2023", "Heures d'utilisation : 1 260 h", "Poids à vide (kg) : 7 200 - 8 200", "Moteur : 6 cylindres, moteur Deutz TCD", "Transmission : Transmission à variation continue TTV", "Attelage 3 points arrière + prise de force", "Cabine climatisée avec suspension"],
-    "images": ["assets/tractors/deutz-fahr-6180-ttv.jpg", "assets/tractors/deutz-fahr-6180-ttv-2.jpg", "assets/tractors/deutz-fahr-6180-ttv-3.jpg", "assets/tractors/deutz-fahr-6180-ttv-4.jpg", "assets/tractors/deutz-fahr-6180-ttv-5.jpg", "assets/tractors/deutz-fahr-6180-ttv-6.jpg", "assets/tractors/deutz-fahr-6180-ttv-7.jpg", "assets/tractors/deutz-fahr-6180-ttv-8.jpg", "assets/tractors/deutz-fahr-6180-ttv-9.jpg", "assets/tractors/deutz-fahr-6180-ttv-10.jpg", "assets/tractors/deutz-fahr-6180-ttv-11.jpg", "assets/tractors/deutz-fahr-6180-ttv-12.jpg"]
-  }, {
-    "id": 11,
-    "name": "Valtra T235",
-    "model": "Direct",
-    "pricePerDay": 325,
-    "category": "Premium",
-    "description": "Valtra T235 (Direct) — tracteur premium de 235 ch, motorisation agco power. Entretenu et contrôlé avant chaque location, disponible avec attelage 3 points arrière et prise de force, idéal pour les travaux de labour, transport et traction agricole.",
-    "specs": ["Puissance : 235 ch", "Année : 2023", "Heures d'utilisation : 620 h", "Poids à vide (kg) : 8 800 - 10 200", "Moteur : 6 cylindres, motorisation AGCO Power", "Transmission : Transmission à variation continue Direct", "Attelage 3 points arrière + prise de force", "Cabine climatisée avec suspension"],
-    "images": ["assets/tractors/valtra-t235.jpg", "assets/tractors/valtra-t235-2.jpg", "assets/tractors/valtra-t235-3.jpg", "assets/tractors/valtra-t235-4.jpg", "assets/tractors/valtra-t235-5.jpg", "assets/tractors/valtra-t235-6.jpg", "assets/tractors/valtra-t235-7.jpg", "assets/tractors/valtra-t235-8.jpg", "assets/tractors/valtra-t235-9.jpg", "assets/tractors/valtra-t235-10.jpg"]
-  }, {
-    "id": 12,
-    "name": "Same Explorer3",
-    "model": "90 CVT",
-    "pricePerDay": 135,
-    "category": "Standard",
-    "description": "Same Explorer3 (90 CVT) — tracteur standard de 90 ch, moteur farmotion. Entretenu et contrôlé avant chaque location, disponible avec attelage 3 points arrière et prise de force, idéal pour les travaux de labour, transport et traction agricole.",
-    "specs": ["Puissance : 90 ch", "Année : 2024", "Heures d'utilisation : 850 h", "Poids à vide (kg) : 3 800 - 4 300", "Moteur : 4 cylindres, moteur FARMotion", "Transmission : Transmission à variation continue CVT", "Attelage 3 points arrière + prise de force", "Cabine climatisée avec suspension"],
-    "images": ["https://images.unsplash.com/photo-1684677806708-f528f4950ad4?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1761839257961-4dce65b72d99?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1695999939271-8e2ab5018b6a?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1719254500669-2bc432c43933?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1568680870491-590cd4e224ab?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80"]
-  }, {
-    "id": 13,
-    "name": "Zetor Forterra 150",
-    "model": "HD",
-    "pricePerDay": 160,
-    "category": "Standard",
-    "description": "Zetor Forterra 150 (HD) — tracteur standard de 150 ch, motorisation zetor. Entretenu et contrôlé avant chaque location, disponible avec attelage 3 points arrière et prise de force, idéal pour les travaux de labour, transport et traction agricole.",
-    "specs": ["Puissance : 150 ch", "Année : 2021", "Heures d'utilisation : 1 100 h", "Poids à vide (kg) : 6 000 - 6 800", "Moteur : 6 cylindres, motorisation Zetor", "Transmission : Boîte mécanique HTS 30x30", "Attelage 3 points arrière + prise de force", "Cabine climatisée avec suspension"],
-    "images": ["assets/tractors/zetor-forterra-150.jpg", "assets/tractors/zetor-forterra-150-2.jpg", "assets/tractors/zetor-forterra-150-3.jpg", "assets/tractors/zetor-forterra-150-4.jpg", "assets/tractors/zetor-forterra-150-5.jpg", "assets/tractors/zetor-forterra-150-6.jpg", "assets/tractors/zetor-forterra-150-7.jpg", "assets/tractors/zetor-forterra-150-8.jpg", "assets/tractors/zetor-forterra-150-9.jpg", "assets/tractors/zetor-forterra-150-10.jpg", "assets/tractors/zetor-forterra-150-11.jpg"]
-  }, {
-    "id": 14,
-    "name": "John Deere 8R 410",
-    "model": "Command Pro",
-    "pricePerDay": 430,
-    "category": "Premium",
-    "description": "John Deere 8R 410 (Command Pro) — tracteur premium de 410 ch, motorisation john deere powertech pss. Entretenu et contrôlé avant chaque location, disponible avec attelage 3 points arrière et prise de force, idéal pour les travaux de labour, transport et traction agricole.",
-    "specs": ["Puissance : 410 ch", "Année : 2022", "Heures d'utilisation : 1 350 h", "Poids à vide (kg) : 11 500 - 13 000", "Moteur : 6 cylindres, motorisation John Deere PowerTech PSS", "Transmission : Transmission CommandPRO 10 rapports (e23 en option)", "Attelage 3 points arrière + prise de force", "Cabine climatisée avec suspension"],
-    "images": ["assets/tractors/john-deere-8r-410.jpg", "assets/tractors/john-deere-8r-410-2.jpg", "assets/tractors/john-deere-8r-410-3.jpg", "assets/tractors/john-deere-8r-410-4.jpg", "assets/tractors/john-deere-8r-410-5.jpg"]
-  }, {
-    "id": 15,
-    "name": "New Holland T5.90S",
-    "model": "~90 ch",
-    "pricePerDay": 95,
-    "category": "Standard",
-    "description": "New Holland T5.90S (~90 ch) — tracteur standard de 90 ch, moteur fpt. Entretenu et contrôlé avant chaque location, disponible avec attelage 3 points arrière et prise de force, idéal pour les travaux de labour, transport et traction agricole.",
-    "specs": ["Puissance : 90 ch", "Année : 2022", "Heures d'utilisation : 1 580 h", "Poids à vide (kg) : 3 800 - 4 300", "Moteur : 4 cylindres, moteur FPT", "Transmission : Boîte mécanique 12x12 synchronisée", "Attelage 3 points arrière + prise de force", "Cabine climatisée avec suspension"],
-    "images": ["assets/tractors/new-holland-t5-90s.jpg", "assets/tractors/new-holland-t5-90s-2.jpg"]
-  }, {
-    "id": 16,
-    "name": "John Deere 6M 155",
-    "model": "~155 ch",
-    "pricePerDay": 195,
-    "category": "Standard",
-    "description": "John Deere 6M 155 (~155 ch) — tracteur standard de 155 ch, motorisation john deere powertech. Entretenu et contrôlé avant chaque location, disponible avec attelage 3 points arrière et prise de force, idéal pour les travaux de labour, transport et traction agricole.",
-    "specs": ["Puissance : 155 ch", "Année : 2023", "Heures d'utilisation : 1 920 h", "Poids à vide (kg) : 6 000 - 6 800", "Moteur : 6 cylindres, motorisation John Deere PowerTech", "Transmission : Boîte PowrQuad Plus 24x24", "Attelage 3 points arrière + prise de force", "Cabine climatisée avec suspension"],
-    "images": ["https://images.unsplash.com/photo-1684677806708-f528f4950ad4?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1761839257961-4dce65b72d99?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1695999939271-8e2ab5018b6a?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1719254500669-2bc432c43933?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80"]
-  }, {
-    "id": 17,
-    "name": "John Deere 6M 145",
-    "model": "~145 ch",
-    "pricePerDay": 185,
-    "category": "Standard",
-    "description": "John Deere 6M 145 (~145 ch) — tracteur standard de 145 ch, motorisation john deere powertech. Entretenu et contrôlé avant chaque location, disponible avec attelage 3 points arrière et prise de force, idéal pour les travaux de labour, transport et traction agricole.",
-    "specs": ["Puissance : 145 ch", "Année : 2023", "Heures d'utilisation : 2 150 h", "Poids à vide (kg) : 6 000 - 6 800", "Moteur : 6 cylindres, motorisation John Deere PowerTech", "Transmission : Boîte PowrQuad Plus 24x24", "Attelage 3 points arrière + prise de force", "Cabine climatisée avec suspension"],
-    "images": ["assets/tractors/john-deere-6m-145.jpg", "assets/tractors/john-deere-6m-145-2.jpg"]
-  }, {
-    "id": 18,
-    "name": "Case IH Puma 150",
-    "model": "~150 ch",
-    "pricePerDay": 175,
-    "category": "Standard",
-    "description": "Case IH Puma 150 (~150 ch) — tracteur standard de 150 ch, motorisation fpt. Entretenu et contrôlé avant chaque location, disponible avec attelage 3 points arrière et prise de force, idéal pour les travaux de labour, transport et traction agricole.",
-    "specs": ["Puissance : 150 ch", "Année : 2024", "Heures d'utilisation : 480 h", "Poids à vide (kg) : 6 000 - 6 800", "Moteur : 6 cylindres, motorisation FPT", "Transmission : Boîte powershift Full Powershift 19x6", "Attelage 3 points arrière + prise de force", "Cabine climatisée avec suspension"],
-    "images": ["assets/tractors/case-ih-puma-150.jpg"]
-  }, {
-    "id": 19,
-    "name": "New Holland T6.160",
-    "model": "~160 ch",
-    "pricePerDay": 165,
-    "category": "Standard",
-    "description": "New Holland T6.160 (~160 ch) — tracteur standard de 160 ch, moteur fpt. Entretenu et contrôlé avant chaque location, disponible avec attelage 3 points arrière et prise de force, idéal pour les travaux de labour, transport et traction agricole.",
-    "specs": ["Puissance : 160 ch", "Année : 2021", "Heures d'utilisation : 940 h", "Poids à vide (kg) : 6 000 - 6 800", "Moteur : 6 cylindres, moteur FPT", "Transmission : Transmission à variation continue Auto Command", "Attelage 3 points arrière + prise de force", "Cabine climatisée avec suspension"],
-    "images": ["assets/tractors/new-holland-t6-160.jpg", "assets/tractors/new-holland-t6-160-2.jpg"]
-  }, {
-    "id": 20,
-    "name": "John Deere 6M 125",
-    "model": "~125 ch",
-    "pricePerDay": 160,
-    "category": "Standard",
-    "description": "John Deere 6M 125 (~125 ch) — tracteur standard de 125 ch, motorisation john deere powertech. Entretenu et contrôlé avant chaque location, disponible avec attelage 3 points arrière et prise de force, idéal pour les travaux de labour, transport et traction agricole.",
-    "specs": ["Puissance : 125 ch", "Année : 2022", "Heures d'utilisation : 1 260 h", "Poids à vide (kg) : 4 800 - 5 500", "Moteur : 4 cylindres, motorisation John Deere PowerTech", "Transmission : Boîte PowrQuad Plus 24x24", "Attelage 3 points arrière + prise de force", "Cabine climatisée avec suspension"],
-    "images": ["assets/tractors/john-deere-6m-125.jpg", "assets/tractors/john-deere-6m-125-2.jpg"]
-  }, {
-    "id": 21,
-    "name": "New Holland T5.110",
-    "model": "~110 ch",
-    "pricePerDay": 110,
-    "category": "Standard",
-    "description": "New Holland T5.110 (~110 ch) — tracteur standard de 110 ch, moteur fpt. Entretenu et contrôlé avant chaque location, disponible avec attelage 3 points arrière et prise de force, idéal pour les travaux de labour, transport et traction agricole.",
-    "specs": ["Puissance : 110 ch", "Année : 2022", "Heures d'utilisation : 620 h", "Poids à vide (kg) : 4 800 - 5 500", "Moteur : 4 cylindres, moteur FPT", "Transmission : Boîte mécanique 12x12 synchronisée", "Attelage 3 points arrière + prise de force", "Cabine climatisée avec suspension"],
-    "images": ["assets/tractors/new-holland-t5-110.jpg"]
-  }, {
-    "id": 22,
-    "name": "Deutz-Fahr 5095",
-    "model": "~95 ch",
-    "pricePerDay": 100,
-    "category": "Standard",
-    "description": "Deutz-Fahr 5095 (~95 ch) — tracteur standard de 95 ch, moteur deutz tcd. Entretenu et contrôlé avant chaque location, disponible avec attelage 3 points arrière et prise de force, idéal pour les travaux de labour, transport et traction agricole.",
-    "specs": ["Puissance : 95 ch", "Année : 2023", "Heures d'utilisation : 850 h", "Poids à vide (kg) : 3 800 - 4 300", "Moteur : 4 cylindres, moteur Deutz TCD", "Transmission : Boîte powershift 6x6", "Attelage 3 points arrière + prise de force", "Cabine climatisée avec suspension"],
-    "images": ["assets/tractors/deutz-fahr-5095.jpg", "assets/tractors/deutz-fahr-5095-2.jpg", "assets/tractors/deutz-fahr-5095-3.jpg"]
-  }, {
-    "id": 23,
-    "name": "John Deere 5105M",
-    "model": "~105 ch",
-    "pricePerDay": 130,
-    "category": "Standard",
-    "description": "John Deere 5105M (~105 ch) — tracteur standard de 105 ch, motorisation john deere powertech. Entretenu et contrôlé avant chaque location, disponible avec attelage 3 points arrière et prise de force, idéal pour les travaux de labour, transport et traction agricole.",
-    "specs": ["Puissance : 105 ch", "Année : 2023", "Heures d'utilisation : 1 100 h", "Poids à vide (kg) : 4 800 - 5 500", "Moteur : 4 cylindres, motorisation John Deere PowerTech", "Transmission : Boîte PowrReverser 16x16", "Attelage 3 points arrière + prise de force", "Cabine climatisée avec suspension"],
-    "images": ["assets/tractors/john-deere-5105m.jpg", "assets/tractors/john-deere-5105m-2.jpg"]
-  }, {
-    "id": 24,
-    "name": "Claas Arion 430",
-    "model": "~125 ch",
-    "pricePerDay": 155,
-    "category": "Standard",
-    "description": "Claas Arion 430 (~125 ch) — tracteur standard de 125 ch, motorisation fpt. Entretenu et contrôlé avant chaque location, disponible avec attelage 3 points arrière et prise de force, idéal pour les travaux de labour, transport et traction agricole.",
-    "specs": ["Puissance : 125 ch", "Année : 2024", "Heures d'utilisation : 1 350 h", "Poids à vide (kg) : 4 800 - 5 500", "Moteur : 4 cylindres, motorisation FPT", "Transmission : Boîte powershift Hexashift 24x24", "Attelage 3 points arrière + prise de force", "Cabine climatisée avec suspension"],
-    "images": ["assets/tractors/claas-arion-430.jpg", "assets/tractors/claas-arion-430-2.jpg", "assets/tractors/claas-arion-430-3.jpg", "assets/tractors/claas-arion-430-4.jpg"]
-  }, {
-    "id": 25,
-    "name": "Massey Ferguson 5S.125",
-    "model": "~125 ch",
-    "pricePerDay": 145,
-    "category": "Standard",
-    "description": "Massey Ferguson 5S.125 (~125 ch) — tracteur standard de 125 ch, motorisation agco power. Entretenu et contrôlé avant chaque location, disponible avec attelage 3 points arrière et prise de force, idéal pour les travaux de labour, transport et traction agricole.",
-    "specs": ["Puissance : 125 ch", "Année : 2021", "Heures d'utilisation : 1 580 h", "Poids à vide (kg) : 4 800 - 5 500", "Moteur : 4 cylindres, motorisation AGCO Power", "Transmission : Boîte powershift Dyna-4", "Attelage 3 points arrière + prise de force", "Cabine climatisée avec suspension"],
-    "images": ["https://images.unsplash.com/photo-1684677806708-f528f4950ad4?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1761839257961-4dce65b72d99?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1695999939271-8e2ab5018b6a?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1719254500669-2bc432c43933?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1568680870491-590cd4e224ab?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80"]
-  }, {
-    "id": 26,
-    "name": "Fendt 516 Vario",
-    "model": "~165 ch",
-    "pricePerDay": 230,
-    "category": "Premium",
-    "description": "Fendt 516 Vario (~165 ch) — tracteur premium de 165 ch, moteur deutz tcd. Entretenu et contrôlé avant chaque location, disponible avec attelage 3 points arrière et prise de force, idéal pour les travaux de labour, transport et traction agricole.",
-    "specs": ["Puissance : 165 ch", "Année : 2022", "Heures d'utilisation : 1 920 h", "Poids à vide (kg) : 6 000 - 6 800", "Moteur : 6 cylindres, moteur Deutz TCD", "Transmission : Transmission à variation continue Vario", "Attelage 3 points arrière + prise de force", "Cabine climatisée avec suspension"],
-    "images": ["assets/tractors/fendt-516-vario.jpg", "assets/tractors/fendt-516-vario-2.jpg", "assets/tractors/fendt-516-vario-3.jpg", "assets/tractors/fendt-516-vario-4.jpg", "assets/tractors/fendt-516-vario-5.jpg", "assets/tractors/fendt-516-vario-6.jpg", "assets/tractors/fendt-516-vario-7.jpg", "assets/tractors/fendt-516-vario-8.jpg", "assets/tractors/fendt-516-vario-9.jpg", "assets/tractors/fendt-516-vario-10.jpg"]
-  }, {
-    "id": 27,
-    "name": "Fendt 724 Vario",
-    "model": "~240 ch max.",
-    "pricePerDay": 335,
-    "category": "Premium",
-    "description": "Fendt 724 Vario (~240 ch max.) — tracteur premium de 225 ch, moteur deutz tcd 6.1l. Entretenu et contrôlé avant chaque location, disponible avec attelage 3 points arrière et prise de force, idéal pour les travaux de labour, transport et traction agricole.",
-    "specs": ["Puissance : 225 ch (240 ch avec boost)", "Année : 2022", "Heures d'utilisation : 2 150 h", "Poids à vide (kg) : 7 200 - 8 200", "Moteur : 6 cylindres, moteur Deutz TCD 6.1L", "Transmission : Transmission à variation continue Vario", "Attelage 3 points arrière + prise de force", "Cabine climatisée avec suspension"],
-    "images": ["assets/tractors/fendt-724-vario.jpg", "assets/tractors/fendt-724-vario-2.jpg", "assets/tractors/fendt-724-vario-3.jpg", "assets/tractors/fendt-724-vario-4.jpg", "assets/tractors/fendt-724-vario-5.jpg", "assets/tractors/fendt-724-vario-6.jpg", "assets/tractors/fendt-724-vario-7.jpg", "assets/tractors/fendt-724-vario-8.jpg", "assets/tractors/fendt-724-vario-9.jpg", "assets/tractors/fendt-724-vario-10.jpg"]
-  }, {
-    "id": 28,
-    "name": "John Deere 6R 250",
-    "model": "~250 ch",
-    "pricePerDay": 325,
-    "category": "Premium",
-    "description": "John Deere 6R 250 (~250 ch) — tracteur premium de 250 ch, motorisation john deere powertech pss. Entretenu et contrôlé avant chaque location, disponible avec attelage 3 points arrière et prise de force, idéal pour les travaux de labour, transport et traction agricole.",
-    "specs": ["Puissance : 250 ch", "Année : 2023", "Heures d'utilisation : 480 h", "Poids à vide (kg) : 8 800 - 10 200", "Moteur : 6 cylindres, motorisation John Deere PowerTech PSS", "Transmission : Transmission AutoPowr / e23 en option", "Attelage 3 points arrière + prise de force", "Cabine climatisée avec suspension"],
-    "images": ["assets/tractors/john-deere-6r-250.jpg", "assets/tractors/john-deere-6r-250-2.jpg", "assets/tractors/john-deere-6r-250-3.jpg", "assets/tractors/john-deere-6r-250-4.jpg", "assets/tractors/john-deere-6r-250-5.jpg", "assets/tractors/john-deere-6r-250-6.jpg", "assets/tractors/john-deere-6r-250-7.jpg"]
-  }, {
-    "id": 29,
-    "name": "Case IH Puma 165",
-    "model": "~165 ch",
-    "pricePerDay": 195,
-    "category": "Standard",
-    "description": "Case IH Puma 165 (~165 ch) — tracteur standard de 165 ch, motorisation fpt. Entretenu et contrôlé avant chaque location, disponible avec attelage 3 points arrière et prise de force, idéal pour les travaux de labour, transport et traction agricole.",
-    "specs": ["Puissance : 165 ch", "Année : 2023", "Heures d'utilisation : 940 h", "Poids à vide (kg) : 6 000 - 6 800", "Moteur : 6 cylindres, motorisation FPT", "Transmission : Boîte powershift Full Powershift 19x6", "Attelage 3 points arrière + prise de force", "Cabine climatisée avec suspension"],
-    "images": ["assets/tractors/case-ih-puma-165.jpg", "assets/tractors/case-ih-puma-165-2.jpg", "assets/tractors/case-ih-puma-165-3.jpg"]
-  }, {
-    "id": 30,
-    "name": "Deutz-Fahr 6120",
-    "model": "~120 ch",
-    "pricePerDay": 125,
-    "category": "Standard",
-    "description": "Deutz-Fahr 6120 (~120 ch) — tracteur standard de 120 ch, moteur deutz tcd. Entretenu et contrôlé avant chaque location, disponible avec attelage 3 points arrière et prise de force, idéal pour les travaux de labour, transport et traction agricole.",
-    "specs": ["Puissance : 120 ch", "Année : 2024", "Heures d'utilisation : 1 260 h", "Poids à vide (kg) : 4 800 - 5 500", "Moteur : 4 cylindres, moteur Deutz TCD", "Transmission : Boîte powershift 6x6", "Attelage 3 points arrière + prise de force", "Cabine climatisée avec suspension"],
-    "images": ["https://images.unsplash.com/photo-1695999939271-8e2ab5018b6a?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1719254500669-2bc432c43933?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1568680870491-590cd4e224ab?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1614977645540-7abd88ba8e56?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80"]
-  }, {
-    "id": 31,
-    "name": "New Holland T7.210",
-    "model": "~210 ch",
-    "pricePerDay": 215,
-    "category": "Standard",
-    "description": "New Holland T7.210 (~210 ch) — tracteur standard de 210 ch, moteur fpt cursor. Entretenu et contrôlé avant chaque location, disponible avec attelage 3 points arrière et prise de force, idéal pour les travaux de labour, transport et traction agricole.",
-    "specs": ["Puissance : 210 ch", "Année : 2021", "Heures d'utilisation : 620 h", "Poids à vide (kg) : 7 200 - 8 200", "Moteur : 6 cylindres, moteur FPT Cursor", "Transmission : Boîte powershift Range Command 19x6", "Attelage 3 points arrière + prise de force", "Cabine climatisée avec suspension"],
-    "images": ["assets/tractors/new-holland-t7-210.jpg", "assets/tractors/new-holland-t7-210-3.jpg", "assets/tractors/new-holland-t7-210-4.jpg", "assets/tractors/new-holland-t7-210-5.jpg", "assets/tractors/new-holland-t7-210-6.jpg", "assets/tractors/new-holland-t7-210-7.jpg", "assets/tractors/new-holland-t7-210-8.jpg", "assets/tractors/new-holland-t7-210-9.jpg", "assets/tractors/new-holland-t7-210-10.jpg"]
-  }, {
-    "id": 32,
-    "name": "John Deere 6R 185",
-    "model": "~185 ch",
-    "pricePerDay": 245,
-    "category": "Premium",
-    "description": "John Deere 6R 185 (~185 ch) — tracteur premium de 185 ch, motorisation john deere powertech pss. Entretenu et contrôlé avant chaque location, disponible avec attelage 3 points arrière et prise de force, idéal pour les travaux de labour, transport et traction agricole.",
-    "specs": ["Puissance : 185 ch", "Année : 2022", "Heures d'utilisation : 850 h", "Poids à vide (kg) : 7 200 - 8 200", "Moteur : 6 cylindres, motorisation John Deere PowerTech PSS", "Transmission : Boîte AutoQuad Plus / IVT en option", "Attelage 3 points arrière + prise de force", "Cabine climatisée avec suspension"],
-    "images": ["assets/tractors/john-deere-6r-185.jpg", "assets/tractors/john-deere-6r-185-2.jpg"]
-  }, {
-    "id": 33,
-    "name": "Claas Arion 530",
-    "model": "~145 ch",
-    "pricePerDay": 175,
-    "category": "Standard",
-    "description": "Claas Arion 530 (~145 ch) — tracteur standard de 145 ch, motorisation fpt. Entretenu et contrôlé avant chaque location, disponible avec attelage 3 points arrière et prise de force, idéal pour les travaux de labour, transport et traction agricole.",
-    "specs": ["Puissance : 145 ch", "Année : 2022", "Heures d'utilisation : 1 100 h", "Poids à vide (kg) : 6 000 - 6 800", "Moteur : 4 cylindres, motorisation FPT", "Transmission : Boîte powershift Hexashift 24x24", "Attelage 3 points arrière + prise de force", "Cabine climatisée avec suspension"],
-    "images": ["assets/tractors/claas-arion-530.jpg", "assets/tractors/claas-arion-530-2.jpg"]
-  }, {
-    "id": 34,
-    "name": "Massey Ferguson 7S.180",
-    "model": "~180 ch",
-    "pricePerDay": 210,
-    "category": "Standard",
-    "description": "Massey Ferguson 7S.180 (~180 ch) — tracteur standard de 180 ch, motorisation agco power. Entretenu et contrôlé avant chaque location, disponible avec attelage 3 points arrière et prise de force, idéal pour les travaux de labour, transport et traction agricole.",
-    "specs": ["Puissance : 180 ch", "Année : 2023", "Heures d'utilisation : 1 350 h", "Poids à vide (kg) : 7 200 - 8 200", "Moteur : 6 cylindres, motorisation AGCO Power", "Transmission : Boîte powershift Dyna-6", "Attelage 3 points arrière + prise de force", "Cabine climatisée avec suspension"],
-    "images": ["https://images.unsplash.com/photo-1761839257961-4dce65b72d99?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1695999939271-8e2ab5018b6a?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1719254500669-2bc432c43933?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1568680870491-590cd4e224ab?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80"]
-  }, {
-    "id": 35,
-    "name": "Valtra T174",
-    "model": "~180 ch",
-    "pricePerDay": 250,
-    "category": "Premium",
-    "description": "Valtra T174 (~180 ch) — tracteur premium de 180 ch, motorisation agco power. Entretenu et contrôlé avant chaque location, disponible avec attelage 3 points arrière et prise de force, idéal pour les travaux de labour, transport et traction agricole.",
-    "specs": ["Puissance : 180 ch", "Année : 2023", "Heures d'utilisation : 1 580 h", "Poids à vide (kg) : 7 200 - 8 200", "Moteur : 6 cylindres, motorisation AGCO Power", "Transmission : Transmission à variation continue Direct", "Attelage 3 points arrière + prise de force", "Cabine climatisée avec suspension"],
-    "images": ["https://images.unsplash.com/photo-1695999939271-8e2ab5018b6a?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1719254500669-2bc432c43933?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1568680870491-590cd4e224ab?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1614977645540-7abd88ba8e56?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1684677806708-f528f4950ad4?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80"]
-  }, {
-    "id": 36,
-    "name": "Fendt 720 Vario",
-    "model": "~220 ch max.",
-    "pricePerDay": 305,
-    "category": "Premium",
-    "description": "Fendt 720 Vario (~220 ch max.) — tracteur premium de 200 ch, moteur deutz tcd 6.1l. Entretenu et contrôlé avant chaque location, disponible avec attelage 3 points arrière et prise de force, idéal pour les travaux de labour, transport et traction agricole.",
-    "specs": ["Puissance : 200 ch (220 ch avec boost)", "Année : 2024", "Heures d'utilisation : 1 920 h", "Poids à vide (kg) : 7 200 - 8 200", "Moteur : 6 cylindres, moteur Deutz TCD 6.1L", "Transmission : Transmission à variation continue Vario", "Attelage 3 points arrière + prise de force", "Cabine climatisée avec suspension"],
-    "images": ["assets/tractors/fendt-720-vario.jpg", "assets/tractors/fendt-720-vario-2.jpg", "assets/tractors/fendt-720-vario-3.jpg", "assets/tractors/fendt-720-vario-4.jpg", "assets/tractors/fendt-720-vario-5.jpg", "assets/tractors/fendt-720-vario-6.jpg", "assets/tractors/fendt-720-vario-7.jpg", "assets/tractors/fendt-720-vario-8.jpg", "assets/tractors/fendt-720-vario-9.jpg", "assets/tractors/fendt-720-vario-10.jpg", "assets/tractors/fendt-720-vario-11.jpg"]
-  }, {
-    "id": 37,
-    "name": "Case IH Maxxum 150",
-    "model": "~150 ch",
-    "pricePerDay": 175,
-    "category": "Standard",
-    "description": "Case IH Maxxum 150 (~150 ch) — tracteur standard de 150 ch, motorisation fpt. Entretenu et contrôlé avant chaque location, disponible avec attelage 3 points arrière et prise de force, idéal pour les travaux de labour, transport et traction agricole.",
-    "specs": ["Puissance : 150 ch", "Année : 2021", "Heures d'utilisation : 2 150 h", "Poids à vide (kg) : 6 000 - 6 800", "Moteur : 6 cylindres, motorisation FPT", "Transmission : Boîte powershift 19x6", "Attelage 3 points arrière + prise de force", "Cabine climatisée avec suspension"],
-    "images": ["assets/tractors/case-ih-maxxum-150.jpg", "assets/tractors/case-ih-maxxum-150-2.jpg", "assets/tractors/case-ih-maxxum-150-3.jpg", "assets/tractors/case-ih-maxxum-150-4.jpg", "assets/tractors/case-ih-maxxum-150-5.jpg"]
-  }, {
-    "id": 38,
-    "name": "Deutz-Fahr 6155",
-    "model": "~155 ch",
-    "pricePerDay": 160,
-    "category": "Standard",
-    "description": "Deutz-Fahr 6155 (~155 ch) — tracteur standard de 155 ch, moteur deutz tcd. Entretenu et contrôlé avant chaque location, disponible avec attelage 3 points arrière et prise de force, idéal pour les travaux de labour, transport et traction agricole.",
-    "specs": ["Puissance : 155 ch", "Année : 2022", "Heures d'utilisation : 480 h", "Poids à vide (kg) : 6 000 - 6 800", "Moteur : 6 cylindres, moteur Deutz TCD", "Transmission : Boîte powershift 6x6", "Attelage 3 points arrière + prise de force", "Cabine climatisée avec suspension"],
-    "images": ["https://images.unsplash.com/photo-1684677806708-f528f4950ad4?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1761839257961-4dce65b72d99?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1695999939271-8e2ab5018b6a?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1719254500669-2bc432c43933?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1568680870491-590cd4e224ab?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80"]
-  }, {
-    "id": 39,
-    "name": "Kubota M6-142",
-    "model": "~140 ch",
-    "pricePerDay": 125,
-    "category": "Standard",
-    "description": "Kubota M6-142 (~140 ch) — tracteur standard de 140 ch, moteur kubota v6108. Entretenu et contrôlé avant chaque location, disponible avec attelage 3 points arrière et prise de force, idéal pour les travaux de labour, transport et traction agricole.",
-    "specs": ["Puissance : 140 ch", "Année : 2022", "Heures d'utilisation : 940 h", "Poids à vide (kg) : 6 000 - 6 800", "Moteur : 6 cylindres, moteur Kubota V6108", "Transmission : Transmission à variation continue KVT", "Attelage 3 points arrière + prise de force", "Cabine climatisée avec suspension"],
-    "images": ["assets/tractors/kubota-m6-142.jpg", "assets/tractors/kubota-m6-142-2.jpg", "assets/tractors/kubota-m6-142-3.jpg", "assets/tractors/kubota-m6-142-4.jpg", "assets/tractors/kubota-m6-142-5.jpg", "assets/tractors/kubota-m6-142-6.jpg"]
-  }, {
-    "id": 40,
-    "name": "John Deere 6M 105",
-    "model": "~105 ch",
-    "pricePerDay": 130,
-    "category": "Standard",
-    "description": "John Deere 6M 105 (~105 ch) — tracteur standard de 105 ch, motorisation john deere powertech. Entretenu et contrôlé avant chaque location, disponible avec attelage 3 points arrière et prise de force, idéal pour les travaux de labour, transport et traction agricole.",
-    "specs": ["Puissance : 105 ch", "Année : 2023", "Heures d'utilisation : 1 260 h", "Poids à vide (kg) : 4 800 - 5 500", "Moteur : 4 cylindres, motorisation John Deere PowerTech", "Transmission : Boîte PowrQuad Plus 24x24", "Attelage 3 points arrière + prise de force", "Cabine climatisée avec suspension"],
-    "images": ["https://images.unsplash.com/photo-1695999939271-8e2ab5018b6a?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1719254500669-2bc432c43933?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1568680870491-590cd4e224ab?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1614977645540-7abd88ba8e56?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1684677806708-f528f4950ad4?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1761839257961-4dce65b72d99?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80"]
-  }, {
-    "id": 41,
-    "name": "New Holland T7.230",
-    "model": "~230 ch",
-    "pricePerDay": 240,
-    "category": "Premium",
-    "description": "New Holland T7.230 (~230 ch) — tracteur premium de 230 ch, moteur fpt cursor. Entretenu et contrôlé avant chaque location, disponible avec attelage 3 points arrière et prise de force, idéal pour les travaux de labour, transport et traction agricole.",
-    "specs": ["Puissance : 230 ch", "Année : 2023", "Heures d'utilisation : 620 h", "Poids à vide (kg) : 8 800 - 10 200", "Moteur : 6 cylindres, moteur FPT Cursor", "Transmission : Boîte powershift Range Command 19x6", "Attelage 3 points arrière + prise de force", "Cabine climatisée avec suspension"],
-    "images": ["assets/tractors/new-holland-t7-230.jpg", "assets/tractors/new-holland-t7-230-2.jpg"]
-  }, {
-    "id": 42,
-    "name": "Zetor Forterra 140",
-    "model": "~140 ch",
-    "pricePerDay": 130,
-    "category": "Standard",
-    "description": "Zetor Forterra 140 (~140 ch) — tracteur standard de 140 ch, motorisation zetor. Entretenu et contrôlé avant chaque location, disponible avec attelage 3 points arrière et prise de force, idéal pour les travaux de labour, transport et traction agricole.",
-    "specs": ["Puissance : 140 ch", "Année : 2024", "Heures d'utilisation : 850 h", "Poids à vide (kg) : 6 000 - 6 800", "Moteur : 6 cylindres, motorisation Zetor", "Transmission : Boîte mécanique HTS 30x30", "Attelage 3 points arrière + prise de force", "Cabine climatisée avec suspension"],
-    "images": ["assets/tractors/zetor-forterra-140.jpg", "assets/tractors/zetor-forterra-140-2.jpg", "assets/tractors/zetor-forterra-140-3.jpg"]
-  }, {
-    "id": 43,
-    "name": "Kubota M5-102",
-    "model": "~100 ch",
-    "pricePerDay": 90,
-    "category": "Standard",
-    "description": "Kubota M5-102 (~100 ch) — tracteur standard de 102 ch, moteur kubota v3800. Entretenu et contrôlé avant chaque location, disponible avec attelage 3 points arrière et prise de force, idéal pour les travaux de labour, transport et traction agricole.",
-    "specs": ["Puissance : 102 ch", "Année : 2021", "Heures d'utilisation : 1 100 h", "Poids à vide (kg) : 4 800 - 5 500", "Moteur : 4 cylindres, moteur Kubota V3800", "Transmission : Boîte mécanique 24x24 synchronisée", "Attelage 3 points arrière + prise de force", "Cabine climatisée avec suspension"],
-    "images": ["https://images.unsplash.com/photo-1695999939271-8e2ab5018b6a?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1719254500669-2bc432c43933?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1568680870491-590cd4e224ab?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1614977645540-7abd88ba8e56?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80"]
-  }].map(t => ({
+  const defaultTractors = [
+    {
+      "id": 1,
+      "name": "Steyr 6150 Profi",
+      "model": "Stage V",
+      "pricePerDay": 250,
+      "category": "Premium",
+      "description": "Steyr 6150 Profi (Stage V) — premium tractor with 145 hp (175 hp peak with boost). 6-cylinder common-rail engine, 6.7 L, delivering up to 740 Nm of torque, compliant with Stage V / Tier 5 standards. Continuously variable transmission with Eco mode at 50 km/h. Raised cab with panoramic roof, air conditioning, mechanical cab suspension and Grammer Dual Motion air-suspended seat for optimal comfort over long working days. Fitted as standard with an automatic rear 3-point hitch, a 3-speed power take-off (540/540E/1000 rpm), a suspended and braked front axle, an electronic joystick and 4 configurable electric spool valves. Serviced and checked before every rental, ready for the most demanding ploughing, transport and agricultural traction work.",
+      "specs": ["Power : 145 hp (175 hp with boost)", "Year : 2026", "Operating hours : 140 h", "Internal number : 68972", "Overall condition : Very good (Class 1)", "Engine : 6-cylinder common-rail", "Engine displacement : 6.7 L", "Max. torque : 740 Nm", "Emission standard : Stage V / Tier 5", "Transmission : Continuously variable transmission (CVT), Eco mode 50 km/h", "Top speed : 50 km/h", "PTO shaft speed (rpm) : 540/540E/1000", "Drive : 4-wheel drive", "Unladen weight (kg) : 6,890", "Gross vehicle weight (kg) : 10,500", "Payload : 3,610 kg", "Front tyre : 540/65R28", "Rear tyre : 650/65R38", "Front tyre tread depth (%) : 100", "Rear tyre tread depth (%) : 100", "Electric control units : 4", "Rear 3-point hitch : automatic, category 3.5", "Steering : adjustable steering wheel and telescopic steering column", "Joystick : electronic (3 buttons)", "Cab : raised cab with panoramic roof, manual air conditioning, mechanical suspension, Grammer Dual Motion seat with air suspension", "Brakes : oil-cooled disc brakes, suspended and braked front axle, two-line pneumatic trailer braking system", "ISOBUS : standard", "Front work lights : 8", "Rear work lights : 8", "Turbocharging : turbo with intercooler"],
+      "images": ["assets/tractors/steyr-6150-profi.jpg", "assets/tractors/steyr-6150-profi-2.jpg", "assets/tractors/steyr-6150-profi-3.jpg", "assets/tractors/steyr-6150-profi-4.jpg", "assets/tractors/steyr-6150-profi-5.jpg", "assets/tractors/steyr-6150-profi-6.jpg", "assets/tractors/steyr-6150-profi-7.jpg", "assets/tractors/steyr-6150-profi-8.jpg", "assets/tractors/steyr-6150-profi-9.jpg", "assets/tractors/steyr-6150-profi-10.jpg"]
+    },
+    {
+      "id": 2,
+      "name": "Lamborghini Spark",
+      "model": "125 VRT",
+      "pricePerDay": 315,
+      "category": "Premium",
+      "description": "Lamborghini Spark (125 VRT) — premium tractor with 125 hp, Deutz engine. Serviced and checked before every rental, available with rear 3-point hitch and power take-off, ideal for ploughing, transport and agricultural traction work.",
+      "specs": ["Power : 125 hp", "Year : 2022", "Operating hours : 850 h", "Unladen weight (kg) : 4,800 - 5,500", "Engine : 4 cylinders, Deutz engine", "Transmission : Continuously variable transmission (VRT)", "Rear 3-point hitch + PTO", "Air-conditioned cab with suspension"],
+      "images": ["assets/tractors/lamborghini-spark-125-1.jpg", "assets/tractors/lamborghini-spark-125-2.jpg", "assets/tractors/lamborghini-spark-125-3.jpg", "assets/tractors/lamborghini-spark-125-4.jpg", "assets/tractors/lamborghini-spark-125-5.jpg", "assets/tractors/lamborghini-spark-125-6.jpg", "assets/tractors/lamborghini-spark-125-7.jpg", "assets/tractors/lamborghini-spark-125-8.jpg", "assets/tractors/lamborghini-spark-125-9.jpg", "assets/tractors/lamborghini-spark-125-10.jpg", "assets/tractors/lamborghini-spark-125-11.jpg", "assets/tractors/lamborghini-spark-125-12.jpg", "assets/tractors/lamborghini-spark-125-13.jpg"]
+    },
+    {
+      "id": 3,
+      "name": "Fendt 728 Vario",
+      "model": "Gen7 Profi+",
+      "pricePerDay": 380,
+      "category": "Premium",
+      "description": "Fendt 728 Vario (Gen7 Profi+) — premium tractor with 279 hp, Deutz TCD 7.8L engine. Serviced and checked before every rental, available with rear 3-point hitch and power take-off, ideal for ploughing, transport and agricultural traction work.",
+      "specs": ["Power : 279 hp (300 hp with boost)", "Year : 2022", "Operating hours : 1,100 h", "Unladen weight (kg) : 8,800 - 10,200", "Engine : 6 cylinders, Deutz TCD 7.8L engine", "Transmission : Vario continuously variable transmission", "Rear 3-point hitch + PTO", "Air-conditioned cab with suspension"],
+      "images": ["assets/tractors/fendt-728-vario.jpg", "assets/tractors/fendt-728-vario-2.jpg", "assets/tractors/fendt-728-vario-3.jpg", "assets/tractors/fendt-728-vario-4.jpg", "assets/tractors/fendt-728-vario-5.jpg", "assets/tractors/fendt-728-vario-6.jpg", "assets/tractors/fendt-728-vario-7.jpg", "assets/tractors/fendt-728-vario-8.jpg", "assets/tractors/fendt-728-vario-9.jpg", "assets/tractors/fendt-728-vario-10.jpg"]
+    },
+    {
+      "id": 4,
+      "name": "Claas Arion 570",
+      "model": "CMATIC CEBIS",
+      "pricePerDay": 215,
+      "category": "Standard",
+      "description": "Claas Arion 570 (CMATIC CEBIS) — standard tractor with 165 hp, CEBIS cab. Serviced and checked before every rental, available with rear 3-point hitch and power take-off, ideal for ploughing, transport and agricultural traction work.",
+      "specs": ["Power : 165 hp (197 hp with boost)", "Year : 2023", "Operating hours : 1,350 h", "Unladen weight (kg) : 6,000 - 6,800", "Engine : 6 cylinders, CEBIS cab", "Transmission : CMATIC continuously variable transmission", "Rear 3-point hitch + PTO", "Air-conditioned cab with suspension"],
+      "images": ["assets/tractors/claas-arion-570.jpg", "assets/tractors/claas-arion-570-2.jpg", "assets/tractors/claas-arion-570-3.jpg"]
+    },
+    {
+      "id": 5,
+      "name": "New Holland T6.180",
+      "model": "Auto Command",
+      "pricePerDay": 170,
+      "category": "Standard",
+      "description": "New Holland T6.180 (Auto Command) — standard tractor with 145 hp, FPT engine. Serviced and checked before every rental, available with rear 3-point hitch and power take-off, ideal for ploughing, transport and agricultural traction work.",
+      "specs": ["Power : 145 hp (175 hp with boost)", "Year : 2023", "Operating hours : 1,580 h", "Unladen weight (kg) : 6,000 - 6,800", "Engine : 6 cylinders, FPT engine", "Transmission : Auto Command continuously variable transmission", "Rear 3-point hitch + PTO", "Air-conditioned cab with suspension"],
+      "images": ["assets/tractors/new-holland-t6-180.jpg", "assets/tractors/new-holland-t6-180-2.jpg", "assets/tractors/new-holland-t6-180-3.jpg", "assets/tractors/new-holland-t6-180-4.jpg", "assets/tractors/new-holland-t6-180-5.jpg", "assets/tractors/new-holland-t6-180-6.jpg", "assets/tractors/new-holland-t6-180-7.jpg", "assets/tractors/new-holland-t6-180-8.jpg", "assets/tractors/new-holland-t6-180-9.jpg", "assets/tractors/new-holland-t6-180-10.jpg"]
+    },
+    {
+      "id": 6,
+      "name": "John Deere 6210R",
+      "model": "Premium Edition",
+      "pricePerDay": 350,
+      "category": "Premium",
+      "description": "John Deere 6210R (Premium Edition) — premium tractor with 210 hp, John Deere PowerTech engine. Serviced and checked before every rental, available with rear 3-point hitch and power take-off, ideal for ploughing, transport and agricultural traction work.",
+      "specs": ["Power : 210 hp (235 hp with boost)", "Year : 2024", "Operating hours : 1,920 h", "Unladen weight (kg) : 7,200 - 8,200", "Engine : 6 cylinders, John Deere PowerTech engine", "Transmission : PowrQuad Plus / IVT transmission, optional", "Rear 3-point hitch + PTO", "Air-conditioned cab with suspension"],
+      "images": ["assets/tractors/john-deere-6210r.jpg", "assets/tractors/john-deere-6210r-2.jpg", "assets/tractors/john-deere-6210r-3.jpg", "assets/tractors/john-deere-6210r-4.jpg", "assets/tractors/john-deere-6210r-5.jpg", "assets/tractors/john-deere-6210r-6.jpg", "assets/tractors/john-deere-6210r-7.jpg", "assets/tractors/john-deere-6210r-8.jpg", "assets/tractors/john-deere-6210r-9.jpg", "assets/tractors/john-deere-6210r-10.jpg"]
+    },
+    {
+      "id": 7,
+      "name": "Kubota M7-171",
+      "model": "Premium KVT",
+      "pricePerDay": 145,
+      "category": "Standard",
+      "description": "Kubota M7-171 (Premium KVT) — standard tractor with 170 hp, Kubota V6108 engine. Serviced and checked before every rental, available with rear 3-point hitch and power take-off, ideal for ploughing, transport and agricultural traction work.",
+      "specs": ["Power : 170 hp", "Year : 2021", "Operating hours : 2,150 h", "Unladen weight (kg) : 6,000 - 6,800", "Engine : 6 cylinders, Kubota V6108 engine", "Transmission : KVT continuously variable transmission", "Rear 3-point hitch + PTO", "Air-conditioned cab with suspension"],
+      "images": ["assets/tractors/kubota-m7-171-1.jpg", "assets/tractors/kubota-m7-171-2.jpg", "assets/tractors/kubota-m7-171-3.jpg", "assets/tractors/kubota-m7-171-4.jpg", "assets/tractors/kubota-m7-171-5.jpg", "assets/tractors/kubota-m7-171-6.jpg", "assets/tractors/kubota-m7-171-7.jpg", "assets/tractors/kubota-m7-171-8.jpg", "assets/tractors/kubota-m7-171-9.jpg", "assets/tractors/kubota-m7-171-10.jpg"]
+    },
+    {
+      "id": 8,
+      "name": "Case IH Puma 240",
+      "model": "CVXDrive",
+      "pricePerDay": 280,
+      "category": "Premium",
+      "description": "Case IH Puma 240 (CVXDrive) — premium tractor with 240 hp, FPT engine. Serviced and checked before every rental, available with rear 3-point hitch and power take-off, ideal for ploughing, transport and agricultural traction work.",
+      "specs": ["Power : 240 hp (270 hp with boost)", "Year : 2022", "Operating hours : 480 h", "Unladen weight (kg) : 8,800 - 10,200", "Engine : 6 cylinders, FPT engine", "Transmission : CVXDrive continuously variable transmission", "Rear 3-point hitch + PTO", "Air-conditioned cab with suspension"],
+      "images": ["assets/tractors/case-ih-puma-240.jpg", "assets/tractors/case-ih-puma-240-2.jpg", "assets/tractors/case-ih-puma-240-3.jpg", "assets/tractors/case-ih-puma-240-4.jpg", "assets/tractors/case-ih-puma-240-5.jpg", "assets/tractors/case-ih-puma-240-6.jpg", "assets/tractors/case-ih-puma-240-7.jpg", "assets/tractors/case-ih-puma-240-8.jpg", "assets/tractors/case-ih-puma-240-9.jpg", "assets/tractors/case-ih-puma-240-10.jpg", "assets/tractors/case-ih-puma-240-11.jpg"]
+    },
+    {
+      "id": 9,
+      "name": "Massey Ferguson 6712S",
+      "model": "Dyna-6",
+      "pricePerDay": 190,
+      "category": "Standard",
+      "description": "Massey Ferguson 6712S (Dyna-6) — standard tractor with 120 hp, AGCO Power engine. Serviced and checked before every rental, available with rear 3-point hitch and power take-off, ideal for ploughing, transport and agricultural traction work.",
+      "specs": ["Power : 120 hp", "Year : 2022", "Operating hours : 940 h", "Unladen weight (kg) : 4,800 - 5,500", "Engine : 4 cylinders, AGCO Power engine", "Transmission : Dyna-6 powershift gearbox (6 gears x 4 ranges)", "Rear 3-point hitch + PTO", "Air-conditioned cab with suspension"],
+      "images": ["assets/tractors/massey-ferguson-6712s.jpg", "assets/tractors/massey-ferguson-6712s-2.jpg", "assets/tractors/massey-ferguson-6712s-3.jpg", "assets/tractors/massey-ferguson-6712s-4.jpg", "assets/tractors/massey-ferguson-6712s-5.jpg", "assets/tractors/massey-ferguson-6712s-6.jpg", "assets/tractors/massey-ferguson-6712s-7.jpg", "assets/tractors/massey-ferguson-6712s-8.jpg", "assets/tractors/massey-ferguson-6712s-9.jpg", "assets/tractors/massey-ferguson-6712s-10.jpg"]
+    },
+    {
+      "id": 10,
+      "name": "Deutz-Fahr 6180 TTV",
+      "model": "Agrotron",
+      "pricePerDay": 205,
+      "category": "Standard",
+      "description": "Deutz-Fahr 6180 TTV (Agrotron) — standard tractor with 180 hp, Deutz TCD engine. Serviced and checked before every rental, available with rear 3-point hitch and power take-off, ideal for ploughing, transport and agricultural traction work.",
+      "specs": ["Power : 180 hp", "Year : 2023", "Operating hours : 1,260 h", "Unladen weight (kg) : 7,200 - 8,200", "Engine : 6 cylinders, Deutz TCD engine", "Transmission : TTV continuously variable transmission", "Rear 3-point hitch + PTO", "Air-conditioned cab with suspension"],
+      "images": ["assets/tractors/deutz-fahr-6180-ttv.jpg", "assets/tractors/deutz-fahr-6180-ttv-2.jpg", "assets/tractors/deutz-fahr-6180-ttv-3.jpg", "assets/tractors/deutz-fahr-6180-ttv-4.jpg", "assets/tractors/deutz-fahr-6180-ttv-5.jpg", "assets/tractors/deutz-fahr-6180-ttv-6.jpg", "assets/tractors/deutz-fahr-6180-ttv-7.jpg", "assets/tractors/deutz-fahr-6180-ttv-8.jpg", "assets/tractors/deutz-fahr-6180-ttv-9.jpg", "assets/tractors/deutz-fahr-6180-ttv-10.jpg", "assets/tractors/deutz-fahr-6180-ttv-11.jpg", "assets/tractors/deutz-fahr-6180-ttv-12.jpg"]
+    },
+    {
+      "id": 11,
+      "name": "Valtra T235",
+      "model": "Direct",
+      "pricePerDay": 325,
+      "category": "Premium",
+      "description": "Valtra T235 (Direct) — premium tractor with 235 hp, AGCO Power engine. Serviced and checked before every rental, available with rear 3-point hitch and power take-off, ideal for ploughing, transport and agricultural traction work.",
+      "specs": ["Power : 235 hp", "Year : 2023", "Operating hours : 620 h", "Unladen weight (kg) : 8,800 - 10,200", "Engine : 6 cylinders, AGCO Power engine", "Transmission : Direct continuously variable transmission", "Rear 3-point hitch + PTO", "Air-conditioned cab with suspension"],
+      "images": ["assets/tractors/valtra-t235.jpg", "assets/tractors/valtra-t235-2.jpg", "assets/tractors/valtra-t235-3.jpg", "assets/tractors/valtra-t235-4.jpg", "assets/tractors/valtra-t235-5.jpg", "assets/tractors/valtra-t235-6.jpg", "assets/tractors/valtra-t235-7.jpg", "assets/tractors/valtra-t235-8.jpg", "assets/tractors/valtra-t235-9.jpg", "assets/tractors/valtra-t235-10.jpg"]
+    },
+    {
+      "id": 12,
+      "name": "Same Explorer3",
+      "model": "90 CVT",
+      "pricePerDay": 135,
+      "category": "Standard",
+      "description": "Same Explorer3 (90 CVT) — standard tractor with 90 hp, FARMotion engine. Serviced and checked before every rental, available with rear 3-point hitch and power take-off, ideal for ploughing, transport and agricultural traction work.",
+      "specs": ["Power : 90 hp", "Year : 2024", "Operating hours : 850 h", "Unladen weight (kg) : 3,800 - 4,300", "Engine : 4 cylinders, FARMotion engine", "Transmission : Continuously variable transmission (CVT)", "Rear 3-point hitch + PTO", "Air-conditioned cab with suspension"],
+      "images": ["https://images.unsplash.com/photo-1684677806708-f528f4950ad4?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1761839257961-4dce65b72d99?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1695999939271-8e2ab5018b6a?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1719254500669-2bc432c43933?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1568680870491-590cd4e224ab?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80"]
+    },
+    {
+      "id": 13,
+      "name": "Zetor Forterra 150",
+      "model": "HD",
+      "pricePerDay": 160,
+      "category": "Standard",
+      "description": "Zetor Forterra 150 (HD) — standard tractor with 150 hp, Zetor engine. Serviced and checked before every rental, available with rear 3-point hitch and power take-off, ideal for ploughing, transport and agricultural traction work.",
+      "specs": ["Power : 150 hp", "Year : 2021", "Operating hours : 1,100 h", "Unladen weight (kg) : 6,000 - 6,800", "Engine : 6 cylinders, Zetor engine", "Transmission : HTS 30x30 mechanical gearbox", "Rear 3-point hitch + PTO", "Air-conditioned cab with suspension"],
+      "images": ["assets/tractors/zetor-forterra-150.jpg", "assets/tractors/zetor-forterra-150-2.jpg", "assets/tractors/zetor-forterra-150-3.jpg", "assets/tractors/zetor-forterra-150-4.jpg", "assets/tractors/zetor-forterra-150-5.jpg", "assets/tractors/zetor-forterra-150-6.jpg", "assets/tractors/zetor-forterra-150-7.jpg", "assets/tractors/zetor-forterra-150-8.jpg", "assets/tractors/zetor-forterra-150-9.jpg", "assets/tractors/zetor-forterra-150-10.jpg", "assets/tractors/zetor-forterra-150-11.jpg"]
+    },
+    {
+      "id": 14,
+      "name": "John Deere 8R 410",
+      "model": "Command Pro",
+      "pricePerDay": 430,
+      "category": "Premium",
+      "description": "John Deere 8R 410 (Command Pro) — premium tractor with 410 hp, John Deere PowerTech PSS engine. Serviced and checked before every rental, available with rear 3-point hitch and power take-off, ideal for ploughing, transport and agricultural traction work.",
+      "specs": ["Power : 410 hp", "Year : 2022", "Operating hours : 1,350 h", "Unladen weight (kg) : 11,500 - 13,000", "Engine : 6 cylinders, John Deere PowerTech PSS engine", "Transmission : CommandPRO transmission, 10 gears (e23 optional)", "Rear 3-point hitch + PTO", "Air-conditioned cab with suspension"],
+      "images": ["assets/tractors/john-deere-8r-410.jpg", "assets/tractors/john-deere-8r-410-2.jpg", "assets/tractors/john-deere-8r-410-3.jpg", "assets/tractors/john-deere-8r-410-4.jpg", "assets/tractors/john-deere-8r-410-5.jpg"]
+    },
+    {
+      "id": 15,
+      "name": "New Holland T5.90S",
+      "model": "~90 hp",
+      "pricePerDay": 95,
+      "category": "Standard",
+      "description": "New Holland T5.90S (~90 hp) — standard tractor with 90 hp, FPT engine. Serviced and checked before every rental, available with rear 3-point hitch and power take-off, ideal for ploughing, transport and agricultural traction work.",
+      "specs": ["Power : 90 hp", "Year : 2022", "Operating hours : 1,580 h", "Unladen weight (kg) : 3,800 - 4,300", "Engine : 4 cylinders, FPT engine", "Transmission : Synchronised mechanical gearbox 12x12", "Rear 3-point hitch + PTO", "Air-conditioned cab with suspension"],
+      "images": ["assets/tractors/new-holland-t5-90s.jpg", "assets/tractors/new-holland-t5-90s-2.jpg"]
+    },
+    {
+      "id": 16,
+      "name": "John Deere 6M 155",
+      "model": "~155 hp",
+      "pricePerDay": 195,
+      "category": "Standard",
+      "description": "John Deere 6M 155 (~155 hp) — standard tractor with 155 hp, John Deere PowerTech engine. Serviced and checked before every rental, available with rear 3-point hitch and power take-off, ideal for ploughing, transport and agricultural traction work.",
+      "specs": ["Power : 155 hp", "Year : 2023", "Operating hours : 1,920 h", "Unladen weight (kg) : 6,000 - 6,800", "Engine : 6 cylinders, John Deere PowerTech engine", "Transmission : PowrQuad Plus 24x24 gearbox", "Rear 3-point hitch + PTO", "Air-conditioned cab with suspension"],
+      "images": ["https://images.unsplash.com/photo-1684677806708-f528f4950ad4?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1761839257961-4dce65b72d99?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1695999939271-8e2ab5018b6a?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1719254500669-2bc432c43933?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80"]
+    },
+    {
+      "id": 17,
+      "name": "John Deere 6M 145",
+      "model": "~145 hp",
+      "pricePerDay": 185,
+      "category": "Standard",
+      "description": "John Deere 6M 145 (~145 hp) — standard tractor with 145 hp, John Deere PowerTech engine. Serviced and checked before every rental, available with rear 3-point hitch and power take-off, ideal for ploughing, transport and agricultural traction work.",
+      "specs": ["Power : 145 hp", "Year : 2023", "Operating hours : 2,150 h", "Unladen weight (kg) : 6,000 - 6,800", "Engine : 6 cylinders, John Deere PowerTech engine", "Transmission : PowrQuad Plus 24x24 gearbox", "Rear 3-point hitch + PTO", "Air-conditioned cab with suspension"],
+      "images": ["assets/tractors/john-deere-6m-145.jpg", "assets/tractors/john-deere-6m-145-2.jpg"]
+    },
+    {
+      "id": 18,
+      "name": "Case IH Puma 150",
+      "model": "~150 hp",
+      "pricePerDay": 175,
+      "category": "Standard",
+      "description": "Case IH Puma 150 (~150 hp) — standard tractor with 150 hp, FPT engine. Serviced and checked before every rental, available with rear 3-point hitch and power take-off, ideal for ploughing, transport and agricultural traction work.",
+      "specs": ["Power : 150 hp", "Year : 2024", "Operating hours : 480 h", "Unladen weight (kg) : 6,000 - 6,800", "Engine : 6 cylinders, FPT engine", "Transmission : Full Powershift gearbox 19x6", "Rear 3-point hitch + PTO", "Air-conditioned cab with suspension"],
+      "images": ["assets/tractors/case-ih-puma-150.jpg"]
+    },
+    {
+      "id": 19,
+      "name": "New Holland T6.160",
+      "model": "~160 hp",
+      "pricePerDay": 165,
+      "category": "Standard",
+      "description": "New Holland T6.160 (~160 hp) — standard tractor with 160 hp, FPT engine. Serviced and checked before every rental, available with rear 3-point hitch and power take-off, ideal for ploughing, transport and agricultural traction work.",
+      "specs": ["Power : 160 hp", "Year : 2021", "Operating hours : 940 h", "Unladen weight (kg) : 6,000 - 6,800", "Engine : 6 cylinders, FPT engine", "Transmission : Auto Command continuously variable transmission", "Rear 3-point hitch + PTO", "Air-conditioned cab with suspension"],
+      "images": ["assets/tractors/new-holland-t6-160.jpg", "assets/tractors/new-holland-t6-160-2.jpg"]
+    },
+    {
+      "id": 20,
+      "name": "John Deere 6M 125",
+      "model": "~125 hp",
+      "pricePerDay": 160,
+      "category": "Standard",
+      "description": "John Deere 6M 125 (~125 hp) — standard tractor with 125 hp, John Deere PowerTech engine. Serviced and checked before every rental, available with rear 3-point hitch and power take-off, ideal for ploughing, transport and agricultural traction work.",
+      "specs": ["Power : 125 hp", "Year : 2022", "Operating hours : 1,260 h", "Unladen weight (kg) : 4,800 - 5,500", "Engine : 4 cylinders, John Deere PowerTech engine", "Transmission : PowrQuad Plus 24x24 gearbox", "Rear 3-point hitch + PTO", "Air-conditioned cab with suspension"],
+      "images": ["assets/tractors/john-deere-6m-125.jpg", "assets/tractors/john-deere-6m-125-2.jpg"]
+    },
+    {
+      "id": 21,
+      "name": "New Holland T5.110",
+      "model": "~110 hp",
+      "pricePerDay": 110,
+      "category": "Standard",
+      "description": "New Holland T5.110 (~110 hp) — standard tractor with 110 hp, FPT engine. Serviced and checked before every rental, available with rear 3-point hitch and power take-off, ideal for ploughing, transport and agricultural traction work.",
+      "specs": ["Power : 110 hp", "Year : 2022", "Operating hours : 620 h", "Unladen weight (kg) : 4,800 - 5,500", "Engine : 4 cylinders, FPT engine", "Transmission : Synchronised mechanical gearbox 12x12", "Rear 3-point hitch + PTO", "Air-conditioned cab with suspension"],
+      "images": ["assets/tractors/new-holland-t5-110.jpg"]
+    },
+    {
+      "id": 22,
+      "name": "Deutz-Fahr 5095",
+      "model": "~95 hp",
+      "pricePerDay": 100,
+      "category": "Standard",
+      "description": "Deutz-Fahr 5095 (~95 hp) — standard tractor with 95 hp, Deutz TCD engine. Serviced and checked before every rental, available with rear 3-point hitch and power take-off, ideal for ploughing, transport and agricultural traction work.",
+      "specs": ["Power : 95 hp", "Year : 2023", "Operating hours : 850 h", "Unladen weight (kg) : 3,800 - 4,300", "Engine : 4 cylinders, Deutz TCD engine", "Transmission : Powershift gearbox 6x6", "Rear 3-point hitch + PTO", "Air-conditioned cab with suspension"],
+      "images": ["assets/tractors/deutz-fahr-5095.jpg", "assets/tractors/deutz-fahr-5095-2.jpg", "assets/tractors/deutz-fahr-5095-3.jpg"]
+    },
+    {
+      "id": 23,
+      "name": "John Deere 5105M",
+      "model": "~105 hp",
+      "pricePerDay": 130,
+      "category": "Standard",
+      "description": "John Deere 5105M (~105 hp) — standard tractor with 105 hp, John Deere PowerTech engine. Serviced and checked before every rental, available with rear 3-point hitch and power take-off, ideal for ploughing, transport and agricultural traction work.",
+      "specs": ["Power : 105 hp", "Year : 2023", "Operating hours : 1,100 h", "Unladen weight (kg) : 4,800 - 5,500", "Engine : 4 cylinders, John Deere PowerTech engine", "Transmission : PowrReverser 16x16 gearbox", "Rear 3-point hitch + PTO", "Air-conditioned cab with suspension"],
+      "images": ["assets/tractors/john-deere-5105m.jpg", "assets/tractors/john-deere-5105m-2.jpg"]
+    },
+    {
+      "id": 24,
+      "name": "Claas Arion 430",
+      "model": "~125 hp",
+      "pricePerDay": 155,
+      "category": "Standard",
+      "description": "Claas Arion 430 (~125 hp) — standard tractor with 125 hp, FPT engine. Serviced and checked before every rental, available with rear 3-point hitch and power take-off, ideal for ploughing, transport and agricultural traction work.",
+      "specs": ["Power : 125 hp", "Year : 2024", "Operating hours : 1,350 h", "Unladen weight (kg) : 4,800 - 5,500", "Engine : 4 cylinders, FPT engine", "Transmission : Hexashift 24x24 powershift gearbox", "Rear 3-point hitch + PTO", "Air-conditioned cab with suspension"],
+      "images": ["assets/tractors/claas-arion-430.jpg", "assets/tractors/claas-arion-430-2.jpg", "assets/tractors/claas-arion-430-3.jpg", "assets/tractors/claas-arion-430-4.jpg"]
+    },
+    {
+      "id": 25,
+      "name": "Massey Ferguson 5S.125",
+      "model": "~125 hp",
+      "pricePerDay": 145,
+      "category": "Standard",
+      "description": "Massey Ferguson 5S.125 (~125 hp) — standard tractor with 125 hp, AGCO Power engine. Serviced and checked before every rental, available with rear 3-point hitch and power take-off, ideal for ploughing, transport and agricultural traction work.",
+      "specs": ["Power : 125 hp", "Year : 2021", "Operating hours : 1,580 h", "Unladen weight (kg) : 4,800 - 5,500", "Engine : 4 cylinders, AGCO Power engine", "Transmission : Dyna-4 powershift gearbox", "Rear 3-point hitch + PTO", "Air-conditioned cab with suspension"],
+      "images": ["https://images.unsplash.com/photo-1684677806708-f528f4950ad4?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1761839257961-4dce65b72d99?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1695999939271-8e2ab5018b6a?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1719254500669-2bc432c43933?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1568680870491-590cd4e224ab?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80"]
+    },
+    {
+      "id": 26,
+      "name": "Fendt 516 Vario",
+      "model": "~165 hp",
+      "pricePerDay": 230,
+      "category": "Premium",
+      "description": "Fendt 516 Vario (~165 hp) — premium tractor with 165 hp, Deutz TCD engine. Serviced and checked before every rental, available with rear 3-point hitch and power take-off, ideal for ploughing, transport and agricultural traction work.",
+      "specs": ["Power : 165 hp", "Year : 2022", "Operating hours : 1,920 h", "Unladen weight (kg) : 6,000 - 6,800", "Engine : 6 cylinders, Deutz TCD engine", "Transmission : Vario continuously variable transmission", "Rear 3-point hitch + PTO", "Air-conditioned cab with suspension"],
+      "images": ["assets/tractors/fendt-516-vario.jpg", "assets/tractors/fendt-516-vario-2.jpg", "assets/tractors/fendt-516-vario-3.jpg", "assets/tractors/fendt-516-vario-4.jpg", "assets/tractors/fendt-516-vario-5.jpg", "assets/tractors/fendt-516-vario-6.jpg", "assets/tractors/fendt-516-vario-7.jpg", "assets/tractors/fendt-516-vario-8.jpg", "assets/tractors/fendt-516-vario-9.jpg", "assets/tractors/fendt-516-vario-10.jpg"]
+    },
+    {
+      "id": 27,
+      "name": "Fendt 724 Vario",
+      "model": "~240 hp max.",
+      "pricePerDay": 335,
+      "category": "Premium",
+      "description": "Fendt 724 Vario (~240 hp max.) — premium tractor with 225 hp, Deutz TCD 6.1L engine. Serviced and checked before every rental, available with rear 3-point hitch and power take-off, ideal for ploughing, transport and agricultural traction work.",
+      "specs": ["Power : 225 hp (240 hp with boost)", "Year : 2022", "Operating hours : 2,150 h", "Unladen weight (kg) : 7,200 - 8,200", "Engine : 6 cylinders, Deutz TCD 6.1L engine", "Transmission : Vario continuously variable transmission", "Rear 3-point hitch + PTO", "Air-conditioned cab with suspension"],
+      "images": ["assets/tractors/fendt-724-vario.jpg", "assets/tractors/fendt-724-vario-2.jpg", "assets/tractors/fendt-724-vario-3.jpg", "assets/tractors/fendt-724-vario-4.jpg", "assets/tractors/fendt-724-vario-5.jpg", "assets/tractors/fendt-724-vario-6.jpg", "assets/tractors/fendt-724-vario-7.jpg", "assets/tractors/fendt-724-vario-8.jpg", "assets/tractors/fendt-724-vario-9.jpg", "assets/tractors/fendt-724-vario-10.jpg"]
+    },
+    {
+      "id": 28,
+      "name": "John Deere 6R 250",
+      "model": "~250 hp",
+      "pricePerDay": 325,
+      "category": "Premium",
+      "description": "John Deere 6R 250 (~250 hp) — premium tractor with 250 hp, John Deere PowerTech PSS engine. Serviced and checked before every rental, available with rear 3-point hitch and power take-off, ideal for ploughing, transport and agricultural traction work.",
+      "specs": ["Power : 250 hp", "Year : 2023", "Operating hours : 480 h", "Unladen weight (kg) : 8,800 - 10,200", "Engine : 6 cylinders, John Deere PowerTech PSS engine", "Transmission : AutoPowr / e23 transmission, optional", "Rear 3-point hitch + PTO", "Air-conditioned cab with suspension"],
+      "images": ["assets/tractors/john-deere-6r-250.jpg", "assets/tractors/john-deere-6r-250-2.jpg", "assets/tractors/john-deere-6r-250-3.jpg", "assets/tractors/john-deere-6r-250-4.jpg", "assets/tractors/john-deere-6r-250-5.jpg", "assets/tractors/john-deere-6r-250-6.jpg", "assets/tractors/john-deere-6r-250-7.jpg"]
+    },
+    {
+      "id": 29,
+      "name": "Case IH Puma 165",
+      "model": "~165 hp",
+      "pricePerDay": 195,
+      "category": "Standard",
+      "description": "Case IH Puma 165 (~165 hp) — standard tractor with 165 hp, FPT engine. Serviced and checked before every rental, available with rear 3-point hitch and power take-off, ideal for ploughing, transport and agricultural traction work.",
+      "specs": ["Power : 165 hp", "Year : 2023", "Operating hours : 940 h", "Unladen weight (kg) : 6,000 - 6,800", "Engine : 6 cylinders, FPT engine", "Transmission : Full Powershift gearbox 19x6", "Rear 3-point hitch + PTO", "Air-conditioned cab with suspension"],
+      "images": ["assets/tractors/case-ih-puma-165.jpg", "assets/tractors/case-ih-puma-165-2.jpg", "assets/tractors/case-ih-puma-165-3.jpg"]
+    },
+    {
+      "id": 30,
+      "name": "Deutz-Fahr 6120",
+      "model": "~120 hp",
+      "pricePerDay": 125,
+      "category": "Standard",
+      "description": "Deutz-Fahr 6120 (~120 hp) — standard tractor with 120 hp, Deutz TCD engine. Serviced and checked before every rental, available with rear 3-point hitch and power take-off, ideal for ploughing, transport and agricultural traction work.",
+      "specs": ["Power : 120 hp", "Year : 2024", "Operating hours : 1,260 h", "Unladen weight (kg) : 4,800 - 5,500", "Engine : 4 cylinders, Deutz TCD engine", "Transmission : Powershift gearbox 6x6", "Rear 3-point hitch + PTO", "Air-conditioned cab with suspension"],
+      "images": ["https://images.unsplash.com/photo-1695999939271-8e2ab5018b6a?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1719254500669-2bc432c43933?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1568680870491-590cd4e224ab?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1614977645540-7abd88ba8e56?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80"]
+    },
+    {
+      "id": 31,
+      "name": "New Holland T7.210",
+      "model": "~210 hp",
+      "pricePerDay": 215,
+      "category": "Standard",
+      "description": "New Holland T7.210 (~210 hp) — standard tractor with 210 hp, FPT Cursor engine. Serviced and checked before every rental, available with rear 3-point hitch and power take-off, ideal for ploughing, transport and agricultural traction work.",
+      "specs": ["Power : 210 hp", "Year : 2021", "Operating hours : 620 h", "Unladen weight (kg) : 7,200 - 8,200", "Engine : 6 cylinders, FPT Cursor engine", "Transmission : Range Command 19x6 powershift gearbox", "Rear 3-point hitch + PTO", "Air-conditioned cab with suspension"],
+      "images": ["assets/tractors/new-holland-t7-210.jpg", "assets/tractors/new-holland-t7-210-3.jpg", "assets/tractors/new-holland-t7-210-4.jpg", "assets/tractors/new-holland-t7-210-5.jpg", "assets/tractors/new-holland-t7-210-6.jpg", "assets/tractors/new-holland-t7-210-7.jpg", "assets/tractors/new-holland-t7-210-8.jpg", "assets/tractors/new-holland-t7-210-9.jpg", "assets/tractors/new-holland-t7-210-10.jpg"]
+    },
+    {
+      "id": 32,
+      "name": "John Deere 6R 185",
+      "model": "~185 hp",
+      "pricePerDay": 245,
+      "category": "Premium",
+      "description": "John Deere 6R 185 (~185 hp) — premium tractor with 185 hp, John Deere PowerTech PSS engine. Serviced and checked before every rental, available with rear 3-point hitch and power take-off, ideal for ploughing, transport and agricultural traction work.",
+      "specs": ["Power : 185 hp", "Year : 2022", "Operating hours : 850 h", "Unladen weight (kg) : 7,200 - 8,200", "Engine : 6 cylinders, John Deere PowerTech PSS engine", "Transmission : AutoQuad Plus / IVT gearbox, optional", "Rear 3-point hitch + PTO", "Air-conditioned cab with suspension"],
+      "images": ["assets/tractors/john-deere-6r-185.jpg", "assets/tractors/john-deere-6r-185-2.jpg"]
+    },
+    {
+      "id": 33,
+      "name": "Claas Arion 530",
+      "model": "~145 hp",
+      "pricePerDay": 175,
+      "category": "Standard",
+      "description": "Claas Arion 530 (~145 hp) — standard tractor with 145 hp, FPT engine. Serviced and checked before every rental, available with rear 3-point hitch and power take-off, ideal for ploughing, transport and agricultural traction work.",
+      "specs": ["Power : 145 hp", "Year : 2022", "Operating hours : 1,100 h", "Unladen weight (kg) : 6,000 - 6,800", "Engine : 4 cylinders, FPT engine", "Transmission : Hexashift 24x24 powershift gearbox", "Rear 3-point hitch + PTO", "Air-conditioned cab with suspension"],
+      "images": ["assets/tractors/claas-arion-530.jpg", "assets/tractors/claas-arion-530-2.jpg"]
+    },
+    {
+      "id": 34,
+      "name": "Massey Ferguson 7S.180",
+      "model": "~180 hp",
+      "pricePerDay": 210,
+      "category": "Standard",
+      "description": "Massey Ferguson 7S.180 (~180 hp) — standard tractor with 180 hp, AGCO Power engine. Serviced and checked before every rental, available with rear 3-point hitch and power take-off, ideal for ploughing, transport and agricultural traction work.",
+      "specs": ["Power : 180 hp", "Year : 2023", "Operating hours : 1,350 h", "Unladen weight (kg) : 7,200 - 8,200", "Engine : 6 cylinders, AGCO Power engine", "Transmission : Dyna-6 powershift gearbox", "Rear 3-point hitch + PTO", "Air-conditioned cab with suspension"],
+      "images": ["https://images.unsplash.com/photo-1761839257961-4dce65b72d99?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1695999939271-8e2ab5018b6a?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1719254500669-2bc432c43933?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1568680870491-590cd4e224ab?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80"]
+    },
+    {
+      "id": 35,
+      "name": "Valtra T174",
+      "model": "~180 hp",
+      "pricePerDay": 250,
+      "category": "Premium",
+      "description": "Valtra T174 (~180 hp) — premium tractor with 180 hp, AGCO Power engine. Serviced and checked before every rental, available with rear 3-point hitch and power take-off, ideal for ploughing, transport and agricultural traction work.",
+      "specs": ["Power : 180 hp", "Year : 2023", "Operating hours : 1,580 h", "Unladen weight (kg) : 7,200 - 8,200", "Engine : 6 cylinders, AGCO Power engine", "Transmission : Direct continuously variable transmission", "Rear 3-point hitch + PTO", "Air-conditioned cab with suspension"],
+      "images": ["https://images.unsplash.com/photo-1695999939271-8e2ab5018b6a?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1719254500669-2bc432c43933?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1568680870491-590cd4e224ab?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1614977645540-7abd88ba8e56?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1684677806708-f528f4950ad4?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80"]
+    },
+    {
+      "id": 36,
+      "name": "Fendt 720 Vario",
+      "model": "~220 hp max.",
+      "pricePerDay": 305,
+      "category": "Premium",
+      "description": "Fendt 720 Vario (~220 hp max.) — premium tractor with 200 hp, Deutz TCD 6.1L engine. Serviced and checked before every rental, available with rear 3-point hitch and power take-off, ideal for ploughing, transport and agricultural traction work.",
+      "specs": ["Power : 200 hp (220 hp with boost)", "Year : 2024", "Operating hours : 1,920 h", "Unladen weight (kg) : 7,200 - 8,200", "Engine : 6 cylinders, Deutz TCD 6.1L engine", "Transmission : Vario continuously variable transmission", "Rear 3-point hitch + PTO", "Air-conditioned cab with suspension"],
+      "images": ["assets/tractors/fendt-720-vario.jpg", "assets/tractors/fendt-720-vario-2.jpg", "assets/tractors/fendt-720-vario-3.jpg", "assets/tractors/fendt-720-vario-4.jpg", "assets/tractors/fendt-720-vario-5.jpg", "assets/tractors/fendt-720-vario-6.jpg", "assets/tractors/fendt-720-vario-7.jpg", "assets/tractors/fendt-720-vario-8.jpg", "assets/tractors/fendt-720-vario-9.jpg", "assets/tractors/fendt-720-vario-10.jpg", "assets/tractors/fendt-720-vario-11.jpg"]
+    },
+    {
+      "id": 37,
+      "name": "Case IH Maxxum 150",
+      "model": "~150 hp",
+      "pricePerDay": 175,
+      "category": "Standard",
+      "description": "Case IH Maxxum 150 (~150 hp) — standard tractor with 150 hp, FPT engine. Serviced and checked before every rental, available with rear 3-point hitch and power take-off, ideal for ploughing, transport and agricultural traction work.",
+      "specs": ["Power : 150 hp", "Year : 2021", "Operating hours : 2,150 h", "Unladen weight (kg) : 6,000 - 6,800", "Engine : 6 cylinders, FPT engine", "Transmission : Powershift gearbox 19x6", "Rear 3-point hitch + PTO", "Air-conditioned cab with suspension"],
+      "images": ["assets/tractors/case-ih-maxxum-150.jpg", "assets/tractors/case-ih-maxxum-150-2.jpg", "assets/tractors/case-ih-maxxum-150-3.jpg", "assets/tractors/case-ih-maxxum-150-4.jpg", "assets/tractors/case-ih-maxxum-150-5.jpg"]
+    },
+    {
+      "id": 38,
+      "name": "Deutz-Fahr 6155",
+      "model": "~155 hp",
+      "pricePerDay": 160,
+      "category": "Standard",
+      "description": "Deutz-Fahr 6155 (~155 hp) — standard tractor with 155 hp, Deutz TCD engine. Serviced and checked before every rental, available with rear 3-point hitch and power take-off, ideal for ploughing, transport and agricultural traction work.",
+      "specs": ["Power : 155 hp", "Year : 2022", "Operating hours : 480 h", "Unladen weight (kg) : 6,000 - 6,800", "Engine : 6 cylinders, Deutz TCD engine", "Transmission : Powershift gearbox 6x6", "Rear 3-point hitch + PTO", "Air-conditioned cab with suspension"],
+      "images": ["https://images.unsplash.com/photo-1684677806708-f528f4950ad4?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1761839257961-4dce65b72d99?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1695999939271-8e2ab5018b6a?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1719254500669-2bc432c43933?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1568680870491-590cd4e224ab?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80"]
+    },
+    {
+      "id": 39,
+      "name": "Kubota M6-142",
+      "model": "~140 hp",
+      "pricePerDay": 125,
+      "category": "Standard",
+      "description": "Kubota M6-142 (~140 hp) — standard tractor with 140 hp, Kubota V6108 engine. Serviced and checked before every rental, available with rear 3-point hitch and power take-off, ideal for ploughing, transport and agricultural traction work.",
+      "specs": ["Power : 140 hp", "Year : 2022", "Operating hours : 940 h", "Unladen weight (kg) : 6,000 - 6,800", "Engine : 6 cylinders, Kubota V6108 engine", "Transmission : KVT continuously variable transmission", "Rear 3-point hitch + PTO", "Air-conditioned cab with suspension"],
+      "images": ["assets/tractors/kubota-m6-142.jpg", "assets/tractors/kubota-m6-142-2.jpg", "assets/tractors/kubota-m6-142-3.jpg", "assets/tractors/kubota-m6-142-4.jpg", "assets/tractors/kubota-m6-142-5.jpg", "assets/tractors/kubota-m6-142-6.jpg"]
+    },
+    {
+      "id": 40,
+      "name": "John Deere 6M 105",
+      "model": "~105 hp",
+      "pricePerDay": 130,
+      "category": "Standard",
+      "description": "John Deere 6M 105 (~105 hp) — standard tractor with 105 hp, John Deere PowerTech engine. Serviced and checked before every rental, available with rear 3-point hitch and power take-off, ideal for ploughing, transport and agricultural traction work.",
+      "specs": ["Power : 105 hp", "Year : 2023", "Operating hours : 1,260 h", "Unladen weight (kg) : 4,800 - 5,500", "Engine : 4 cylinders, John Deere PowerTech engine", "Transmission : PowrQuad Plus 24x24 gearbox", "Rear 3-point hitch + PTO", "Air-conditioned cab with suspension"],
+      "images": ["https://images.unsplash.com/photo-1695999939271-8e2ab5018b6a?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1719254500669-2bc432c43933?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1568680870491-590cd4e224ab?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1614977645540-7abd88ba8e56?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1684677806708-f528f4950ad4?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1761839257961-4dce65b72d99?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80"]
+    },
+    {
+      "id": 41,
+      "name": "New Holland T7.230",
+      "model": "~230 hp",
+      "pricePerDay": 240,
+      "category": "Premium",
+      "description": "New Holland T7.230 (~230 hp) — premium tractor with 230 hp, FPT Cursor engine. Serviced and checked before every rental, available with rear 3-point hitch and power take-off, ideal for ploughing, transport and agricultural traction work.",
+      "specs": ["Power : 230 hp", "Year : 2023", "Operating hours : 620 h", "Unladen weight (kg) : 8,800 - 10,200", "Engine : 6 cylinders, FPT Cursor engine", "Transmission : Range Command 19x6 powershift gearbox", "Rear 3-point hitch + PTO", "Air-conditioned cab with suspension"],
+      "images": ["assets/tractors/new-holland-t7-230.jpg", "assets/tractors/new-holland-t7-230-2.jpg"]
+    },
+    {
+      "id": 42,
+      "name": "Zetor Forterra 140",
+      "model": "~140 hp",
+      "pricePerDay": 130,
+      "category": "Standard",
+      "description": "Zetor Forterra 140 (~140 hp) — standard tractor with 140 hp, Zetor engine. Serviced and checked before every rental, available with rear 3-point hitch and power take-off, ideal for ploughing, transport and agricultural traction work.",
+      "specs": ["Power : 140 hp", "Year : 2024", "Operating hours : 850 h", "Unladen weight (kg) : 6,000 - 6,800", "Engine : 6 cylinders, Zetor engine", "Transmission : HTS 30x30 mechanical gearbox", "Rear 3-point hitch + PTO", "Air-conditioned cab with suspension"],
+      "images": ["assets/tractors/zetor-forterra-140.jpg", "assets/tractors/zetor-forterra-140-2.jpg", "assets/tractors/zetor-forterra-140-3.jpg"]
+    },
+    {
+      "id": 43,
+      "name": "Kubota M5-102",
+      "model": "~100 hp",
+      "pricePerDay": 90,
+      "category": "Standard",
+      "description": "Kubota M5-102 (~100 hp) — standard tractor with 102 hp, Kubota V3800 engine. Serviced and checked before every rental, available with rear 3-point hitch and power take-off, ideal for ploughing, transport and agricultural traction work.",
+      "specs": ["Power : 102 hp", "Year : 2021", "Operating hours : 1,100 h", "Unladen weight (kg) : 4,800 - 5,500", "Engine : 4 cylinders, Kubota V3800 engine", "Transmission : Synchronised mechanical gearbox 24x24", "Rear 3-point hitch + PTO", "Air-conditioned cab with suspension"],
+      "images": ["https://images.unsplash.com/photo-1695999939271-8e2ab5018b6a?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1719254500669-2bc432c43933?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1568680870491-590cd4e224ab?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80", "https://images.unsplash.com/photo-1614977645540-7abd88ba8e56?w=400&h=300&fit=crop&auto=format&fm=jpg&q=80"]
+    }
+  ].map(t => ({
     ...t,
     description: t.description || `${t.name} (${t.model}) — ${tt('desc_suffix_tpl', {
       cat: t.category === 'Premium' ? tt('filter_premium') : tt('filter_standard')
     })}`,
-    specs: t.specs || [/~?\d+\s*ch/i.test(t.model) ? tt('spec_power', {
-      val: t.model.match(/~?\d+\s*ch/i)[0].replace('~', '')
+    specs: t.specs || [/~?\d+\s*(?:ch|hp)/i.test(t.model) ? tt('spec_power', {
+      val: t.model.match(/~?\d+\s*(?:ch|hp)/i)[0].replace('~', '')
     }) : tt('spec_range', {
       val: t.model
     }), tt('spec_category', {
