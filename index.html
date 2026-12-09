@@ -3620,10 +3620,6 @@ const LANGUAGES = [{
   label: 'Deutsch',
   flag: '🇩🇪'
 }, {
-  code: 'fr',
-  label: 'Français',
-  flag: '🇫🇷'
-}, {
   code: 'pl',
   label: 'Polski',
   flag: '🇵🇱'
@@ -3665,7 +3661,7 @@ function translate(lang, key, vars) {
 function detectInitialLang() {
   try {
     const saved = localStorage.getItem('tractorrent_lang');
-    if (saved && TRANSLATIONS.nav_admin[saved]) return saved;
+    if (saved && saved !== 'fr' && TRANSLATIONS.nav_admin[saved]) return saved;
   } catch (e) {}
   return 'en';
 }
@@ -4424,7 +4420,8 @@ function App() {
   // Suivi de réservation côté client : recherche sécurisée (email + n° de réservation) pour débloquer le téléchargement du contrat.
   const [contractLookup, setContractLookup] = React.useState({
     email: '',
-    reservationId: ''
+    reservationId: '',
+    idNumber: ''
   });
   const [contractResult, setContractResult] = React.useState(null);
   const [contractLookupLoading, setContractLookupLoading] = React.useState(false);
@@ -5052,6 +5049,139 @@ function App() {
       ...prev,
       [name]: value
     }));
+  };
+  // --- Réservation en 2 étapes (modèle d'origine, sept 2026) ---
+  // Étape 1 : disponibilité seule (sans ID). Étape 2 : adresse (sans ID).
+  // L'ID n'est saisi qu'au téléchargement du contrat (décision So, 9 déc 2026).
+  const todayISO = new Date().toISOString().slice(0, 10);
+  const [bookingData, setBookingData] = React.useState({ name: '', email: '', phone: '', days: 1, durationUnit: 'days', startDate: '', address: '', country: '' });
+  const [bookingStep, setBookingStep] = React.useState(1);
+  const [availabilityOk, setAvailabilityOk] = React.useState(false);
+  const [showModal, setShowModal] = React.useState(false);
+  const [selectedTractor, setSelectedTractor] = React.useState(null);
+  const [isCheckingAvailability, setIsCheckingAvailability] = React.useState(false);
+  const [isSubmittingBooking, setIsSubmittingBooking] = React.useState(false);
+  const bookingInputStyle = { padding: '10px', borderRadius: '8px', border: '1px solid #333', backgroundColor: theme.surfaceAlt, color: '#fff' };
+  const getEffectiveDays = () => {
+    const raw = parseInt(bookingData.days, 10) || 0;
+    if (bookingData.durationUnit === 'months') return raw * 30;
+    if (bookingData.durationUnit === 'weeks') return raw * 7;
+    return raw;
+  };
+  const calculateTotal = () => {
+    if (!selectedTractor) return 0;
+    return selectedTractor.pricePerDay * getEffectiveDays();
+  };
+  const openBookingModal = t => {
+    setSelectedTractor(t);
+    setBookingData({ name: '', email: '', phone: '', days: 1, durationUnit: 'days', startDate: '', address: '', country: '' });
+    setBookingStep(1);
+    setAvailabilityOk(false);
+    setDetailTractor(null);
+    setShowModal(true);
+  };
+  const checkStep1Availability = e => {
+    e.preventDefault();
+    if (isCheckingAvailability) return;
+    const daysNum = getEffectiveDays();
+    if (!bookingData.startDate || bookingData.startDate < todayISO) {
+      setMessage(tt('err_startDatePast'));
+      setTimeout(() => setMessage(''), 4000);
+      return;
+    }
+    if (!daysNum || daysNum < 1 || daysNum > 365) {
+      setMessage(tt('err_daysRange'));
+      setTimeout(() => setMessage(''), 4000);
+      return;
+    }
+    setIsCheckingAvailability(true);
+    checkAvailabilityConflict(selectedTractor.name, bookingData.startDate, daysNum).then(({ conflict }) => {
+      setIsCheckingAvailability(false);
+      if (conflict) {
+        setMessage(tt('err_conflict'));
+        setTimeout(() => setMessage(''), 6000);
+        return;
+      }
+      setAvailabilityOk(true);
+      setBookingStep(2);
+    });
+  };
+  const submitBooking = e => {
+    e.preventDefault();
+    if (isSubmittingBooking) return;
+    const daysNum = getEffectiveDays();
+    if (!bookingData.startDate || bookingData.startDate < todayISO) {
+      setMessage(tt('err_startDatePast'));
+      setTimeout(() => setMessage(''), 4000);
+      return;
+    }
+    if (!daysNum || daysNum < 1 || daysNum > 365) {
+      setMessage(tt('err_daysRange'));
+      setTimeout(() => setMessage(''), 4000);
+      return;
+    }
+    setIsSubmittingBooking(true);
+    checkAvailabilityConflict(selectedTractor.name, bookingData.startDate, daysNum).then(({ conflict }) => {
+      if (conflict) {
+        setIsSubmittingBooking(false);
+        setMessage(tt('err_conflict'));
+        setTimeout(() => setMessage(''), 6000);
+        return;
+      }
+      finalizeBooking(daysNum);
+    });
+  };
+  const finalizeBooking = daysNum => {
+    const totalPrice = calculateTotal();
+    const durationLabel = daysNum + ' jour(s)' + (bookingData.durationUnit === 'months' ? ' (' + bookingData.days + ' mois)' : bookingData.durationUnit === 'weeks' ? ' (' + bookingData.days + ' semaine(s))' : '');
+    const messageToAdmin = 'Bonjour, je sollicite une réservation pour le tracteur ' + selectedTractor.name + ' (Modèle : ' + selectedTractor.model + '). Période : ' + durationLabel + ' à partir du ' + bookingData.startDate + '. Montant : ' + totalPrice + ' €. Veuillez communiquer l\u2019IBAN pour paiement. Nom : ' + bookingData.name + ', Email : ' + bookingData.email + ', Téléphone : ' + bookingData.phone + '.';
+    const resData = {
+      tractorName: selectedTractor.name,
+      model: selectedTractor.model,
+      days: daysNum,
+      total: totalPrice,
+      startDate: bookingData.startDate,
+      name: bookingData.name,
+      email: bookingData.email,
+      phone: bookingData.phone,
+      address: bookingData.address,
+      country: bookingData.country,
+      idNumber: ''
+    };
+    if (isEmailJsConfigured()) {
+      window.emailjs.init(EMAILJS_PUBLIC_KEY);
+      window.emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+        to_name: 'Administrateur',
+        from_name: bookingData.name,
+        from_email: bookingData.email,
+        message: messageToAdmin,
+        phone: bookingData.phone,
+        tractor_name: selectedTractor.name
+      }).then(() => {
+        recordReservation('En attente d\u2019envoi de l\u2019IBAN', resData).then(id => {
+          setIsSubmittingBooking(false);
+          setShowModal(false);
+          setMessage(id ? tt('success_emailSent_tpl', { id: id }) : tt('warn_notRecorded'));
+          setTimeout(() => setMessage(''), 9000);
+        });
+      }, () => {
+        recordReservation('Reçue (envoi email à confirmer manuellement)', resData).then(id => {
+          setIsSubmittingBooking(false);
+          setShowModal(false);
+          setMessage(id ? tt('warn_emailFailed_tpl', { id: id }) : tt('err_bothFailed'));
+          setTimeout(() => setMessage(''), 7000);
+        });
+      });
+      return;
+    }
+    recordReservation('En attente de contact (mode démo — EmailJS non configuré)', resData).then(id => {
+      setIsSubmittingBooking(false);
+      setShowModal(false);
+      setMessage(id ? tt('success_demoMode_tpl', { id: id }) : tt('warn_notRecorded'));
+      setTimeout(() => setMessage(''), 7000);
+    });
+    const mailtoLink = 'mailto:' + settings.adminEmail + '?subject=' + encodeURIComponent('Demande de réservation — ' + selectedTractor.name) + '&body=' + encodeURIComponent(messageToAdmin);
+    window.open(mailtoLink, '_blank');
   };
   // Convertit la saisie (jours OU mois) en un nombre de jours réel utilisé pour le prix,
   // la vérification de conflit et l'enregistrement — 1 mois = 30 jours (approximation standard).
@@ -6283,7 +6413,7 @@ function App() {
       opacity: 0.6
     }
   }, tt('price_perDay'))), /*#__PURE__*/React.createElement("button", {
-    onClick: () => openConfigurator(t),
+    onClick: () => openBookingModal(t),
     style: {
       backgroundColor: theme.primary,
       border: 'none',
@@ -6294,7 +6424,7 @@ function App() {
       fontSize: '13px',
       cursor: 'pointer'
     }
-  }, tt('cfg_configure')))))))), /*#__PURE__*/React.createElement("div", {
+  }, tt('book_button')))))))), /*#__PURE__*/React.createElement("div", {
     id: "configurateur",
     style: {
       padding: '0 20px 40px'
@@ -6812,7 +6942,29 @@ function App() {
       backgroundColor: theme.surfaceAlt,
       color: '#fff'
     }
-  }), /*#__PURE__*/React.createElement("button", {
+  }), /*#__PURE__*/React.createElement("input", {
+    type: "text",
+    required: true,
+    placeholder: tt('field_idNumber'),
+    value: contractLookup.idNumber,
+    onChange: e => setContractLookup(prev => ({
+      ...prev,
+      idNumber: e.target.value
+    })),
+    style: {
+      padding: '10px',
+      borderRadius: '8px',
+      border: '1px solid #333',
+      backgroundColor: theme.surfaceAlt,
+      color: '#fff'
+    }
+  }), /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontSize: '11px',
+      opacity: 0.6,
+      margin: '-2px 0 2px'
+    }
+  }, tt('field_idHelp')), /*#__PURE__*/React.createElement("button", {
     type: "submit",
     disabled: contractLookupLoading,
     style: {
@@ -6851,7 +7003,7 @@ function App() {
       margin: '4px 0 8px'
     }
   }, tt('contract_reservationPrefix'), " #", contractResult.id, " · ", statusLabel(contractResult.status)), contractResult.status.includes('Paiement confirmé') ? /*#__PURE__*/React.createElement("button", {
-    onClick: () => generateContractPDF(contractResult),
+    onClick: () => generateContractPDF({ ...contractResult, clientIdNumber: contractLookup.idNumber.trim() }),
     style: {
       backgroundColor: theme.primary,
       border: 'none',
@@ -8406,7 +8558,7 @@ function App() {
       opacity: 0.6
     }
   }, tt('price_perDay'))), /*#__PURE__*/React.createElement("button", {
-    onClick: () => openConfigurator(detailTractor),
+    onClick: () => openBookingModal(detailTractor),
     style: {
       backgroundColor: theme.primary,
       border: 'none',
@@ -8417,7 +8569,297 @@ function App() {
       fontSize: '14px',
       cursor: 'pointer'
     }
-  }, tt('cfg_configure'))))), showTermsModal && /*#__PURE__*/React.createElement("div", {
+  }, tt('book_button'))))), showModal && selectedTractor && /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'fixed',
+      inset: 0,
+      backgroundColor: 'rgba(0,0,0,0.7)',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      zIndex: 1000,
+      padding: '16px'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      backgroundColor: '#1c1c1c',
+      borderRadius: '14px',
+      maxWidth: '420px',
+      width: '100%',
+      maxHeight: '90vh',
+      overflowY: 'auto',
+      border: '1px solid #333'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      padding: '18px',
+      borderBottom: '1px solid #2a2a2a',
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center'
+    }
+  }, /*#__PURE__*/React.createElement("h3", {
+    style: {
+      margin: 0,
+      fontSize: '16px'
+    }
+  }, selectedTractor.name), /*#__PURE__*/React.createElement("span", {
+    onClick: () => setShowModal(false),
+    role: "button",
+    tabIndex: 0,
+    "aria-label": tt('booking_closeAria'),
+    style: {
+      cursor: 'pointer',
+      opacity: 0.6
+    }
+  }, "✕")), (selectedTractor.description || selectedTractor.specs && selectedTractor.specs.length > 0) && /*#__PURE__*/React.createElement("div", {
+    style: {
+      padding: '14px 18px',
+      borderBottom: '1px solid #2a2a2a'
+    }
+  }, selectedTractor.description && /*#__PURE__*/React.createElement("p", {
+    style: {
+      margin: '0 0 10px',
+      fontSize: '13px',
+      opacity: 0.75,
+      lineHeight: 1.5
+    }
+  }, translatedDescription(selectedTractor)), selectedTractor.specs && selectedTractor.specs.length > 0 && /*#__PURE__*/React.createElement("ul", {
+    style: {
+      margin: 0,
+      paddingLeft: '18px',
+      fontSize: '12px',
+      opacity: 0.7,
+      lineHeight: 1.7
+    }
+  }, selectedTractor.specs.map((s, i) => /*#__PURE__*/React.createElement("li", {
+    key: i
+  }, translateSpecLine(s))))), /*#__PURE__*/React.createElement("form", {
+    onSubmit: bookingStep === 1 ? checkStep1Availability : submitBooking,
+    style: {
+      padding: '18px',
+      display: 'flex',
+      flexDirection: 'column',
+      gap: '10px'
+    }
+  }, /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontSize: '11px',
+      opacity: 0.5,
+      margin: '-4px 0 4px',
+      textTransform: 'uppercase',
+      letterSpacing: '0.04em'
+    }
+  }, bookingStep === 1 ? tt('step1_title') : tt('step2_title')), bookingStep === 1 && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("input", {
+    name: "name",
+    placeholder: tt('field_fullName'),
+    required: true,
+    value: bookingData.name,
+    onChange: handleInputChange,
+    style: bookingInputStyle
+  }), /*#__PURE__*/React.createElement("input", {
+    name: "email",
+    type: "email",
+    placeholder: tt('field_email'),
+    required: true,
+    value: bookingData.email,
+    onChange: handleInputChange,
+    style: bookingInputStyle
+  }), /*#__PURE__*/React.createElement("input", {
+    name: "phone",
+    placeholder: tt('field_phone'),
+    value: bookingData.phone,
+    onChange: handleInputChange,
+    style: bookingInputStyle
+  }), /*#__PURE__*/React.createElement("input", {
+    name: "country",
+    placeholder: tt('field_country'),
+    required: true,
+    value: bookingData.country,
+    onChange: handleInputChange,
+    style: bookingInputStyle
+  }), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
+    htmlFor: "tr-start-date",
+    style: {
+      display: 'block',
+      fontSize: '11px',
+      opacity: 0.6,
+      marginBottom: '4px'
+    }
+  }, tt('field_startDateLabel')), /*#__PURE__*/React.createElement("input", {
+    id: "tr-start-date",
+    name: "startDate",
+    type: "date",
+    required: true,
+    min: todayISO,
+    value: bookingData.startDate,
+    onChange: handleInputChange,
+    style: {
+      width: '100%',
+      padding: '10px',
+      borderRadius: '8px',
+      border: '1px solid #333',
+      backgroundColor: theme.surfaceAlt,
+      color: '#fff',
+      boxSizing: 'border-box'
+    }
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
+    style: {
+      display: 'block',
+      fontSize: '11px',
+      opacity: 0.6,
+      marginBottom: '4px'
+    }
+  }, tt('field_durationLabel')), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: '8px'
+    }
+  }, /*#__PURE__*/React.createElement("input", {
+    name: "days",
+    type: "number",
+    min: "1",
+    max: bookingData.durationUnit === 'months' ? 12 : bookingData.durationUnit === 'weeks' ? 52 : 365,
+    required: true,
+    value: bookingData.days,
+    onChange: handleInputChange,
+    style: {
+      width: '90px',
+      padding: '10px',
+      borderRadius: '8px',
+      border: '1px solid #333',
+      backgroundColor: theme.surfaceAlt,
+      color: '#fff'
+    }
+  }), /*#__PURE__*/React.createElement("select", {
+    name: "durationUnit",
+    "aria-label": tt('field_unit_aria'),
+    value: bookingData.durationUnit || 'days',
+    onChange: handleInputChange,
+    style: {
+      flex: 1,
+      padding: '10px',
+      borderRadius: '8px',
+      border: '1px solid #333',
+      backgroundColor: theme.surfaceAlt,
+      color: '#fff'
+    }
+  }, /*#__PURE__*/React.createElement("option", {
+    value: "days"
+  }, tt('field_unit_days')), /*#__PURE__*/React.createElement("option", {
+    value: "weeks"
+  }, tt('field_unit_weeks')), /*#__PURE__*/React.createElement("option", {
+    value: "months"
+  }, tt('field_unit_months'))))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      backgroundColor: theme.surfaceAlt,
+      borderRadius: '8px',
+      padding: '12px',
+      display: 'flex',
+      justifyContent: 'space-between',
+      fontWeight: 700
+    }
+  }, /*#__PURE__*/React.createElement("span", null, tt('total_label')), /*#__PURE__*/React.createElement("span", null, calculateTotal(), " €")), /*#__PURE__*/React.createElement("button", {
+    type: "submit",
+    disabled: isCheckingAvailability,
+    style: {
+      backgroundColor: theme.primary,
+      border: 'none',
+      color: '#fff',
+      padding: '12px',
+      borderRadius: '8px',
+      fontWeight: 700,
+      cursor: isCheckingAvailability ? 'not-allowed' : 'pointer',
+      opacity: isCheckingAvailability ? 0.7 : 1
+    }
+  }, isCheckingAvailability ? tt('btn_checking') : tt('btn_checkAvailability'))), bookingStep === 2 && /*#__PURE__*/React.createElement(React.Fragment, null, availabilityOk && /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontSize: '12px',
+      color: '#4ade80',
+      margin: '-4px 0 2px'
+    }
+  }, tt('availability_confirmed')), /*#__PURE__*/React.createElement("input", {
+    name: "address",
+    placeholder: tt('field_address'),
+    required: true,
+    value: bookingData.address,
+    onChange: handleInputChange,
+    style: bookingInputStyle
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      backgroundColor: theme.surfaceAlt,
+      borderRadius: '8px',
+      padding: '12px',
+      display: 'flex',
+      justifyContent: 'space-between',
+      fontWeight: 700
+    }
+  }, /*#__PURE__*/React.createElement("span", null, tt('total_label')), /*#__PURE__*/React.createElement("span", null, calculateTotal(), " €")), /*#__PURE__*/React.createElement("label", {
+    style: {
+      fontSize: '12px',
+      display: 'flex',
+      alignItems: 'flex-start',
+      gap: '8px',
+      opacity: 0.85
+    }
+  }, /*#__PURE__*/React.createElement("input", {
+    type: "checkbox",
+    required: true,
+    style: {
+      marginTop: '2px'
+    }
+  }), /*#__PURE__*/React.createElement("span", null, tt('terms_acceptPrefix'), ' ', /*#__PURE__*/React.createElement("span", {
+    onClick: e => {
+      e.preventDefault();
+      setShowTermsModal(true);
+    },
+    role: "button",
+    tabIndex: 0,
+    style: {
+      color: theme.primary,
+      textDecoration: 'underline',
+      cursor: 'pointer'
+    }
+  }, tt('terms_acceptLink')))), /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontSize: '11px',
+      opacity: 0.6,
+      lineHeight: 1.5,
+      margin: '-2px 0 2px'
+    }
+  }, tt('confirmation_disclaimer')), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: '8px'
+    }
+  }, /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => setBookingStep(1),
+    style: {
+      backgroundColor: '#2a2a2a',
+      border: 'none',
+      color: '#fff',
+      padding: '12px 16px',
+      borderRadius: '8px',
+      fontWeight: 600,
+      cursor: 'pointer'
+    }
+  }, tt('btn_back')), /*#__PURE__*/React.createElement("button", {
+    type: "submit",
+    disabled: isSubmittingBooking,
+    style: {
+      flex: 1,
+      backgroundColor: theme.primary,
+      border: 'none',
+      color: '#fff',
+      padding: '12px',
+      borderRadius: '8px',
+      fontWeight: 700,
+      cursor: isSubmittingBooking ? 'not-allowed' : 'pointer',
+      opacity: isSubmittingBooking ? 0.7 : 1
+    }
+  }, isSubmittingBooking ? tt('submit_sending') : tt('btn_reserveNow')))))))
+, showTermsModal && /*#__PURE__*/React.createElement("div", {
     onClick: () => setShowTermsModal(false),
     style: {
       position: 'fixed',
