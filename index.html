@@ -5061,7 +5061,6 @@ function App() {
   const [selectedTractor, setSelectedTractor] = React.useState(null);
   const [isCheckingAvailability, setIsCheckingAvailability] = React.useState(false);
   const [isSubmittingBooking, setIsSubmittingBooking] = React.useState(false);
-  const bookingInputStyle = { padding: '10px', borderRadius: '8px', border: '1px solid #333', backgroundColor: theme.surfaceAlt, color: '#fff' };
   const getEffectiveDays = () => {
     const raw = parseInt(bookingData.days, 10) || 0;
     if (bookingData.durationUnit === 'months') return raw * 30;
@@ -5886,6 +5885,8 @@ function App() {
     surface: shadeSurface(settings.bgColor, bgIsDark ? 0.05 : -0.05),
     surfaceAlt: shadeSurface(settings.bgColor, bgIsDark ? 0.035 : -0.035)
   };
+  // Après theme : utilise theme.surfaceAlt.
+  const bookingInputStyle = { padding: '10px', borderRadius: '8px', border: '1px solid #333', backgroundColor: theme.surfaceAlt, color: '#fff' };
   const filteredTractors = tractors.filter(t => {
     const matchesCategory = categoryFilter === 'Toutes' || t.category === categoryFilter;
     const matchesLocation = locationFilter === 'Toutes' || t.location === locationFilter;
