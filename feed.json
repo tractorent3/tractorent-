@@ -7,24 +7,65 @@
     "date": "2026-12-03",
     "category": "Guide",
     "body": [
-      {"p": "Renting a tractor used to mean phone calls, paper forms and days of waiting. On TractoRent the whole process happens online: you browse the catalogue, configure your rental yourself, send an offer request, and download your contract from the site once your payment is confirmed. This guide walks you through each step."},
-      {"h2": "Step 1 – Choose the right tractor"},
-      {"p": "The catalogue lists 43 tractors, from the Kubota M5-102 at 90 euros per day to the John Deere 8R 410 at 430 euros per day. Every tractor shows its power, year, hours of use, transmission and daily rate. Start from the work, not the brand: a 90–110 hp tractor handles light work and transport, 125–180 hp covers most farm work, and 210 hp and above is for heavy tillage and haulage."},
-      {"h2": "Step 2 – Configure your rental"},
-      {"p": "Open the configurator and set four things:"},
-      {"ul": ["The tractor model — pick it from the catalogue or pre-fill it from a tractor card.", "The rental period — start and end months. Rentals run from 1 to 24 months.", "The operating hours — how many hours you plan to use, from 100 to 2,000 hours (500 hours by default).", "The deductible — the excess you choose, from 0 to 5,000 euros (1,000 euros by default).", "The equipment — GPS guidance, RTK guidance, front PTO and front linkage, if you need them."]},
-      {"p": "The price updates live as you configure: the monthly rate is the daily rate times 30 days, the total is the monthly rate times the number of months, and the price per operating hour is the total divided by your hours. The deductible and the equipment do not change the price shown — they are passed in your request and confirmed in the offer."},
-      {"h2": "Step 3 – Request an offer"},
-      {"p": "Fill in your contact details — name, email, phone, full address, country and ID or passport number — and accept the rental terms. These details are used to generate your rental contract, so enter them exactly as they appear on your ID. Then send the request. The team validates it and sends the payment details by email."},
-      {"h2": "Step 4 – Pay and download your contract"},
-      {"p": "Once your payment is confirmed, your contract becomes available for download on the site itself. You need only your reservation reference and the email address you used for the request. The contract stays available throughout the rental period and for at least 30 days after you return the tractor."},
-      {"h2": "What you need before you start"},
-      {"p": "Have your ID or passport number ready, a valid email address you can access, and a clear idea of your dates and hours. If you are unsure about the tractor size or the hours, ask the team at admintractorent@gmail.com before sending your request — it is faster to adjust an offer than to amend a contract."}
+      {
+        "p": "Renting a tractor used to mean phone calls, paper forms and days of waiting. On TractoRent the whole process happens online: you browse the catalogue, configure your rental yourself, send an offer request, and download your contract from the site once your payment is confirmed. This guide walks you through each step."
+      },
+      {
+        "h2": "Step 1 – Choose the right tractor"
+      },
+      {
+        "p": "The catalogue lists 43 tractors, from the Kubota M5-102 at 90 euros per day to the John Deere 8R 410 at 430 euros per day. Every tractor shows its power, year, hours of use, transmission and daily rate. Start from the work, not the brand: a 90–110 hp tractor handles light work and transport, 125–180 hp covers most farm work, and 210 hp and above is for heavy tillage and haulage."
+      },
+      {
+        "h2": "Step 2 – Configure your rental"
+      },
+      {
+        "p": "Open the configurator and set four things:"
+      },
+      {
+        "ul": [
+          "The tractor model — pick it from the catalogue or pre-fill it from a tractor card.",
+          "The rental period — start and end months. Rentals run from 1 to 24 months.",
+          "The operating hours — how many hours you plan to use, from 100 to 2,000 hours (500 hours by default).",
+          "The deductible — the excess you choose, from 0 to 5,000 euros (1,000 euros by default).",
+          "The equipment — GPS guidance, RTK guidance, front PTO and front linkage, if you need them."
+        ]
+      },
+      {
+        "p": "The price updates live as you configure: the monthly rate is the daily rate times 30 days, the total is the monthly rate times the number of months, and the price per operating hour is the total divided by your hours. The deductible and the equipment do not change the price shown — they are passed in your request and confirmed in the offer."
+      },
+      {
+        "h2": "Step 3 – Request an offer"
+      },
+      {
+        "p": "Fill in your contact details — name, email, phone, full address, country and ID or passport number — and accept the rental terms. These details are used to generate your rental contract, so enter them exactly as they appear on your ID. Then send the request. The team validates it and sends the payment details by email."
+      },
+      {
+        "h2": "Step 4 – Pay and download your contract"
+      },
+      {
+        "p": "Once your payment is confirmed, your contract becomes available for download on the site itself. You need only your reservation reference and the email address you used for the request. The contract stays available throughout the rental period and for at least 30 days after you return the tractor."
+      },
+      {
+        "h2": "What you need before you start"
+      },
+      {
+        "p": "Have your ID or passport number ready, a valid email address you can access, and a clear idea of your dates and hours. If you are unsure about the tractor size or the hours, ask the team at admintractorent@gmail.com before sending your request — it is faster to adjust an offer than to amend a contract."
+      }
     ],
     "faq": [
-      {"q": "Do I need an account to rent a tractor?", "a": "No. You browse the catalogue, configure your rental and send an offer request without creating an account. The admin login on the site is only for the agency."},
-      {"q": "How long does it take to get an offer?", "a": "Your request goes to the team for validation, and the payment details are sent by email. If you have not heard back, contact the team directly at admintractorent@gmail.com with your name and the tractor model."},
-      {"q": "Can I change my dates after sending a request?", "a": "Contact the team as soon as possible at admintractorent@gmail.com. Changes are easiest before the offer is confirmed and the contract is generated — and any extension of a running rental must be requested in writing at least 48 hours before the end of the rental period."}
+      {
+        "q": "Do I need an account to rent a tractor?",
+        "a": "No. You browse the catalogue, configure your rental and send an offer request without creating an account. The admin login on the site is only for the agency."
+      },
+      {
+        "q": "How long does it take to get an offer?",
+        "a": "Your request goes to the team for validation, and the payment details are sent by email. If you have not heard back, contact the team directly at admintractorent@gmail.com with your name and the tractor model."
+      },
+      {
+        "q": "Can I change my dates after sending a request?",
+        "a": "Contact the team as soon as possible at admintractorent@gmail.com. Changes are easiest before the offer is confirmed and the contract is generated — and any extension of a running rental must be requested in writing at least 48 hours before the end of the rental period."
+      }
     ]
   },
   {
@@ -35,23 +76,61 @@
     "date": "2026-12-03",
     "category": "Pricing",
     "body": [
-      {"p": "The price of a tractor rental depends on one thing above all: the tractor. A compact 100 hp tractor costs a fraction of a 410 hp flagship. Here is exactly how rental prices work on TractoRent, with real rates from the catalogue."},
-      {"h2": "Daily rates in the catalogue"},
-      {"p": "Daily rates run from 90 to 430 euros:"},
-      {"ul": ["90–110 euros per day: Kubota M5-102 (90 euros), New Holland T5.90S (95 euros), Deutz-Fahr 5095 (100 euros), John Deere 5105M (130 euros).", "145–215 euros per day: Kubota M7-171 (145 euros), Massey Ferguson 5S.125 (145 euros), New Holland T6.180 (170 euros), Case IH Puma 150 (175 euros), John Deere 6M 155 (195 euros), Massey Ferguson 7S.180 (210 euros).", "230–335 euros per day: Fendt 516 Vario (230 euros), John Deere 6R 185 (245 euros), Steyr 6150 Profi (250 euros), John Deere 6R 250 (325 euros), Fendt 724 Vario (335 euros).", "350–430 euros per day: John Deere 6210R (350 euros), Fendt 728 Vario (380 euros), John Deere 8R 410 (430 euros)."]},
-      {"h2": "How the monthly price is calculated"},
-      {"p": "The monthly rate is the daily rate multiplied by 30 days, and the total is the monthly rate multiplied by the number of months. For example, a Kubota M5-102 at 90 euros per day costs 2,700 euros per month. A New Holland T6.180 at 170 euros per day costs 5,100 euros per month. A John Deere 6R 250 at 325 euros per day costs 9,750 euros per month — 29,250 euros for three months."},
-      {"h2": "Price per operating hour"},
-      {"p": "The configurator also shows a price per operating hour: the total divided by the hours you plan to use. Take the John Deere 6R 250 for three months (29,250 euros): at 500 hours that is 58.50 euros per hour, and at 1,000 hours it is 29.25 euros per hour. The more hours you genuinely use over the same period, the lower the cost per hour."},
-      {"h2": "What the deductible and equipment do to the price"},
-      {"p": "Nothing is added to the displayed price for the deductible or the equipment. You choose a deductible between 0 and 5,000 euros and tick the equipment you need — GPS guidance, RTK guidance, front PTO, front linkage — and they are passed in your request and confirmed in the offer. The price you see in the configurator is built only from the daily rate, the months and the hours."},
-      {"h2": "Short or long rental?"},
-      {"p": "Rentals run from 1 to 24 months. A longer rental costs more in total because the total is the monthly rate times the number of months — so match the months to the job. If you only need a tractor for one month, renting three months for the same 500 hours triples the total and triples the price per hour."}
+      {
+        "p": "The price of a tractor rental depends on one thing above all: the tractor. A compact 100 hp tractor costs a fraction of a 410 hp flagship. Here is exactly how rental prices work on TractoRent, with real rates from the catalogue."
+      },
+      {
+        "h2": "Daily rates in the catalogue"
+      },
+      {
+        "p": "Daily rates run from 90 to 430 euros:"
+      },
+      {
+        "ul": [
+          "90–110 euros per day: Kubota M5-102 (90 euros), New Holland T5.90S (95 euros), Deutz-Fahr 5095 (100 euros), John Deere 5105M (130 euros).",
+          "145–215 euros per day: Kubota M7-171 (145 euros), Massey Ferguson 5S.125 (145 euros), New Holland T6.180 (170 euros), Case IH Puma 150 (175 euros), John Deere 6M 155 (195 euros), Massey Ferguson 7S.180 (210 euros).",
+          "230–335 euros per day: Fendt 516 Vario (230 euros), John Deere 6R 185 (245 euros), Steyr 6150 Profi (250 euros), John Deere 6R 250 (325 euros), Fendt 724 Vario (335 euros).",
+          "350–430 euros per day: John Deere 6210R (350 euros), Fendt 728 Vario (380 euros), John Deere 8R 410 (430 euros)."
+        ]
+      },
+      {
+        "h2": "How the monthly price is calculated"
+      },
+      {
+        "p": "The monthly rate is the daily rate multiplied by 30 days, and the total is the monthly rate multiplied by the number of months. For example, a Kubota M5-102 at 90 euros per day costs 2,700 euros per month. A New Holland T6.180 at 170 euros per day costs 5,100 euros per month. A John Deere 6R 250 at 325 euros per day costs 9,750 euros per month — 29,250 euros for three months."
+      },
+      {
+        "h2": "Price per operating hour"
+      },
+      {
+        "p": "The configurator also shows a price per operating hour: the total divided by the hours you plan to use. Take the John Deere 6R 250 for three months (29,250 euros): at 500 hours that is 58.50 euros per hour, and at 1,000 hours it is 29.25 euros per hour. The more hours you genuinely use over the same period, the lower the cost per hour."
+      },
+      {
+        "h2": "What the deductible and equipment do to the price"
+      },
+      {
+        "p": "Nothing is added to the displayed price for the deductible or the equipment. You choose a deductible between 0 and 5,000 euros and tick the equipment you need — GPS guidance, RTK guidance, front PTO, front linkage — and they are passed in your request and confirmed in the offer. The price you see in the configurator is built only from the daily rate, the months and the hours."
+      },
+      {
+        "h2": "Short or long rental?"
+      },
+      {
+        "p": "Rentals run from 1 to 24 months. A longer rental costs more in total because the total is the monthly rate times the number of months — so match the months to the job. If you only need a tractor for one month, renting three months for the same 500 hours triples the total and triples the price per hour."
+      }
     ],
     "faq": [
-      {"q": "What is the cheapest tractor to rent?", "a": "The Kubota M5-102 at 90 euros per day, followed by the New Holland T5.90S at 95 euros per day and the Deutz-Fahr 5095 at 100 euros per day. These are compact tractors of around 90–100 hp, suited to light work and transport."},
-      {"q": "Is there a minimum rental period?", "a": "Yes — rentals are configured in whole months, from 1 to 24 months. The start month defaults to next month and the end month to three months later, but you can change both in the configurator."},
-      {"q": "Do I pay per hour?", "a": "No. You pay the total for the period (monthly rate times months). The price per operating hour is shown only to help you compare — it is the total divided by the hours you plan to use."}
+      {
+        "q": "What is the cheapest tractor to rent?",
+        "a": "The Kubota M5-102 at 90 euros per day, followed by the New Holland T5.90S at 95 euros per day and the Deutz-Fahr 5095 at 100 euros per day. These are compact tractors of around 90–100 hp, suited to light work and transport."
+      },
+      {
+        "q": "Is there a minimum rental period?",
+        "a": "Yes — rentals are configured in whole months, from 1 to 24 months. The start month defaults to next month and the end month to three months later, but you can change both in the configurator."
+      },
+      {
+        "q": "Do I pay per hour?",
+        "a": "No. You pay the total for the period (monthly rate times months). The price per operating hour is shown only to help you compare — it is the total divided by the hours you plan to use."
+      }
     ]
   },
   {
@@ -62,22 +141,53 @@
     "date": "2026-12-03",
     "category": "Guide",
     "body": [
-      {"p": "The single most important choice when renting a tractor is the size. Too small and the tractor struggles, burns fuel and loses time; too big and you pay for power you never use. Horsepower is the simplest way to size the job — here is how the catalogue breaks down."},
-      {"h2": "Light work and transport: 90–110 hp"},
-      {"p": "For yard work, light transport, mowing and small implements, a compact tractor is enough — and cheapest. The Kubota M5-102 (around 100 hp, 90 euros per day), the New Holland T5.90S (around 90 hp, 95 euros per day), the Deutz-Fahr 5095 (around 95 hp, 100 euros per day) and the John Deere 5105M (around 105 hp, 130 euros per day) all sit in this class."},
-      {"h2": "Everyday farm work: 125–180 hp"},
-      {"p": "This is the sweet spot for most farms: ploughing, seeding, spraying, baling and road transport. Good picks are the Massey Ferguson 5S.125 (around 125 hp, 145 euros per day), the New Holland T6.180 (145 hp, 170 euros per day), the Case IH Puma 150 (around 150 hp, 175 euros per day), the John Deere 6M 155 (around 155 hp, 195 euros per day) and the Massey Ferguson 7S.180 (around 180 hp, 210 euros per day)."},
-      {"h2": "Heavy work: 210–280 hp"},
-      {"p": "Heavy tillage, large trailers and long days call for more power. The New Holland T7.210 (around 210 hp, 215 euros per day), the Fendt 516 Vario (around 165 hp, 230 euros per day), the John Deere 6R 250 (around 250 hp, 325 euros per day), the Fendt 724 Vario (around 240 hp, 335 euros per day) and the Fendt 728 Vario (279 hp, 380 euros per day) cover this range."},
-      {"h2": "The biggest jobs: 300 hp and above"},
-      {"p": "For the heaviest draft work and the largest implements, the catalogue tops out with the John Deere 8R 410 at 430 euros per day — 410 hp of pulling power. Reserve this class for jobs that genuinely need it; at 430 euros a day it is the most expensive machine in the fleet."},
-      {"h2": "More than horsepower"},
-      {"p": "Power is the starting point, not the whole story. Check the transmission — most premium models use a continuously variable transmission (CVT or Vario) — the PTO speeds (540/540E/1000 rpm on the Steyr 6150 Profi, for example), and whether you need front linkage or a front PTO for your implement. These options are ticked in the configurator and confirmed in the offer. If in doubt, describe your implement and your field to the team at admintractorent@gmail.com before you book."}
+      {
+        "p": "The single most important choice when renting a tractor is the size. Too small and the tractor struggles, burns fuel and loses time; too big and you pay for power you never use. Horsepower is the simplest way to size the job — here is how the catalogue breaks down."
+      },
+      {
+        "h2": "Light work and transport: 90–110 hp"
+      },
+      {
+        "p": "For yard work, light transport, mowing and small implements, a compact tractor is enough — and cheapest. The Kubota M5-102 (around 100 hp, 90 euros per day), the New Holland T5.90S (around 90 hp, 95 euros per day), the Deutz-Fahr 5095 (around 95 hp, 100 euros per day) and the John Deere 5105M (around 105 hp, 130 euros per day) all sit in this class."
+      },
+      {
+        "h2": "Everyday farm work: 125–180 hp"
+      },
+      {
+        "p": "This is the sweet spot for most farms: ploughing, seeding, spraying, baling and road transport. Good picks are the Massey Ferguson 5S.125 (around 125 hp, 145 euros per day), the New Holland T6.180 (145 hp, 170 euros per day), the Case IH Puma 150 (around 150 hp, 175 euros per day), the John Deere 6M 155 (around 155 hp, 195 euros per day) and the Massey Ferguson 7S.180 (around 180 hp, 210 euros per day)."
+      },
+      {
+        "h2": "Heavy work: 210–280 hp"
+      },
+      {
+        "p": "Heavy tillage, large trailers and long days call for more power. The New Holland T7.210 (around 210 hp, 215 euros per day), the Fendt 516 Vario (around 165 hp, 230 euros per day), the John Deere 6R 250 (around 250 hp, 325 euros per day), the Fendt 724 Vario (around 240 hp, 335 euros per day) and the Fendt 728 Vario (279 hp, 380 euros per day) cover this range."
+      },
+      {
+        "h2": "The biggest jobs: 300 hp and above"
+      },
+      {
+        "p": "For the heaviest draft work and the largest implements, the catalogue tops out with the John Deere 8R 410 at 430 euros per day — 410 hp of pulling power. Reserve this class for jobs that genuinely need it; at 430 euros a day it is the most expensive machine in the fleet."
+      },
+      {
+        "h2": "More than horsepower"
+      },
+      {
+        "p": "Power is the starting point, not the whole story. Check the transmission — most premium models use a continuously variable transmission (CVT or Vario) — the PTO speeds (540/540E/1000 rpm on the Steyr 6150 Profi, for example), and whether you need front linkage or a front PTO for your implement. These options are ticked in the configurator and confirmed in the offer. If in doubt, describe your implement and your field to the team at admintractorent@gmail.com before you book."
+      }
     ],
     "faq": [
-      {"q": "What happens if I rent a tractor that is too small?", "a": "The tractor works at full load all day, uses more fuel, wears faster and the job takes longer. It is almost always cheaper to rent the right size than to stretch a small tractor — compare the daily rates: moving from 145 hp to 180 hp costs about 40 euros more per day."},
-      {"q": "Is a premium tractor worth the higher daily rate?", "a": "Premium models add comfort and features — CVT transmission, suspended cab, air-suspended seat, ISOBUS — which matter on long days. For a short job with a simple implement, a Standard model at the same horsepower does the same work for less."},
-      {"q": "Can I change the tractor after requesting an offer?", "a": "Contact the team at admintractorent@gmail.com as soon as possible. It is easy to change the model before the offer is confirmed; once the contract is generated, changes need a written amendment signed by both parties."}
+      {
+        "q": "What happens if I rent a tractor that is too small?",
+        "a": "The tractor works at full load all day, uses more fuel, wears faster and the job takes longer. It is almost always cheaper to rent the right size than to stretch a small tractor — compare the daily rates: moving from 145 hp to 180 hp costs about 40 euros more per day."
+      },
+      {
+        "q": "Is a premium tractor worth the higher daily rate?",
+        "a": "Premium models add comfort and features — CVT transmission, suspended cab, air-suspended seat, ISOBUS — which matter on long days. For a short job with a simple implement, a Standard model at the same horsepower does the same work for less."
+      },
+      {
+        "q": "Can I change the tractor after requesting an offer?",
+        "a": "Contact the team at admintractorent@gmail.com as soon as possible. It is easy to change the model before the offer is confirmed; once the contract is generated, changes need a written amendment signed by both parties."
+      }
     ]
   },
   {
@@ -88,22 +198,53 @@
     "date": "2026-12-03",
     "category": "Guide",
     "body": [
-      {"p": "Two numbers in every tractor rental cause confusion: the deductible you choose in the configurator, and the insurance excess written in the contract. They are related but not the same thing. Here is what each one means."},
-      {"h2": "The deductible you choose"},
-      {"p": "In the configurator you set a deductible — called franchise in the form — with a slider from 0 to 5,000 euros, defaulting to 1,000 euros. The deductible is the amount you cover yourself if the tractor is damaged during your rental. A lower deductible means you carry less risk yourself; a higher deductible means you carry more. Choosing it costs nothing extra: the deductible does not change the rental price displayed."},
-      {"h2": "The insurance in the contract"},
-      {"p": "Article 6 of the rental contract states that the equipment is insured against theft and fire (all risks), with an excess of 500 euros per claim. It also states that you must exercise reasonable care in the use and preservation of the equipment, and that you bear the cost of any mechanical damage caused by negligence or misuse. In other words: the insurance covers theft and fire; damage from careless use is your responsibility."},
-      {"h2": "The security deposit"},
-      {"p": "The contract also provides for a security deposit, blocked on credit card or by wire transfer. It is refundable within 48 hours after the return of the tractor, minus any repair costs. The deposit is separate from the deductible: the deposit is money held during the rental, the deductible is the share of damage costs you agree to cover."},
-      {"h2": "How to choose your deductible"},
-      {"p": "Think about the job, not the price — the price does not move. For a short, low-risk job on familiar ground, the 1,000 euro default is a reasonable middle ground. For heavy work, inexperienced operators or difficult terrain, a lower deductible reduces what you could have to pay after an incident. Whatever you choose is written into your offer request and confirmed in the offer, so there are no surprises."},
-      {"h2": "What about the equipment options?"},
-      {"p": "GPS guidance, RTK guidance, front PTO and front linkage are options you tick in the configurator. Like the deductible, they do not change the price shown — they are passed in your request and confirmed in the offer. If your implement needs a front PTO or front linkage, tick it now: adding equipment after the contract is generated is slower than including it in the request."}
+      {
+        "p": "Two numbers in every tractor rental cause confusion: the deductible you choose in the configurator, and the insurance excess written in the contract. They are related but not the same thing. Here is what each one means."
+      },
+      {
+        "h2": "The deductible you choose"
+      },
+      {
+        "p": "In the configurator you set a deductible — called franchise in the form — with a slider from 0 to 5,000 euros, defaulting to 1,000 euros. The deductible is the amount you cover yourself if the tractor is damaged during your rental. A lower deductible means you carry less risk yourself; a higher deductible means you carry more. Choosing it costs nothing extra: the deductible does not change the rental price displayed."
+      },
+      {
+        "h2": "The insurance in the contract"
+      },
+      {
+        "p": "Article 6 of the rental contract states that the equipment is insured against theft and fire (all risks), with an excess of 500 euros per claim. It also states that you must exercise reasonable care in the use and preservation of the equipment, and that you bear the cost of any mechanical damage caused by negligence or misuse. In other words: the insurance covers theft and fire; damage from careless use is your responsibility."
+      },
+      {
+        "h2": "The security deposit"
+      },
+      {
+        "p": "The contract also provides for a security deposit, blocked on credit card or by wire transfer. It is refundable within 48 hours after the return of the tractor, minus any repair costs. The deposit is separate from the deductible: the deposit is money held during the rental, the deductible is the share of damage costs you agree to cover."
+      },
+      {
+        "h2": "How to choose your deductible"
+      },
+      {
+        "p": "Think about the job, not the price — the price does not move. For a short, low-risk job on familiar ground, the 1,000 euro default is a reasonable middle ground. For heavy work, inexperienced operators or difficult terrain, a lower deductible reduces what you could have to pay after an incident. Whatever you choose is written into your offer request and confirmed in the offer, so there are no surprises."
+      },
+      {
+        "h2": "What about the equipment options?"
+      },
+      {
+        "p": "GPS guidance, RTK guidance, front PTO and front linkage are options you tick in the configurator. Like the deductible, they do not change the price shown — they are passed in your request and confirmed in the offer. If your implement needs a front PTO or front linkage, tick it now: adding equipment after the contract is generated is slower than including it in the request."
+      }
     ],
     "faq": [
-      {"q": "Does a higher deductible lower the rental price?", "a": "No. On TractoRent the deductible does not change the price shown in the configurator. The price is built only from the daily rate, the number of months and the hours. Choose the deductible by the risk you are comfortable carrying, not by the price."},
-      {"q": "What is the insurance excess in the contract?", "a": "The equipment is insured against theft and fire (all risks) with an excess of 500 euros per claim, as stated in Article 6 of the contract. Damage caused by negligence or misuse is not covered by that insurance and is charged to the lessee."},
-      {"q": "When do I get my security deposit back?", "a": "Within 48 hours after the return of the tractor, minus any repair costs, as stated in Article 3 of the contract. The deposit is blocked on credit card or by wire transfer when the rental is confirmed."}
+      {
+        "q": "Does a higher deductible lower the rental price?",
+        "a": "No. On TractoRent the deductible does not change the price shown in the configurator. The price is built only from the daily rate, the number of months and the hours. Choose the deductible by the risk you are comfortable carrying, not by the price."
+      },
+      {
+        "q": "What is the insurance excess in the contract?",
+        "a": "The equipment is insured against theft and fire (all risks) with an excess of 500 euros per claim, as stated in Article 6 of the contract. Damage caused by negligence or misuse is not covered by that insurance and is charged to the lessee."
+      },
+      {
+        "q": "When do I get my security deposit back?",
+        "a": "Within 48 hours after the return of the tractor, minus any repair costs, as stated in Article 3 of the contract. The deposit is blocked on credit card or by wire transfer when the rental is confirmed."
+      }
     ]
   },
   {
@@ -114,20 +255,57 @@
     "date": "2026-12-03",
     "category": "Guide",
     "body": [
-      {"p": "Every TractoRent rental ends with the same document: a written rental agreement between you and TRACTORENT SL, whose registered office is at Calle del Alcalde 12, 28014 Madrid. You download it yourself from the site — no paper, no courier. Here is what it contains, article by article."},
-      {"h2": "The nine articles"},
-      {"ul": ["Article 1 – Object: the lessor leases you the tractor named in the contract, and you agree to take it on lease.", "Article 2 – Duration: the lease starts and ends on the dates in your offer. Any extension must be requested in writing at least 48 hours before the end of the rental period.", "Article 3 – Rental fees and security deposit: the total rental fee, and a security deposit blocked on credit card or by wire, refundable within 48 hours after return, minus repair costs.", "Article 4 – Delivery, return and logistics: pick-up location, delivery address, transport terms and return location are confirmed in writing by the lessor before delivery.", "Article 5 – Sanctions and non-reexport: the tractor must not be taken to the Russian Federation, Belarus or occupied regions of Ukraine. Breach means a 50,000 euro penalty, loss of the deposit and legal action.", "Article 6 – Maintenance, wear and insurance: you must take reasonable care of the equipment and pay for damage caused by negligence or misuse. The tractor is insured against theft and fire, with a 500 euro excess per claim.", "Article 7 – Late return penalty: returning later than the agreed date costs a daily penalty on top of the daily rental rate.", "Article 8 – Governing law and jurisdiction: the agreement follows the UNIDROIT Principles, the Ottawa Convention of 1988 and Rome I, subsidiarily the laws of Spain; disputes go to the Courts of Madrid. The working text is in English.", "Article 9 – Entire agreement: the contract replaces all previous agreements, and any change must be in writing and signed by both parties."]},
-      {"h2": "Who signs the contract?"},
-      {"p": "The lessor is TRACTORENT SL. The lessee is you — the name, address, country and ID or passport number you entered in the offer request are printed in the contract. That is why the form asks for those details exactly as they appear on your ID: the contract is generated from them."},
-      {"h2": "How you get your contract"},
-      {"p": "Once your payment is confirmed, the contract is available for download on the site itself. Enter your reservation reference and the email address you used for the request, and the PDF downloads immediately. It remains available throughout the rental period and for at least 30 days after you return the tractor."},
-      {"h2": "What if something in the contract is wrong?"},
-      {"p": "Contact the team at admintractorent@gmail.com before the rental starts. Any change to the contract must be made in writing and signed by both parties (Article 9) — so flag an error in a name, a date or a tractor model as early as possible, ideally before the payment is confirmed."}
+      {
+        "p": "Every TractoRent rental ends with the same document: a written rental agreement between you and TRACTORENT SL, whose registered office is at Calle del Alcalde 12, 28014 Madrid. You download it yourself from the site — no paper, no courier. Here is what it contains, article by article."
+      },
+      {
+        "h2": "The nine articles"
+      },
+      {
+        "ul": [
+          "Article 1 – Object: the lessor leases you the tractor named in the contract, and you agree to take it on lease.",
+          "Article 2 – Duration: the lease starts and ends on the dates in your offer. Any extension must be requested in writing at least 48 hours before the end of the rental period.",
+          "Article 3 – Rental fees and security deposit: the total rental fee, and a security deposit blocked on credit card or by wire, refundable within 48 hours after return, minus repair costs.",
+          "Article 4 – Delivery, return and logistics: pick-up location, delivery address, transport terms and return location are confirmed in writing by the lessor before delivery.",
+          "Article 5 – Sanctions and non-reexport: the tractor must not be taken to the Russian Federation, Belarus or occupied regions of Ukraine. Breach means a 50,000 euro penalty, loss of the deposit and legal action.",
+          "Article 6 – Maintenance, wear and insurance: you must take reasonable care of the equipment and pay for damage caused by negligence or misuse. The tractor is insured against theft and fire, with a 500 euro excess per claim.",
+          "Article 7 – Late return penalty: returning later than the agreed date costs a daily penalty on top of the daily rental rate.",
+          "Article 8 – Governing law and jurisdiction: the agreement follows the UNIDROIT Principles, the Ottawa Convention of 1988 and Rome I, subsidiarily the laws of Spain; disputes go to the Courts of Madrid. The working text is in English.",
+          "Article 9 – Entire agreement: the contract replaces all previous agreements, and any change must be in writing and signed by both parties."
+        ]
+      },
+      {
+        "h2": "Who signs the contract?"
+      },
+      {
+        "p": "The lessor is TRACTORENT SL. The lessee is you — the name, address, country and ID or passport number you entered in the offer request are printed in the contract. That is why the form asks for those details exactly as they appear on your ID: the contract is generated from them."
+      },
+      {
+        "h2": "How you get your contract"
+      },
+      {
+        "p": "Once your payment is confirmed, the contract is available for download on the site itself. Enter your reservation reference and the email address you used for the request, and the PDF downloads immediately. It remains available throughout the rental period and for at least 30 days after you return the tractor."
+      },
+      {
+        "h2": "What if something in the contract is wrong?"
+      },
+      {
+        "p": "Contact the team at admintractorent@gmail.com before the rental starts. Any change to the contract must be made in writing and signed by both parties (Article 9) — so flag an error in a name, a date or a tractor model as early as possible, ideally before the payment is confirmed."
+      }
     ],
     "faq": [
-      {"q": "Do I receive the contract by email?", "a": "No — you download it yourself from the site. After your payment is confirmed, enter your reservation reference and your email address on the contract download section, and the PDF downloads immediately."},
-      {"q": "How long is my contract available for download?", "a": "Throughout the rental period and for at least 30 days after the return of the tractor, as stated in Article 3 of the contract."},
-      {"q": "Can I extend my rental?", "a": "Yes, but the extension must be requested in writing at least 48 hours before the end of the rental period (Article 2). Contact the team at admintractorent@gmail.com to arrange it."}
+      {
+        "q": "Do I receive the contract by email?",
+        "a": "No — you download it yourself from the site. After your payment is confirmed, enter your reservation reference and your email address on the contract download section, and the PDF downloads immediately."
+      },
+      {
+        "q": "How long is my contract available for download?",
+        "a": "Throughout the rental period and for at least 30 days after the return of the tractor, as stated in Article 3 of the contract."
+      },
+      {
+        "q": "Can I extend my rental?",
+        "a": "Yes, but the extension must be requested in writing at least 48 hours before the end of the rental period (Article 2). Contact the team at admintractorent@gmail.com to arrange it."
+      }
     ]
   },
   {
@@ -138,20 +316,51 @@
     "date": "2026-12-03",
     "category": "Pricing",
     "body": [
-      {"p": "The configurator lets you rent from 1 to 24 months, and the price maths is simple: monthly rate equals daily rate times 30 days, total equals monthly rate times months, and price per hour equals total divided by hours. What surprises many renters is how months and hours pull the price in opposite directions."},
-      {"h2": "Longer rental, bigger total"},
-      {"p": "Take the John Deere 6R 250 at 325 euros per day. One month costs 9,750 euros. Three months cost 29,250 euros. Six months cost 58,500 euros. The monthly rate never changes — only the number of months does. So rent the number of months the job actually needs: three months for a 500-hour job costs three times the one-month price."},
-      {"h2": "Hours are what lower the price per hour"},
-      {"p": "The price per hour is the total divided by the hours you plan to use. For that same John Deere 6R 250 over three months (29,250 euros): at 500 hours the price is 58.50 euros per hour, and at 1,000 hours it is 29.25 euros per hour. The lever is the hours, not the months — using the tractor more over the same period is what brings the hourly cost down."},
-      {"h2": "So which is better?"},
-      {"ul": ["A short rental (1–2 months) for a defined job: you pay the smallest total, and the hourly cost stays low if your hours are realistic.", "A medium rental (3–6 months) for a season: the tractor is yours for the whole season, and the hourly cost stays reasonable if you work it every week.", "A long rental (up to 24 months) for ongoing work: the total is large, so it only makes sense if the tractor is in near-daily use."]},
-      {"h2": "The mistake to avoid"},
-      {"p": "The most expensive mistake is renting three months for 500 hours when the job takes one month. You pay 29,250 euros instead of 9,750 euros for the same 500 hours — 58.50 euros per hour instead of 19.50. Set the months to the job and the hours to the workload, and check both numbers in the configurator before you send the request."}
+      {
+        "p": "The configurator lets you rent from 1 to 24 months, and the price maths is simple: monthly rate equals daily rate times 30 days, total equals monthly rate times months, and price per hour equals total divided by hours. What surprises many renters is how months and hours pull the price in opposite directions."
+      },
+      {
+        "h2": "Longer rental, bigger total"
+      },
+      {
+        "p": "Take the John Deere 6R 250 at 325 euros per day. One month costs 9,750 euros. Three months cost 29,250 euros. Six months cost 58,500 euros. The monthly rate never changes — only the number of months does. So rent the number of months the job actually needs: three months for a 500-hour job costs three times the one-month price."
+      },
+      {
+        "h2": "Hours are what lower the price per hour"
+      },
+      {
+        "p": "The price per hour is the total divided by the hours you plan to use. For that same John Deere 6R 250 over three months (29,250 euros): at 500 hours the price is 58.50 euros per hour, and at 1,000 hours it is 29.25 euros per hour. The lever is the hours, not the months — using the tractor more over the same period is what brings the hourly cost down."
+      },
+      {
+        "h2": "So which is better?"
+      },
+      {
+        "ul": [
+          "A short rental (1–2 months) for a defined job: you pay the smallest total, and the hourly cost stays low if your hours are realistic.",
+          "A medium rental (3–6 months) for a season: the tractor is yours for the whole season, and the hourly cost stays reasonable if you work it every week.",
+          "A long rental (up to 24 months) for ongoing work: the total is large, so it only makes sense if the tractor is in near-daily use."
+        ]
+      },
+      {
+        "h2": "The mistake to avoid"
+      },
+      {
+        "p": "The most expensive mistake is renting three months for 500 hours when the job takes one month. You pay 29,250 euros instead of 9,750 euros for the same 500 hours — 58.50 euros per hour instead of 19.50. Set the months to the job and the hours to the workload, and check both numbers in the configurator before you send the request."
+      }
     ],
     "faq": [
-      {"q": "What is the longest rental possible?", "a": "24 months. The configurator accepts rental periods from 1 to 24 months, starting next month by default and ending three months later — you can change both."},
-      {"q": "Does a longer rental get a cheaper monthly rate?", "a": "No. The monthly rate is always the daily rate times 30 days, whatever the number of months. A longer rental costs more in total; only using more hours brings the price per operating hour down."},
-      {"q": "Can I extend a rental that is already running?", "a": "Yes. The contract (Article 2) requires the extension to be requested in writing at least 48 hours before the end of the rental period. Contact the team at admintractorent@gmail.com."}
+      {
+        "q": "What is the longest rental possible?",
+        "a": "24 months. The configurator accepts rental periods from 1 to 24 months, starting next month by default and ending three months later — you can change both."
+      },
+      {
+        "q": "Does a longer rental get a cheaper monthly rate?",
+        "a": "No. The monthly rate is always the daily rate times 30 days, whatever the number of months. A longer rental costs more in total; only using more hours brings the price per operating hour down."
+      },
+      {
+        "q": "Can I extend a rental that is already running?",
+        "a": "Yes. The contract (Article 2) requires the extension to be requested in writing at least 48 hours before the end of the rental period. Contact the team at admintractorent@gmail.com."
+      }
     ]
   },
   {
@@ -162,22 +371,58 @@
     "date": "2026-12-03",
     "category": "Guide",
     "body": [
-      {"p": "A rented tractor has to get to your field and back again. Unlike the daily rate, delivery is not a fixed number on the site — it is arranged for each rental and confirmed in writing. Here is how it works."},
-      {"h2": "Delivery is confirmed in writing, before delivery"},
-      {"p": "Article 4 of the rental contract states that the pick-up location, delivery address, transport terms and return location are to be confirmed in writing by the lessor prior to delivery, and are appended to the agreement. In practice: once your offer is validated, the team agrees these points with you in writing, and they become part of your contract."},
-      {"h2": "What to confirm before delivery day"},
-      {"ul": ["The delivery address and how a transporter reaches it — access road, gate width, ground conditions.", "A contact person on site, with a phone number, for the day of delivery.", "The return location — it can differ from the delivery address, and it is agreed in the same written confirmation.", "The date and time window, so the tractor is not waiting unattended."]},
-      {"h2": "At hand-over: check the tractor"},
-      {"p": "When the tractor arrives, check it against the contract: the right model, the condition, the hours on the clock, tyres, lights and the equipment you ordered (GPS, front PTO, front linkage). Every tractor is maintained and checked before each rental, but a five-minute check at hand-over protects both sides — note anything you see and tell the team immediately."},
-      {"h2": "Returning the tractor"},
-      {"p": "Return it to the location agreed in writing, on the agreed date. The contract includes a late-return penalty (Article 7): any return later than the agreed date costs a daily penalty in addition to the daily rental rate. If your job runs over, ask for an extension in writing at least 48 hours before the end of the rental period (Article 2) — it is cheaper than the penalty."},
-      {"h2": "Is there a delivery fee?"},
-      {"p": "No fixed delivery fee is published on the site, because transport depends on the distance, the tractor size and the location. The transport terms are agreed with you in writing before delivery and form part of the offer. If you need a delivery cost before committing, ask the team at admintractorent@gmail.com with your delivery address and the tractor model."}
+      {
+        "p": "A rented tractor has to get to your field and back again. Unlike the daily rate, delivery is not a fixed number on the site — it is arranged for each rental and confirmed in writing. Here is how it works."
+      },
+      {
+        "h2": "Delivery is confirmed in writing, before delivery"
+      },
+      {
+        "p": "Article 4 of the rental contract states that the pick-up location, delivery address, transport terms and return location are to be confirmed in writing by the lessor prior to delivery, and are appended to the agreement. In practice: once your offer is validated, the team agrees these points with you in writing, and they become part of your contract."
+      },
+      {
+        "h2": "What to confirm before delivery day"
+      },
+      {
+        "ul": [
+          "The delivery address and how a transporter reaches it — access road, gate width, ground conditions.",
+          "A contact person on site, with a phone number, for the day of delivery.",
+          "The return location — it can differ from the delivery address, and it is agreed in the same written confirmation.",
+          "The date and time window, so the tractor is not waiting unattended."
+        ]
+      },
+      {
+        "h2": "At hand-over: check the tractor"
+      },
+      {
+        "p": "When the tractor arrives, check it against the contract: the right model, the condition, the hours on the clock, tyres, lights and the equipment you ordered (GPS, front PTO, front linkage). Every tractor is maintained and checked before each rental, but a five-minute check at hand-over protects both sides — note anything you see and tell the team immediately."
+      },
+      {
+        "h2": "Returning the tractor"
+      },
+      {
+        "p": "Return it to the location agreed in writing, on the agreed date. The contract includes a late-return penalty (Article 7): any return later than the agreed date costs a daily penalty in addition to the daily rental rate. If your job runs over, ask for an extension in writing at least 48 hours before the end of the rental period (Article 2) — it is cheaper than the penalty."
+      },
+      {
+        "h2": "Is there a delivery fee?"
+      },
+      {
+        "p": "No fixed delivery fee is published on the site, because transport depends on the distance, the tractor size and the location. The transport terms are agreed with you in writing before delivery and form part of the offer. If you need a delivery cost before committing, ask the team at admintractorent@gmail.com with your delivery address and the tractor model."
+      }
     ],
     "faq": [
-      {"q": "Can I collect the tractor myself?", "a": "The pick-up location is confirmed in writing by the lessor before delivery (Article 4). If you prefer to collect the tractor yourself, say so when your offer is validated and the team will confirm the pick-up point."},
-      {"q": "Is delivery included in the daily rate?", "a": "No. The daily rate covers the rental of the tractor. Delivery and transport terms are agreed separately in writing before delivery and appended to the contract."},
-      {"q": "What if the tractor is late?", "a": "Contact the team immediately at admintractorent@gmail.com with your reservation reference. Delivery dates and times are part of the written confirmation, so the team can trace what was agreed."}
+      {
+        "q": "Can I collect the tractor myself?",
+        "a": "The pick-up location is confirmed in writing by the lessor before delivery (Article 4). If you prefer to collect the tractor yourself, say so when your offer is validated and the team will confirm the pick-up point."
+      },
+      {
+        "q": "Is delivery included in the daily rate?",
+        "a": "No. The daily rate covers the rental of the tractor. Delivery and transport terms are agreed separately in writing before delivery and appended to the contract."
+      },
+      {
+        "q": "What if the tractor is late?",
+        "a": "Contact the team immediately at admintractorent@gmail.com with your reservation reference. Delivery dates and times are part of the written confirmation, so the team can trace what was agreed."
+      }
     ]
   },
   {
@@ -188,21 +433,55 @@
     "date": "2026-12-03",
     "category": "Comparison",
     "body": [
-      {"p": "Fendt, John Deere and New Holland make up most of the TractoRent catalogue — and most of the rental questions. All three build excellent tractors. The differences that matter for a rental are horsepower, transmission and daily rate. Here they are, side by side."},
-      {"h2": "Fendt: Vario transmission, premium prices"},
-      {"p": "Fendt's signature is the Vario continuously variable transmission. In the catalogue: the Fendt 516 Vario (around 165 hp, 230 euros per day), the Fendt 720 Vario (around 220 hp, 305 euros per day), the Fendt 724 Vario (around 240 hp, 335 euros per day) and the Fendt 728 Vario (279 hp, 380 euros per day). Fendt sits at the top of the price scale in each power class — you pay for the transmission and the cab, which matters most on long working days."},
-      {"h2": "John Deere: the widest range"},
-      {"p": "John Deere covers the whole catalogue, from the 6M 105 (around 105 hp, 130 euros per day) to the 8R 410 (410 hp, 430 euros per day). In the middle: the 6M 155 (around 155 hp, 195 euros per day), the 6R 185 (around 185 hp, 245 euros per day), the 6R 250 (around 250 hp, 325 euros per day) and the 6210R (210 hp, 350 euros per day). If you want a specific horsepower, John Deere usually has a model at that exact level."},
-      {"h2": "New Holland: the value pick"},
-      {"p": "New Holland is the value choice at the same horsepower. The T5.90S (around 90 hp, 95 euros per day) is one of the cheapest tractors in the fleet. The T6.160 (around 160 hp, 165 euros per day) and the T6.180 (145 hp, 170 euros per day) undercut comparable John Deere and Fendt models by 25–60 euros per day, and the T7.210 (around 210 hp, 215 euros per day) and T7.230 (around 230 hp, 240 euros per day) do the same in the heavy class."},
-      {"h2": "A fair comparison at the same horsepower"},
-      {"ul": ["Around 145–165 hp: New Holland T6.180, 170 euros per day — Fendt 516 Vario, 230 euros per day — John Deere 6M 155, 195 euros per day.", "Around 210 hp: New Holland T7.210, 215 euros per day — John Deere 6210R, 350 euros per day.", "Around 240–250 hp: John Deere 6R 250, 325 euros per day — Fendt 724 Vario, 335 euros per day.", "Top of the range: Fendt 728 Vario, 279 hp, 380 euros per day — John Deere 8R 410, 410 hp, 430 euros per day."]},
-      {"p": "The pattern is consistent: New Holland is cheapest at the same power, Fendt is dearest, John Deere sits between — except at the very top, where the 8R 410's 410 hp has no rival. Choose the horsepower first, then pick the cheapest brand that offers it with the transmission and options your implement needs."}
+      {
+        "p": "Fendt, John Deere and New Holland make up most of the TractoRent catalogue — and most of the rental questions. All three build excellent tractors. The differences that matter for a rental are horsepower, transmission and daily rate. Here they are, side by side."
+      },
+      {
+        "h2": "Fendt: Vario transmission, premium prices"
+      },
+      {
+        "p": "Fendt's signature is the Vario continuously variable transmission. In the catalogue: the Fendt 516 Vario (around 165 hp, 230 euros per day), the Fendt 720 Vario (around 220 hp, 305 euros per day), the Fendt 724 Vario (around 240 hp, 335 euros per day) and the Fendt 728 Vario (279 hp, 380 euros per day). Fendt sits at the top of the price scale in each power class — you pay for the transmission and the cab, which matters most on long working days."
+      },
+      {
+        "h2": "John Deere: the widest range"
+      },
+      {
+        "p": "John Deere covers the whole catalogue, from the 6M 105 (around 105 hp, 130 euros per day) to the 8R 410 (410 hp, 430 euros per day). In the middle: the 6M 155 (around 155 hp, 195 euros per day), the 6R 185 (around 185 hp, 245 euros per day), the 6R 250 (around 250 hp, 325 euros per day) and the 6210R (210 hp, 350 euros per day). If you want a specific horsepower, John Deere usually has a model at that exact level."
+      },
+      {
+        "h2": "New Holland: the value pick"
+      },
+      {
+        "p": "New Holland is the value choice at the same horsepower. The T5.90S (around 90 hp, 95 euros per day) is one of the cheapest tractors in the fleet. The T6.160 (around 160 hp, 165 euros per day) and the T6.180 (145 hp, 170 euros per day) undercut comparable John Deere and Fendt models by 25–60 euros per day, and the T7.210 (around 210 hp, 215 euros per day) and T7.230 (around 230 hp, 240 euros per day) do the same in the heavy class."
+      },
+      {
+        "h2": "A fair comparison at the same horsepower"
+      },
+      {
+        "ul": [
+          "Around 145–165 hp: New Holland T6.180, 170 euros per day — Fendt 516 Vario, 230 euros per day — John Deere 6M 155, 195 euros per day.",
+          "Around 210 hp: New Holland T7.210, 215 euros per day — John Deere 6210R, 350 euros per day.",
+          "Around 240–250 hp: John Deere 6R 250, 325 euros per day — Fendt 724 Vario, 335 euros per day.",
+          "Top of the range: Fendt 728 Vario, 279 hp, 380 euros per day — John Deere 8R 410, 410 hp, 430 euros per day."
+        ]
+      },
+      {
+        "p": "The pattern is consistent: New Holland is cheapest at the same power, Fendt is dearest, John Deere sits between — except at the very top, where the 8R 410's 410 hp has no rival. Choose the horsepower first, then pick the cheapest brand that offers it with the transmission and options your implement needs."
+      }
     ],
     "faq": [
-      {"q": "Which brand is the most reliable to rent?", "a": "All three brands are proven, and every tractor in the catalogue is maintained and checked before each rental. For a rental, reliability differences between brands matter far less than choosing the right horsepower and the right transmission for your implement."},
-      {"q": "Why is the Fendt 728 Vario more expensive than the John Deere 6R 250?", "a": "The Fendt 728 Vario has 279 hp against the 6R 250's 250 hp, and Fendt's Vario transmission and cab command a premium — 380 euros per day against 325. If your job needs 279 hp, the Fendt is the pick; if 250 hp is enough, the John Deere saves 55 euros a day."},
-      {"q": "Can I try a different brand next time?", "a": "Yes — every rental is independent. Rent a New Holland for one job and a Fendt for the next, and compare them on your own fields. That is the point of renting instead of buying."}
+      {
+        "q": "Which brand is the most reliable to rent?",
+        "a": "All three brands are proven, and every tractor in the catalogue is maintained and checked before each rental. For a rental, reliability differences between brands matter far less than choosing the right horsepower and the right transmission for your implement."
+      },
+      {
+        "q": "Why is the Fendt 728 Vario more expensive than the John Deere 6R 250?",
+        "a": "The Fendt 728 Vario has 279 hp against the 6R 250's 250 hp, and Fendt's Vario transmission and cab command a premium — 380 euros per day against 325. If your job needs 279 hp, the Fendt is the pick; if 250 hp is enough, the John Deere saves 55 euros a day."
+      },
+      {
+        "q": "Can I try a different brand next time?",
+        "a": "Yes — every rental is independent. Rent a New Holland for one job and a Fendt for the next, and compare them on your own fields. That is the point of renting instead of buying."
+      }
     ]
   },
   {
@@ -213,26 +492,65 @@
     "date": "2026-12-03",
     "category": "Advice",
     "body": [
-      {"p": "Most bad rentals are not caused by bad tractors. They are caused by small decisions made in a hurry before the request is sent. Here are the seven mistakes renters make most — and how to avoid each one."},
-      {"h2": "1. Renting the wrong size"},
-      {"p": "A 100 hp tractor cannot pull a heavy cultivator, and a 410 hp tractor is wasted on light transport. Size by the job: 90–110 hp for light work, 125–180 hp for everyday farm work, 210–280 hp for heavy work. The difference between 145 hp and 180 hp is about 40 euros a day — far less than the cost of a job done twice."},
-      {"h2": "2. Underestimating the operating hours"},
-      {"p": "The configurator defaults to 500 hours. If your job needs 900, set 900 — the price per hour falls as the hours rise, and the offer is built on the hours you declare. Planning too few hours is how renters end up renegotiating mid-season."},
-      {"h2": "3. Ignoring the deductible"},
-      {"p": "The deductible slider runs from 0 to 5,000 euros and defaults to 1,000. It costs nothing to choose — the price does not move — but it decides what you cover yourself if the tractor is damaged. Leaving it on default without thinking is the most common oversight in the form."},
-      {"h2": "4. Forgetting the equipment"},
-      {"p": "GPS guidance, RTK guidance, front PTO and front linkage are ticked in the configurator and confirmed in the offer. If your implement needs a front PTO and you forget to tick it, the tractor arrives without it. Check your implement's requirements before you configure."},
-      {"h2": "5. Booking the wrong dates"},
-      {"p": "The rental starts next month and runs three months by default. Change both months to match the job — and remember that any extension must be requested in writing at least 48 hours before the end of the rental period. Booking too short is more expensive than booking right: a late return carries a daily penalty on top of the daily rate."},
-      {"h2": "6. Not confirming delivery and return in writing"},
-      {"p": "Pick-up location, delivery address, transport terms and return location must be confirmed in writing by the lessor before delivery. Do not assume the driver knows your gate or your field — confirm the address, the access and a contact person, and agree the return location in the same message."},
-      {"h2": "7. Sending an offer request with wrong contact details"},
-      {"p": "Your name, address, country and ID or passport number are printed in the contract exactly as you type them. A typo in a name or an ID number means a contract amendment — which must be in writing and signed by both parties. Read the form twice before you send it."}
+      {
+        "p": "Most bad rentals are not caused by bad tractors. They are caused by small decisions made in a hurry before the request is sent. Here are the seven mistakes renters make most — and how to avoid each one."
+      },
+      {
+        "h2": "1. Renting the wrong size"
+      },
+      {
+        "p": "A 100 hp tractor cannot pull a heavy cultivator, and a 410 hp tractor is wasted on light transport. Size by the job: 90–110 hp for light work, 125–180 hp for everyday farm work, 210–280 hp for heavy work. The difference between 145 hp and 180 hp is about 40 euros a day — far less than the cost of a job done twice."
+      },
+      {
+        "h2": "2. Underestimating the operating hours"
+      },
+      {
+        "p": "The configurator defaults to 500 hours. If your job needs 900, set 900 — the price per hour falls as the hours rise, and the offer is built on the hours you declare. Planning too few hours is how renters end up renegotiating mid-season."
+      },
+      {
+        "h2": "3. Ignoring the deductible"
+      },
+      {
+        "p": "The deductible slider runs from 0 to 5,000 euros and defaults to 1,000. It costs nothing to choose — the price does not move — but it decides what you cover yourself if the tractor is damaged. Leaving it on default without thinking is the most common oversight in the form."
+      },
+      {
+        "h2": "4. Forgetting the equipment"
+      },
+      {
+        "p": "GPS guidance, RTK guidance, front PTO and front linkage are ticked in the configurator and confirmed in the offer. If your implement needs a front PTO and you forget to tick it, the tractor arrives without it. Check your implement's requirements before you configure."
+      },
+      {
+        "h2": "5. Booking the wrong dates"
+      },
+      {
+        "p": "The rental starts next month and runs three months by default. Change both months to match the job — and remember that any extension must be requested in writing at least 48 hours before the end of the rental period. Booking too short is more expensive than booking right: a late return carries a daily penalty on top of the daily rate."
+      },
+      {
+        "h2": "6. Not confirming delivery and return in writing"
+      },
+      {
+        "p": "Pick-up location, delivery address, transport terms and return location must be confirmed in writing by the lessor before delivery. Do not assume the driver knows your gate or your field — confirm the address, the access and a contact person, and agree the return location in the same message."
+      },
+      {
+        "h2": "7. Sending an offer request with wrong contact details"
+      },
+      {
+        "p": "Your name, address, country and ID or passport number are printed in the contract exactly as you type them. A typo in a name or an ID number means a contract amendment — which must be in writing and signed by both parties. Read the form twice before you send it."
+      }
     ],
     "faq": [
-      {"q": "What is the single most expensive mistake?", "a": "Booking too short and returning late. The contract charges a daily penalty on top of the daily rental rate for late returns, while an extension requested in writing at least 48 hours before the end of the period is the normal, cheaper route."},
-      {"q": "Can I fix a mistake after sending my request?", "a": "Yes — contact the team at admintractorent@gmail.com as soon as possible. Corrections are easy before the offer is confirmed; once the contract is generated, changes need a written amendment signed by both parties."},
-      {"q": "How do I know I picked the right tractor?", "a": "Check the horsepower against the job, the PTO and linkage against your implement, and the daily rate against your budget. If you are unsure, email the team with your implement and your field — admintractorent@gmail.com — before you send the request."}
+      {
+        "q": "What is the single most expensive mistake?",
+        "a": "Booking too short and returning late. The contract charges a daily penalty on top of the daily rental rate for late returns, while an extension requested in writing at least 48 hours before the end of the period is the normal, cheaper route."
+      },
+      {
+        "q": "Can I fix a mistake after sending my request?",
+        "a": "Yes — contact the team at admintractorent@gmail.com as soon as possible. Corrections are easy before the offer is confirmed; once the contract is generated, changes need a written amendment signed by both parties."
+      },
+      {
+        "q": "How do I know I picked the right tractor?",
+        "a": "Check the horsepower against the job, the PTO and linkage against your implement, and the daily rate against your budget. If you are unsure, email the team with your implement and your field — admintractorent@gmail.com — before you send the request."
+      }
     ]
   },
   {
@@ -243,23 +561,527 @@
     "date": "2026-12-03",
     "category": "Guide",
     "body": [
-      {"p": "A rented tractor is a working machine, not a showroom piece — but it is also someone else's machine, with a deposit behind it. The division of maintenance is simple: the lessor delivers a checked machine, and you keep it in good order. Here is how that works in practice."},
-      {"h2": "Before the rental starts"},
-      {"p": "Every tractor is maintained and checked before each rental — that is stated on every tractor in the catalogue. At hand-over, do your own five-minute check anyway: the right model, the condition, the hours on the clock, tyres, lights and the equipment you ordered. Note anything you see and tell the team immediately, before the first day of work."},
-      {"h2": "Your daily checks"},
-      {"p": "During the rental, a few minutes a day prevent most problems:"},
-      {"ul": ["Engine oil and coolant levels, before the first start.", "Tyre pressure and visible damage, especially after field work.", "Lights, indicators and the PTO guard.", "Fuel and AdBlue where fitted, so the tractor never stops mid-field.", "Any leak, warning light or unusual noise — stop and report it rather than working through it."]},
-      {"h2": "What the contract says"},
-      {"p": "Article 6 of the contract requires you to exercise reasonable care in the use and preservation of the equipment, and makes you bear the cost of any mechanical damage caused by negligence or misuse. The equipment is insured against theft and fire (all risks), with an excess of 500 euros per claim. The security deposit is refundable within 48 hours after return, minus any repair costs (Article 3)."},
-      {"h2": "If something goes wrong"},
-      {"p": "Stop the machine, note the hours on the clock and what happened, and contact the team at admintractorent@gmail.com with your reservation reference. Do not attempt a repair yourself unless the team tells you to — an unauthorised repair can turn a small fault into a damage claim. Early reporting is always cheaper than a breakdown discovered at return."},
-      {"h2": "Returning the tractor"},
-      {"p": "Return the tractor clean, fuelled as agreed and to the location confirmed in writing, on the agreed date. A late return carries a daily penalty on top of the daily rental rate (Article 7), so if the job runs over, request an extension in writing at least 48 hours before the end of the rental period (Article 2)."}
+      {
+        "p": "A rented tractor is a working machine, not a showroom piece — but it is also someone else's machine, with a deposit behind it. The division of maintenance is simple: the lessor delivers a checked machine, and you keep it in good order. Here is how that works in practice."
+      },
+      {
+        "h2": "Before the rental starts"
+      },
+      {
+        "p": "Every tractor is maintained and checked before each rental — that is stated on every tractor in the catalogue. At hand-over, do your own five-minute check anyway: the right model, the condition, the hours on the clock, tyres, lights and the equipment you ordered. Note anything you see and tell the team immediately, before the first day of work."
+      },
+      {
+        "h2": "Your daily checks"
+      },
+      {
+        "p": "During the rental, a few minutes a day prevent most problems:"
+      },
+      {
+        "ul": [
+          "Engine oil and coolant levels, before the first start.",
+          "Tyre pressure and visible damage, especially after field work.",
+          "Lights, indicators and the PTO guard.",
+          "Fuel and AdBlue where fitted, so the tractor never stops mid-field.",
+          "Any leak, warning light or unusual noise — stop and report it rather than working through it."
+        ]
+      },
+      {
+        "h2": "What the contract says"
+      },
+      {
+        "p": "Article 6 of the contract requires you to exercise reasonable care in the use and preservation of the equipment, and makes you bear the cost of any mechanical damage caused by negligence or misuse. The equipment is insured against theft and fire (all risks), with an excess of 500 euros per claim. The security deposit is refundable within 48 hours after return, minus any repair costs (Article 3)."
+      },
+      {
+        "h2": "If something goes wrong"
+      },
+      {
+        "p": "Stop the machine, note the hours on the clock and what happened, and contact the team at admintractorent@gmail.com with your reservation reference. Do not attempt a repair yourself unless the team tells you to — an unauthorised repair can turn a small fault into a damage claim. Early reporting is always cheaper than a breakdown discovered at return."
+      },
+      {
+        "h2": "Returning the tractor"
+      },
+      {
+        "p": "Return the tractor clean, fuelled as agreed and to the location confirmed in writing, on the agreed date. A late return carries a daily penalty on top of the daily rental rate (Article 7), so if the job runs over, request an extension in writing at least 48 hours before the end of the rental period (Article 2)."
+      }
     ],
     "faq": [
-      {"q": "Who pays for a breakdown during the rental?", "a": "It depends on the cause. The contract (Article 6) makes the lessee bear the cost of mechanical damage caused by negligence or misuse; the equipment is insured against theft and fire with a 500 euro excess per claim. Report any problem immediately and let the team assess it."},
-      {"q": "Do I have to service the tractor myself?", "a": "No — every tractor is maintained and checked before each rental. Your job during the rental is daily checks and careful operation, plus reporting any problem early. Follow the contract and the team's instructions for anything beyond that."},
-      {"q": "What happens to my deposit if the tractor comes back damaged?", "a": "The security deposit is refundable within 48 hours after return, minus any repair costs (Article 3). Returning the tractor in the condition you received it — apart from normal wear — is what gets the full deposit back."}
+      {
+        "q": "Who pays for a breakdown during the rental?",
+        "a": "It depends on the cause. The contract (Article 6) makes the lessee bear the cost of mechanical damage caused by negligence or misuse; the equipment is insured against theft and fire with a 500 euro excess per claim. Report any problem immediately and let the team assess it."
+      },
+      {
+        "q": "Do I have to service the tractor myself?",
+        "a": "No — every tractor is maintained and checked before each rental. Your job during the rental is daily checks and careful operation, plus reporting any problem early. Follow the contract and the team's instructions for anything beyond that."
+      },
+      {
+        "q": "What happens to my deposit if the tractor comes back damaged?",
+        "a": "The security deposit is refundable within 48 hours after return, minus any repair costs (Article 3). Returning the tractor in the condition you received it — apart from normal wear — is what gets the full deposit back."
+      }
+    ]
+  },
+  {
+    "slug": "how-to-choose-tractor-horsepower",
+    "title": "How to Choose the Right Tractor Horsepower",
+    "description": "The right horsepower depends on the job, not the badge. Around 90 hp is enough for light work and transport, 150 hp covers most farm jobs, and 250 hp and more is for heavy tillage and haulage — here is how to choose, with real models and daily rates.",
+    "excerpt": "The right horsepower depends on the job, not the badge. Around 90 hp is enough for light work and transport, 150 hp covers most farm jobs, and 250 hp and more is for heavy tillage and haulage — here is how to choose, with real models and daily rates.",
+    "date": "2026-12-09",
+    "category": "Guide",
+    "body": [
+      {
+        "p": "Horsepower is the first number most people look at, and the easiest to get wrong. Too little power and the tractor struggles, works slowly and wears out faster on a job it was never built for. Far more power than the job needs costs more every day and burns more fuel for no extra result. The right choice starts with the job, not the badge on the bonnet."
+      },
+      {
+        "h2": "Start with the job, not the tractor"
+      },
+      {
+        "p": "Write down what the tractor has to do before you look at any model. Mowing, moving bales, light transport and yard work are light jobs. Ploughing, cultivating, drilling and running a mower-conditioner are everyday farm jobs. Deep tillage, heavy haulage and large-scale cultivation are heavy jobs. Each kind of job has a horsepower band that fits it, and the bands below come from the TractoRent catalogue."
+      },
+      {
+        "h2": "90 to 110 hp: light work and transport"
+      },
+      {
+        "p": "For light work and transport, around 90 hp is enough. These compact tractors are easy to drive, cheap to run and cost the least per day. In the catalogue, the Kubota M5-102 rents at 90 euros per day, the New Holland T5.90S at 95 euros and the Deutz-Fahr 5095 at 100 euros. The John Deere 5105M, at 130 euros per day, is a step up for the same kind of work when you want a little more power in reserve."
+      },
+      {
+        "h2": "125 to 180 hp: everyday farm work"
+      },
+      {
+        "p": "Most farm jobs sit in the 125 to 180 hp band. Tractors here handle ploughing, cultivating, drilling and transport without strain, and they are the most versatile machines in the catalogue. The Massey Ferguson 5S.125 rents at 145 euros per day and the Kubota M7-171 at the same rate. The New Holland T6.180 is 170 euros per day, the Case IH Puma 150 is 175 euros and the John Deere 6M 155 is 195 euros. If you only rent one tractor for a mixed farm, choose in this band."
+      },
+      {
+        "h2": "210 to 280 hp: heavy tillage and haulage"
+      },
+      {
+        "p": "Heavy tillage and haulage need 210 to 280 hp. The Massey Ferguson 7S.180 rents at 210 euros per day, the Fendt 516 Vario at 230 euros, the John Deere 6R 185 at 245 euros and the Steyr 6150 Profi at 250 euros. The John Deere 6R 250, at 325 euros per day, sits at the top of this band. These tractors pull wide implements and heavy trailers at working speed, where a smaller tractor would crawl."
+      },
+      {
+        "h2": "300 hp and more: the biggest jobs"
+      },
+      {
+        "p": "For the biggest jobs, 300 hp and more is the answer. The Fendt 724 Vario rents at 335 euros per day and the John Deere 6210R at 350 euros. The Fendt 728 Vario, with 283 hp from its AGCO Power CORE75 7.5L engine and up to 303 hp with DynamicPerformance, rents at 380 euros per day. The John Deere 8R 410 rents at 430 euros per day."
+      },
+      {
+        "h2": "What horsepower does to the daily rate"
+      },
+      {
+        "p": "Horsepower and price move together. Daily rates run from 90 to 430 euros, and the cheapest tractors are the smallest ones. That is why matching the tractor to the job saves real money: a 145 euro tractor that does the job is better value than a 325 euro tractor doing the same job at half throttle. Choose the smallest tractor that handles your heaviest task comfortably, with a little power in reserve."
+      }
+    ]
+  },
+  {
+    "slug": "tractor-rental-documents-needed",
+    "title": "What Documents Do You Need to Rent a Tractor?",
+    "description": "Renting a tractor from TractoRent starts with your name, e-mail, phone, country and dates — no pile of paperwork. Here is exactly what you provide at each step, and what the contract needs from you.",
+    "excerpt": "Renting a tractor from TractoRent starts with your name, e-mail, phone, country and dates — no pile of paperwork. Here is exactly what you provide at each step, and what the contract needs from you.",
+    "date": "2026-12-09",
+    "category": "Guide",
+    "body": [
+      {
+        "p": "Renting a tractor sounds like paperwork. On TractoRent it is not. You start with five details — your name, e-mail, phone, country and dates — and the rest follows step by step. Here is exactly what you provide at each stage, and what the contract needs from you."
+      },
+      {
+        "h2": "Step 1: your request"
+      },
+      {
+        "p": "The first step asks for your name, your e-mail address, your phone number, your country and your rental dates. That is all it takes to start. You then click “Check availability”, and the answer is always “✅ Available for these dates” — availability is never the problem, because several tractors are in play and TractoRent assigns the units after your request. Nothing is reserved at this stage, and no document is uploaded."
+      },
+      {
+        "h2": "Step 2: your address and the conditions"
+      },
+      {
+        "p": "The second step asks for your address and for your agreement to the rental conditions. This is the step where your request becomes complete. Once you send it, TractoRent has everything it needs to prepare your offer: who you are, where you are, which tractor you want and when you want it. There is nothing else to send at this stage."
+      },
+      {
+        "h2": "The deposit: IBAN, payment and receipt"
+      },
+      {
+        "p": "After your request, the IBAN is sent to you by e-mail. You pay the deposit to that IBAN, and an automatic receipt is sent to you once the payment is confirmed. Keep that receipt: it is the proof of your payment, and it carries your reservation number. The reservation number is the reference you will need again for the contract."
+      },
+      {
+        "h2": "The contract: what you need to download it"
+      },
+      {
+        "p": "The rental contract is a PDF that you download yourself. To download it, you enter your e-mail address and your reservation number. Your identity number is also requested at the download. The contract names the lessor, TRACTORENT SL, Calle del Alcalde 12, 28014 Madrid, and sets out the rental in full. Read it before you sign, and keep a copy with you for the rental."
+      },
+      {
+        "h2": "What you do not need"
+      },
+      {
+        "p": "You do not need to send a pile of documents before you start. The request takes only the details above, and the contract download takes your e-mail, your reservation number and your identity number. If you plan to drive the tractor yourself, check your local rules about driving licences before the rental, so nothing surprises you on the day."
+      },
+      {
+        "h2": "If something is missing"
+      },
+      {
+        "p": "If you lose your reservation number, if the IBAN e-mail does not arrive, or if any step is unclear, write to admintractorent@gmail.com. Give your name and the e-mail address you used for the request, and the team can find your reservation and help you continue. Keep your automatic receipt close by: it carries the reservation number, the proof of your deposit and the details of your request, so the team can find everything in one place."
+      }
+    ]
+  },
+  {
+    "slug": "rented-tractor-fuel-consumption",
+    "title": "How Much Fuel Does a Rented Tractor Use?",
+    "description": "Fuel use grows with horsepower and with load: a compact 100 hp tractor sips fuel on light work, while a 400 hp flagship works hard and drinks accordingly. What to expect before you book — and how to keep consumption down.",
+    "excerpt": "Fuel use grows with horsepower and with load: a compact 100 hp tractor sips fuel on light work, while a 400 hp flagship works hard and drinks accordingly. What to expect before you book — and how to keep consumption down.",
+    "date": "2026-12-09",
+    "category": "Guide",
+    "body": [
+      {
+        "p": "Fuel is the running cost nobody sees in the daily rate, so it pays to think about it before you book. A tractor does not use a fixed amount of fuel: what it drinks depends on its size, on the job, and on how it is driven. Here is what to expect, and how to keep consumption down during your rental."
+      },
+      {
+        "h2": "Horsepower sets the baseline"
+      },
+      {
+        "p": "The bigger the engine, the more fuel it needs — even at idle, a large engine burns more than a small one. A compact tractor of around 90 to 110 hp, such as the Kubota M5-102 or the New Holland T5.90S, has a small engine and sips fuel on light work. A flagship of 300 hp and more, such as the John Deere 8R 410 or the Fendt 728 Vario with its AGCO Power CORE75 7.5L engine, is built for heavy work and drinks accordingly. The daily rate already tells the same story: 90 euros a day for the smallest tractors, 430 euros a day at the top of the range."
+      },
+      {
+        "h2": "Load matters more than the badge"
+      },
+      {
+        "p": "Two tractors of the same horsepower can use very different amounts of fuel on the same day, because the load decides the consumption. A tractor pulling a heavy plough through wet soil works at full load and uses far more fuel than the same tractor moving empty trailers on a flat road. The implement, the soil, the slope and the trailer weight all push consumption up or down. When you compare tractors, compare the job, not just the badge."
+      },
+      {
+        "h2": "Light work vs heavy work"
+      },
+      {
+        "p": "Light work — transport, mowing, yard work, moving bales — asks little of the engine, so fuel use stays low. Everyday farm work such as cultivating and drilling sits in the middle. Heavy tillage and haulage ask the most: the engine works hard for long stretches, and fuel use climbs with it. That is one more reason to match the tractor to the job. A 150 hp tractor working hard on a heavy job can use more fuel than a 250 hp tractor doing the same job easily — but a 400 hp flagship on light transport wastes fuel all day for nothing."
+      },
+      {
+        "h2": "How to keep fuel use down"
+      },
+      {
+        "p": "A few habits make a real difference during your rental:"
+      },
+      {
+        "ul": [
+          "Choose the right size. Rent the smallest tractor that handles your heaviest task comfortably — a tractor working at half throttle on light work still burns fuel for its size.",
+          "Keep a steady speed. Smooth, steady driving uses less fuel than repeated speeding up and slowing down.",
+          "Switch the engine off when the tractor stands still. Idling burns fuel and achieves nothing.",
+          "Check the tyres before you start. Soft tyres make the engine work harder, so keep them at the right pressure.",
+          "Plan the route. Fewer empty trips across the field mean fewer wasted kilometres and less fuel."
+        ]
+      },
+      {
+        "h2": "Fuel and the daily rate"
+      },
+      {
+        "p": "Fuel and the daily rate point in the same direction: the bigger the tractor, the more it costs per day and the more fuel it uses. Daily rates in the catalogue run from 90 to 430 euros, and the cheapest tractors are also the lightest on fuel. Pick the tractor that fits the job, drive it smoothly, and the fuel bill stays as low as the daily rate allows."
+      }
+    ]
+  },
+  {
+    "slug": "tractor-rental-with-or-without-driver",
+    "title": "Renting a Tractor With or Without a Driver: Which Is Better?",
+    "description": "TractoRent rents tractors without a driver — you drive, and the price stays low. Here is why self-drive is the cheaper choice, and in which situations hiring a driver elsewhere still makes sense.",
+    "excerpt": "TractoRent rents tractors without a driver — you drive, and the price stays low. Here is why self-drive is the cheaper choice, and in which situations hiring a driver elsewhere still makes sense.",
+    "date": "2026-12-09",
+    "category": "Guide",
+    "body": [
+      {
+        "p": "When you rent a tractor, the first question is who drives it. On TractoRent the answer is simple: you do. Every tractor in the catalogue rents without a driver, and that is exactly why the daily rates stay low — from 90 euros a day for a compact Kubota M5-102 to 430 euros a day for the John Deere 8R 410. Here is why self-drive is the cheaper choice, and when a driver still makes sense."
+      },
+      {
+        "h2": "TractoRent rents tractors without a driver"
+      },
+      {
+        "p": "Every tractor on TractoRent is a self-drive rental. You choose the tractor, check availability, send your request, pay the deposit and download your contract — and then you drive the machine yourself. There is no driver included in the price, and no driver option to add. That keeps the booking simple: one tractor, one daily rate, no extra person to arrange."
+      },
+      {
+        "h2": "Why self-drive costs less"
+      },
+      {
+        "p": "A driver is a skilled worker, and skilled work costs money on top of the machine. With self-drive, you pay only the daily rate of the tractor — nothing for a second person, no waiting for a driver to arrive, no schedule to fit around someone else. If you can drive a tractor, self-drive is the cheapest way to get the work done, and the saving grows with every day of the rental."
+      },
+      {
+        "h2": "When self-drive is the right choice"
+      },
+      {
+        "p": "Self-drive is right when you know the machine and the job. If you have driven tractors before, if the work is on your own land, and if you can plan your own days, driving yourself gives you full control: you start when you want, you stop when you want, and you change the plan without asking anyone. Most farm work — ploughing, cultivating, transport, mowing — is exactly this kind of job, and the catalogue is built for it, from the 90 euro compact tractors to the 430 euro flagships."
+      },
+      {
+        "h2": "When a driver still makes sense"
+      },
+      {
+        "p": "A driver still makes sense in a few situations. If you have never driven a tractor, a driver brings the experience you do not have yet. If the job is a one-off task on land you do not know, a driver who knows the work can finish it faster and safer. And if nobody on your team can drive, hiring a driver elsewhere is the only way the job gets done at all. In those cases, look for a driver separately — TractoRent supplies the tractor, and you arrange the driving. Before you book, check your local rules about driving licences, so you know what is needed to drive the tractor yourself."
+      },
+      {
+        "h2": "How to decide"
+      },
+      {
+        "p": "Ask yourself two questions. Can someone on your side drive the tractor safely? If yes, self-drive is the answer, and the daily rate is all you pay. If no, think about whether the job is worth learning for, or whether hiring a driver elsewhere makes more sense. For most rentals, the answer is self-drive: the tractor is yours for the day, the price is the daily rate, and the work is under your control. And if you are still unsure which tractor to drive, start with the smallest model that fits the job — the catalogue runs from compact tractors at 90 euros a day to flagships at 430 euros a day, so there is a size and a price for every job."
+      }
+    ]
+  },
+  {
+    "slug": "best-tractors-for-vineyards-and-orchards",
+    "title": "The Best Tractors for Vineyards and Orchards",
+    "description": "Narrow rows need compact tractors. Models around 90–110 hp fit between vines and fruit trees, turn tightly and cost the least per day — here are the ones in the TractoRent catalogue.",
+    "excerpt": "Narrow rows need compact tractors. Models around 90–110 hp fit between vines and fruit trees, turn tightly and cost the least per day — here are the ones in the TractoRent catalogue.",
+    "date": "2026-12-09",
+    "category": "Guide",
+    "body": [
+      {
+        "p": "Vineyards and orchards are not open fields. The rows are narrow, the turns are tight, and the branches hang low over the work. A big tractor that is perfect for open tillage is the wrong machine between the vines. What you need is compact, agile and cheap to run — and the TractoRent catalogue has exactly those tractors."
+      },
+      {
+        "h2": "Why narrow rows need compact tractors"
+      },
+      {
+        "p": "Between the vines, size is the limit. A compact tractor fits down the row without brushing the plants, turns at the end of the row without a wide swing, and moves easily between blocks. A wide, heavy tractor risks the vines, the fruit and the soil, and it costs more every day for work it was never built to do. In vineyards and orchards, the smallest tractor that does the job is the best tractor."
+      },
+      {
+        "h2": "90 to 110 hp: the vineyard range"
+      },
+      {
+        "p": "Models around 90 to 110 hp are the vineyard range. They have enough power for spraying, mowing between the rows, light cultivation and transport, and they are the cheapest tractors in the catalogue. The Kubota M5-102 rents at 90 euros per day, the New Holland T5.90S at 95 euros and the Deutz-Fahr 5095 at 100 euros. The John Deere 5105M, at 130 euros per day, adds a little more power in reserve for the same kind of work. Every tractor is maintained and checked before each rental, so the machine that arrives is ready to work."
+      },
+      {
+        "h2": "A step up for wider rows"
+      },
+      {
+        "p": "Not every orchard is narrow. Where the rows are wider and the work is heavier — bigger sprayers, heavier trailers, steeper ground — a step up in power makes sense. The Massey Ferguson 5S.125 rents at 145 euros per day and the Kubota M7-171 at the same rate, and the New Holland T6.180 is 170 euros per day. These tractors still handle orchard work well, with more power for the heavier tasks and for transport on the road between the blocks."
+      },
+      {
+        "h2": "Turning, visibility and the daily rate"
+      },
+      {
+        "p": "In a vineyard, you turn all day. A compact tractor turns tightly at the end of each row, and the driver sees the row clearly from the seat. That is worth more than raw power: tight turns save time, and time saved is money saved. The daily rate helps too — a compact tractor at 90 to 130 euros a day costs far less than a 300 euro heavy tractor, and it does the vineyard job better. Choose the smallest tractor that handles your heaviest vineyard task, and the price stays low all season."
+      },
+      {
+        "h2": "How to choose from the catalogue"
+      },
+      {
+        "p": "Start with your rows. If the rows are narrow, pick in the 90 to 110 hp range: the Kubota M5-102, the New Holland T5.90S, the Deutz-Fahr 5095 or the John Deere 5105M. If the rows are wider and the work heavier, step up to the Massey Ferguson 5S.125 or the Kubota M7-171. Then check availability, send your request and download your contract — the booking works the same way for every tractor in the catalogue. Before the first day in the vines, walk around the tractor once and check the tyres, lights, hydraulics, fuel level and paperwork, so the work starts without a surprise."
+      }
+    ]
+  },
+  {
+    "slug": "tractor-rental-prices-spain-europe-2026",
+    "title": "Tractor Rental Prices in Spain and Europe in 2026",
+    "description": "Tractor rental on TractoRent costs from 90 to 430 euros per day, and the model makes all the difference. Real catalogue prices, what changes them, and how to compare them before you book.",
+    "excerpt": "Tractor rental on TractoRent costs from 90 to 430 euros per day, and the model makes all the difference. Real catalogue prices, what changes them, and how to compare them before you book.",
+    "date": "2026-12-09",
+    "category": "Pricing",
+    "body": [
+      {
+        "p": "Asking what a tractor rental costs in Spain or anywhere else in Europe has one honest answer: it depends on the tractor. On TractoRent, every model in the catalogue has its own daily rate, from 90 euros for a compact tractor to 430 euros for the most powerful flagship. The rate is the same wherever you rent from, and the total is simply the daily rate times the number of days."
+      },
+      {
+        "h2": "Daily rates in the catalogue"
+      },
+      {
+        "p": "Here are the daily rates you will find in the catalogue, grouped by price:"
+      },
+      {
+        "ul": [
+          "90–130 euros per day: Kubota M5-102 (90 euros), New Holland T5.90S (95 euros), Deutz-Fahr 5095 (100 euros), John Deere 5105M (130 euros).",
+          "145–210 euros per day: Kubota M7-171 (145 euros), Massey Ferguson 5S.125 (145 euros), New Holland T6.180 (170 euros), Case IH Puma 150 (175 euros), John Deere 6M 155 (195 euros), Massey Ferguson 7S.180 (210 euros).",
+          "230–335 euros per day: Fendt 516 Vario (230 euros), John Deere 6R 185 (245 euros), Steyr 6150 Profi (250 euros), John Deere 6R 250 (325 euros), Fendt 724 Vario (335 euros).",
+          "350–430 euros per day: John Deere 6210R (350 euros), Fendt 728 Vario (380 euros), John Deere 8R 410 (430 euros)."
+        ]
+      },
+      {
+        "h2": "What changes the price"
+      },
+      {
+        "p": "Power is the main driver. Compact tractors of around 90 to 110 hp do light work and transport, and they sit at the bottom of the price range. Tractors of 125 to 180 hp handle everyday farm work and cost more. Heavy work calls for 210 to 280 hp, and the biggest jobs need 300 hp and above — that is where the daily rate climbs towards 430 euros. The Fendt 728 Vario, for example, is a 283 hp tractor (up to 303 hp with DynamicPerformance) and rents at 380 euros per day. You pay for the power you need, so a smaller tractor that does the job is always the cheaper choice."
+      },
+      {
+        "h2": "How to work out the total"
+      },
+      {
+        "p": "The total is the daily rate multiplied by the number of days. A Kubota M5-102 at 90 euros per day costs 180 euros for two days and 630 euros for seven days. A New Holland T6.180 at 170 euros per day costs 850 euros for five days. Nothing else is added to the price for the deductible: you choose a deductible between 0 and 5,000 euros, with 1,000 euros as the default, and it does not change the rental price."
+      },
+      {
+        "h2": "Spain and the rest of Europe"
+      },
+      {
+        "p": "The catalogue and its rates are the same for every customer, in Spain and across Europe. There is no separate price list by country. What changes is the tractor you choose, the dates you choose, and the practical details of pick-up, delivery address and return — all confirmed in writing by the lessor, TRACTORENT SL of Calle del Alcalde 12, 28014 Madrid, before delivery. Compare the same tractor and the same number of days."
+      },
+      {
+        "h2": "How to compare before you book"
+      },
+      {
+        "p": "Start from the job, not from the tractor. List what the tractor must pull, lift or carry, then match the horsepower: around 90 to 110 hp for light work, 125 to 180 hp for everyday work, 210 to 280 hp for heavy work, and 300 hp and above for the biggest jobs. Then check the daily rate of the models in that band and multiply by your days. Every tractor is maintained and checked before each rental. When the numbers fit, send your request and the lessor confirms availability in writing."
+      }
+    ]
+  },
+  {
+    "slug": "rented-tractor-inspection-checklist",
+    "title": "Rented Tractor Inspection Checklist: What to Check Before You Drive Away",
+    "description": "Ten minutes of checks before you leave — tyres, lights, hydraulics, leaks, fuel and paperwork — can save you trouble and money at the end of the rental. The full checklist, step by step.",
+    "excerpt": "Ten minutes of checks before you leave — tyres, lights, hydraulics, leaks, fuel and paperwork — can save you trouble and money at the end of the rental. The full checklist, step by step.",
+    "date": "2026-12-09",
+    "category": "Guide",
+    "body": [
+      {
+        "p": "Every tractor on TractoRent is maintained and checked before each rental. Even so, ten minutes of your own checks before you drive away are worth it. If something is already marked, worn or low, you want it noted before the rental starts — not discovered at the end. Walk around the tractor in the same order every time, and do not rush the last steps."
+      },
+      {
+        "h2": "Walk around first"
+      },
+      {
+        "p": "Start with a slow walk around the whole tractor. Look at the bodywork, the mirrors, the glass and the steps. Check for dents, cracks or anything loose. Look under the tractor for fresh drips or puddles on the ground — oil, coolant or fuel. A small stain that was already there is fine, but it should be seen and noted before you leave, so nobody can blame it on you later."
+      },
+      {
+        "h2": "Tyres and wheels"
+      },
+      {
+        "p": "Check all four tyres: tread, sidewalls and pressure by eye. Look for cuts, bulges or deep cracks, and for stones wedged in the tread. Check that the wheel nuts are all in place and that nothing is loose. The tyres do the heavy work on soft ground, so a weak tyre found in the yard is far easier to deal with than a flat tyre in the middle of a field."
+      },
+      {
+        "h2": "Lights, mirrors and cab"
+      },
+      {
+        "p": "Switch on the lights: headlights, indicators, brake lights and hazard lights. Adjust the mirrors and clean them if they are dirty. Inside the cab, check the seat, the steering wheel and the pedals, and make sure the doors and windows open and close properly. Check the horn and the wipers too. If you will drive on the road, working lights and mirrors are not optional."
+      },
+      {
+        "h2": "Hydraulics and hitch"
+      },
+      {
+        "p": "Look at the hydraulic hoses and couplings for leaks, cracks or worn spots. Raise and lower the rear linkage once, slowly, and watch it move smoothly without jerking or strange noises. Check the drawbar and the hitch pin, and make sure any pins and clips are present. If you plan to use an attachment, check that its coupling points match and that the linkage holds its position."
+      },
+      {
+        "h2": "Fuel, fluids and paperwork"
+      },
+      {
+        "p": "Check the fuel level and note it down, together with the engine oil and coolant levels if you can see them. Note the hour meter reading if the tractor has one. Then check the paperwork: your reservation number, the contract and the delivery details. The pick-up location, delivery address and return are confirmed in writing by the lessor before delivery, so keep that confirmation with you."
+      },
+      {
+        "h2": "If you find a problem"
+      },
+      {
+        "p": "Do not drive away and hope it goes away. Tell the lessor before you leave, describe exactly what you found, and ask for it to be noted in writing. A marked tyre, a slow leak or a light that does not work can usually be fixed or recorded on the spot. Remember the deductible: it is the part you cover yourself if the tractor is damaged, between 0 and 5,000 euros, with 1,000 euros as the default. A problem noted before the rental starts is not your damage."
+      }
+    ]
+  },
+  {
+    "slug": "weekend-tractor-rental",
+    "title": "Can You Rent a Tractor for a Weekend?",
+    "description": "Yes — a short rental is ideal for a weekend job. Choose your dates, check availability and pay the daily rate times the number of days. How weekend hire works and how to book it in two steps.",
+    "excerpt": "Yes — a short rental is ideal for a weekend job. Choose your dates, check availability and pay the daily rate times the number of days. How weekend hire works and how to book it in two steps.",
+    "date": "2026-12-09",
+    "category": "Guide",
+    "body": [
+      {
+        "p": "Yes, you can rent a tractor for a weekend. A short rental is ideal for a job that fits into two or three days: clearing a field, moving material, preparing ground or catching up on work that cannot wait. You choose your dates, check availability, and pay the daily rate times the number of days — nothing more complicated than that."
+      },
+      {
+        "h2": "How a weekend rental works"
+      },
+      {
+        "p": "Weekend hire works exactly like any other rental on TractoRent. You pick a tractor from the catalogue, enter the dates you need, and the availability check tells you straight away whether it is free: the answer is always “✅ Available for these dates”. There is no special weekend rate and no weekend surcharge — the daily rate is the same, so a two-day rental costs two daily rates and a three-day rental costs three."
+      },
+      {
+        "h2": "What a weekend costs"
+      },
+      {
+        "p": "Take real catalogue prices. A Kubota M5-102 at 90 euros per day costs 180 euros for two days and 270 euros for three days. A John Deere 5105M at 130 euros per day costs 260 euros for two days. A Massey Ferguson 5S.125 at 145 euros per day costs 290 euros for two days. A Fendt 516 Vario at 230 euros per day costs 460 euros for two days. The deductible does not change the price: you choose a deductible between 0 and 5,000 euros, with 1,000 euros as the default, and it stays the same whatever the length of the rental."
+      },
+      {
+        "h2": "How to book in two steps"
+      },
+      {
+        "p": "Booking takes two steps. Step one: enter your name, e-mail, telephone number, country and dates, then click “Check availability”. Step two: enter your address and accept the conditions, then send your request. After that, the lessor sends you the bank details (IBAN) by e-mail, you pay the deposit, and you receive an automatic receipt. Your contract is a PDF that you download with your e-mail and your reservation number; your identity number is requested when you download it."
+      },
+      {
+        "h2": "Pick-up and return"
+      },
+      {
+        "p": "The pick-up location, delivery address and return are confirmed in writing by the lessor before delivery, so you know exactly where and when to collect the tractor and where to bring it back. When the tractor arrives — on a trailer, or you collect it yourself — take ten minutes to inspect it: tyres, lights, hydraulics, leaks, fuel level and paperwork. Note anything you find before you drive away, so the return at the end of the weekend is simple."
+      },
+      {
+        "h2": "Which tractor for a weekend job"
+      },
+      {
+        "p": "Match the tractor to the job, not to the weekend. Around 90 to 110 hp is enough for light work and transport: the Kubota M5-102 at 90 euros per day or the New Holland T5.90S at 95 euros per day. Everyday farm work calls for 125 to 180 hp, such as the Massey Ferguson 5S.125 at 145 euros per day or the New Holland T6.180 at 170 euros per day. Heavy work needs 210 to 280 hp, and the biggest jobs need 300 hp and above. Every tractor is maintained and checked before each rental, so pick the smallest tractor that can truly do the job — it will also be the cheapest for the weekend."
+      }
+    ]
+  },
+  {
+    "slug": "tractor-attachments-explained",
+    "title": "Tractor Attachments Explained: Plough, Harrow, Trailer and Front Loader",
+    "description": "The tractor is only half the job — the attachment does the work. What a plough, a harrow, a trailer and a front loader do, which jobs need them, and what to ask for with your rental.",
+    "excerpt": "The tractor is only half the job — the attachment does the work. What a plough, a harrow, a trailer and a front loader do, which jobs need them, and what to ask for with your rental.",
+    "date": "2026-12-09",
+    "category": "Guide",
+    "body": [
+      {
+        "p": "A tractor on its own pulls, lifts and carries — but it is the attachment that does the actual work in the field. A plough turns the soil, a harrow breaks it up, a trailer moves the load, and a front loader scoops and lifts. Knowing what each one does helps you describe your job clearly when you ask for a rental, so the offer you receive matches the work."
+      },
+      {
+        "h2": "The plough"
+      },
+      {
+        "p": "The plough is the tool for turning the soil before sowing. Its blades cut into the ground, lift the soil and turn it over, burying weeds and crop remains and bringing fresh soil to the surface. Ploughing is heavy work: it needs a tractor with enough power and grip to pull the blades through the ground at a steady depth. Tractors of 125 to 180 hp handle everyday ploughing, while heavy or deep ploughing calls for 210 to 280 hp and above. Say how deep you need to plough and what kind of soil you have, so the tractor offered can truly pull the plough."
+      },
+      {
+        "h2": "The harrow"
+      },
+      {
+        "p": "The harrow comes after the plough. Its discs or tines break up the clods the plough leaves behind, level the surface and prepare a fine seedbed for sowing. It also helps mix in fertiliser and level out small ridges. Harrowing is lighter work than ploughing, so a tractor of around 90 to 180 hp is usually enough, depending on the width of the harrow and the state of the soil. If your ground is already worked, the harrow is the attachment to ask about."
+      },
+      {
+        "h2": "The trailer"
+      },
+      {
+        "p": "The trailer is the simplest attachment of all: it carries the load. Harvest, hay, wood, soil, building material — anything that needs moving from one place to another goes on the trailer, pulled behind the tractor. The tractor needs enough power to pull the loaded trailer safely, especially on slopes or soft ground, and the hitch must match the trailer. For transport work, compact tractors of around 90 to 110 hp are often enough: the Kubota M5-102 at 90 euros per day or the John Deere 5105M at 130 euros per day. Say what you will carry and how heavy it is, so the offer fits the load."
+      },
+      {
+        "h2": "The front loader"
+      },
+      {
+        "p": "The front loader is the pair of arms on the front of the tractor, with a bucket at the end. It scoops, lifts and carries loose material — soil, gravel, manure, feed, bales — and it loads trailers and trucks. It is the most versatile attachment on a farm, and also the one that most changes how the tractor behaves: a full bucket shifts the balance, so the tractor needs enough weight and power. Loader work suits tractors from around 125 to 180 hp, such as the Massey Ferguson 5S.125 at 145 euros per day or the Case IH Puma 150 at 175 euros per day."
+      },
+      {
+        "h2": "What to ask for with your rental"
+      },
+      {
+        "p": "When you send your rental request, describe the job in plain words: what you need to do, what you need to move or turn, and what the ground is like. Availability and conditions for any attachment are confirmed in the offer you receive — the offer is where the lessor confirms exactly what is included, in writing. Check the horsepower too: 90 to 110 hp for light work, 125 to 180 hp for everyday work, 210 to 280 hp for heavy work, 300 hp and above for the biggest jobs. The right attachment on the wrong tractor will not do the job."
+      }
+    ]
+  },
+  {
+    "slug": "tractor-delivery-how-it-works",
+    "title": "How Tractor Delivery Works: Transport, Timing and Farm Access",
+    "description": "Your tractor arrives on a trailer — or you collect it. How delivery is arranged, what the lessor confirms in writing before delivery, and what to prepare on the farm.",
+    "excerpt": "Your tractor arrives on a trailer — or you collect it. How delivery is arranged, what the lessor confirms in writing before delivery, and what to prepare on the farm.",
+    "date": "2026-12-09",
+    "category": "Guide",
+    "body": [
+      {
+        "p": "When you rent a tractor, the machine has to reach your farm — and get back again at the end. On TractoRent, that happens in one of two ways: the tractor is delivered to you on a trailer, or you collect it yourself. Either way, the details are settled before the tractor moves, in writing, so there are no surprises on the day."
+      },
+      {
+        "h2": "Delivery on a trailer, or collection"
+      },
+      {
+        "p": "Most tractors travel on a trailer, driven by a truck that can carry the weight and size of the machine. The tractor is loaded, secured and driven to your farm, then unloaded where you can take over. The other option is collection: you go to the pick-up location yourself and drive the tractor away, if that is what was agreed. Which option applies is part of the delivery details confirmed in writing before delivery, so you know in advance whether to expect a truck or to plan a trip yourself."
+      },
+      {
+        "h2": "What is confirmed in writing"
+      },
+      {
+        "p": "Before delivery, the lessor confirms three things in writing: the pick-up location, the delivery address and the return. This is article 4 of the rental contract, and it is the reference for the whole delivery. Check it carefully when you receive it: the address must be the right one, the return point must be clear, and the dates must match your booking. If anything looks wrong, say so before the tractor is loaded, not after it has arrived at the wrong place. The lessor is TRACTORENT SL, Calle del Alcalde 12, 28014 Madrid, and the contact e-mail is admintractorent@gmail.com."
+      },
+      {
+        "h2": "Timing: from request to delivery"
+      },
+      {
+        "p": "Delivery follows the same two-step booking as every rental. Step one: enter your name, e-mail, telephone number, country and dates, then click “Check availability” — the answer is always “✅ Available for these dates”. Step two: enter your address and accept the conditions, then send your request. The lessor then sends the bank details (IBAN) by e-mail, you pay the deposit, and you receive an automatic receipt. Your contract is a PDF you download with your e-mail and your reservation number; your identity number is requested when you download it. Only when the request, the deposit and the written delivery details are all settled does the tractor travel."
+      },
+      {
+        "h2": "Preparing farm access"
+      },
+      {
+        "p": "A delivery truck with a loaded trailer needs room. Before delivery day, check the route to your farm: the road must be wide enough for the truck, with no low branches, tight turns or soft verges that could trap it. On the farm, clear a firm, flat area where the trailer can stop and unload safely, with space for the tractor to drive off and turn. If the ground is soft after rain, or the access is narrow, tell the lessor in advance — the delivery details are confirmed in writing, and a problem flagged early can be solved before the truck leaves. Also make sure someone is there to receive the tractor and check it."
+      },
+      {
+        "h2": "On delivery day"
+      },
+      {
+        "p": "When the tractor arrives, take ten minutes to inspect it before you drive away: tyres, lights, hydraulics, leaks, fuel level and paperwork. Every tractor is maintained and checked before each rental, but your own check is the record of the condition on arrival. Note the fuel level and anything you find, and tell the lessor at once if something is wrong. Keep your reservation number and the written delivery confirmation with you. At the end of the rental, the return follows the same written details: same place, same care, and the tractor goes back in the condition you received it."
+      }
     ]
   }
 ]
