@@ -8,7 +8,7 @@
 - Service: tractor rental (premium and standard models) with online booking
 - Catalogue: 43 tractors from brands including John Deere, Fendt, Kubota, New Holland, Case IH, Massey Ferguson, Claas, Deutz-Fahr, Zetor, Steyr and Valtra
 - Prices are shown per day on each tractor's listing
-- Languages: English, German, Spanish, Italian, Polish, Ukrainian, Russian, Romanian, Czech and Hungarian
+- Languages: English, German, Spanish, Italian, Polish, Ukrainian, Russian, Romanian, Czech and Hungarian for booking; tractor rental guides are available in 14 languages, also including French, Dutch, Belarusian and Kazakh
 - Contact: admintractorent@gmail.com
 
 ## How booking works
@@ -21,7 +21,7 @@
 
 ## Guides
 
-Tractor rental guides in 10 languages are published on the blog, covering topics such as choosing tractor horsepower, rental prices in Spain and Europe, documents needed, fuel consumption, delivery, attachments, and inspection checklists.
+Tractor rental guides in 14 languages are published on the blog, covering topics such as choosing tractor horsepower, rental prices in Spain and Europe, documents needed, fuel consumption, delivery, attachments, and inspection checklists.
 
 - Blog feed: https://tractorrent.netlify.app/feed.json
 - Sitemap: https://tractorrent.netlify.app/sitemap.xml
