@@ -6652,7 +6652,7 @@ function App() {
       opacity: 0.6
     }
   }, p.excerpt || p.description || ''), /*#__PURE__*/React.createElement("a", {
-    href: 'blog/' + (p.slug || '') + '.html',
+    href: 'blog/' + (lang && lang !== 'en' ? lang + '/' : '') + (p.slug || '') + '.html',
     onClick: e => e.stopPropagation(),
     style: {
       fontSize: '12px',

@@ -7,6 +7,9 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://tractorrent.netlify.app/blog/</loc>
+  </url>
+  <url>
     <loc>https://tractorrent.netlify.app/blog/how-to-rent-a-tractor-online.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://tractorrent.netlify.app/blog/how-to-rent-a-tractor-online.html" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://tractorrent.netlify.app/blog/ru/how-to-rent-a-tractor-online.html" />
