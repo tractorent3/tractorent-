@@ -5552,7 +5552,7 @@ function App() {
   const cfgMonthly = cfgHasPrice ? Math.round(Number(cfgTractor.pricePerDay) * 30) : 0;
   const cfgTotal = cfgMonthly * Math.max(cfgMonths, 0);
   const cfgHourly = cfgHours > 0 && cfgTotal > 0 ? cfgTotal / cfgHours : 0;
-  const openConfigurator = tractor => {
+  const openBooking = tractor => {
     if (tractor) setCfgTractorId(String(tractor.id));
     setDetailTractor(null);
     const el = document.getElementById('configurateur');
