@@ -19,12 +19,96 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "TractoRent",
-  "description": "Location de tracteurs agricoles premium et standard, réservables en ligne.",
-  "url": "https://tractorrent.netlify.app/",
-  "priceRange": "€€",
-  "email": "contactractorent@gmail.com"
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://tractorrent.netlify.app/#organization",
+      "name": "TRACTORENT SL",
+      "url": "https://tractorrent.netlify.app/",
+      "email": "contactractorent@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Calle del Alcalde 12",
+        "postalCode": "28014",
+        "addressLocality": "Madrid",
+        "addressCountry": "ES"
+      }
+    },
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://tractorrent.netlify.app/#localbusiness",
+      "name": "TractoRent",
+      "legalName": "TRACTORENT SL",
+      "description": "Online tractor rental: 42 premium and standard tractors from 100 to 430 euros per day, bookable directly online. Self-drive or with a driver (+25%). Delivery in 2-4 days in Europe and 5-7 days in Asia.",
+      "url": "https://tractorrent.netlify.app/",
+      "priceRange": "100-430 EUR per day",
+      "email": "contactractorent@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Calle del Alcalde 12",
+        "postalCode": "28014",
+        "addressLocality": "Madrid",
+        "addressCountry": "ES"
+      },
+      "parentOrganization": {
+        "@id": "https://tractorrent.netlify.app/#organization"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://tractorrent.netlify.app/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much is the deposit, and when do I pay?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The deposit is 30% of the total rental price. You pay it by bank transfer after sending your request — we email you the bank details. Your booking is confirmed once the deposit is received."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What documents do I need?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your name, email, phone, address, country and an ID number. These details are used for your rental contract."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I rent a tractor with a driver?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Self-drive is the default at the daily rate; the driver option adds a 25% supplement to the daily rate and is chosen in the booking form."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is the tractor delivered?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The tractor is provided in good working order. Delivery or pickup arrangements are confirmed with our team by email after your request. Delivery in 2-4 days in Europe and 5-7 days in Asia."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I cancel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cancellation is only possible within 24 hours of sending your booking request: send your cancellation request by email to contactractorent@gmail.com within this period. After 24 hours, cancellation is no longer possible."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "I have a question — who can I contact?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Email us at contactractorent@gmail.com and our team will reply. You can also read the guides in our blog."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 <link rel="preconnect" href="https://ayitymjheylkefblcqic.supabase.co" crossorigin />

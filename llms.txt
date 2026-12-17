@@ -7,7 +7,11 @@
 - Website: https://tractorrent.netlify.app/
 - Service: tractor rental (premium and standard models) with online booking
 - Catalogue: 42 tractors from brands including John Deere, Fendt, Kubota, New Holland, Case IH, Massey Ferguson, Claas, Deutz-Fahr, Zetor, Steyr and Valtra
-- Prices are shown per day on each tractor's listing
+- Prices: 100-430 euros per day depending on the model, shown per day on each tractor's listing (fixed daily rate, not per hour)
+- Driver option: self-drive by default; a driver can be added when booking for a 25% supplement on the daily rate
+- Delivery: 2-4 days in Europe, 5-7 days in Asia
+- Cancellation: only possible within 24 hours of sending the booking request, by e-mail; after 24 hours, cancellation is no longer possible
+- Company: TRACTORENT SL, Calle del Alcalde 12, 28014 Madrid, Spain
 - Languages: English, German, Spanish, Italian, Polish, Ukrainian, Russian, Romanian, Czech and Hungarian for booking; tractor rental guides are available in 14 languages, also including French, Dutch, Belarusian and Kazakh
 - Contact: contactractorent@gmail.com
 
@@ -15,7 +19,7 @@
 
 1. Choose a tractor in the catalogue and select rental dates.
 2. The site confirms availability for the requested dates.
-3. The customer submits the booking request with their details.
+3. The customer submits the booking request with their details, choosing self-drive or the driver option (+25%).
 4. Payment instructions are sent by email; the booking is confirmed once the deposit is received.
 5. The customer receives a payment receipt and can download the rental contract.
 
