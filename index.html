@@ -1580,6 +1580,58 @@ const TRANSLATIONS = {
     "hu": "Végösszeg ÁFA-val",
     "es": "Total IVA incl."
   },
+  "driver_label": {
+    "en": "Driver",
+    "ru": "Водитель",
+    "de": "Fahrer",
+    "fr": "Chauffeur",
+    "pl": "Kierowca",
+    "uk": "Водій",
+    "it": "Autista",
+    "ro": "Șofer",
+    "cs": "Řidič",
+    "hu": "Sofőr",
+    "es": "Conductor"
+  },
+  "driver_without": {
+    "en": "Without driver",
+    "ru": "Без водителя",
+    "de": "Ohne Fahrer",
+    "fr": "Sans chauffeur",
+    "pl": "Bez kierowcy",
+    "uk": "Без водія",
+    "it": "Senza autista",
+    "ro": "Fără șofer",
+    "cs": "Bez řidiče",
+    "hu": "Sofőr nélkül",
+    "es": "Sin conductor"
+  },
+  "driver_with": {
+    "en": "With driver (+15%)",
+    "ru": "С водителем (+15%)",
+    "de": "Mit Fahrer (+15 %)",
+    "fr": "Avec chauffeur (+15 %)",
+    "pl": "Z kierowcą (+15%)",
+    "uk": "З водієм (+15%)",
+    "it": "Con autista (+15%)",
+    "ro": "Cu șofer (+15%)",
+    "cs": "S řidičem (+15 %)",
+    "hu": "Sofőrrel (+15%)",
+    "es": "Con conductor (+15%)"
+  },
+  "driver_supplement": {
+    "en": "Driver supplement (+15%)",
+    "ru": "Доплата за водителя (+15%)",
+    "de": "Fahrerzuschlag (+15 %)",
+    "fr": "Supplément chauffeur (+15 %)",
+    "pl": "Dopłata za kierowcę (+15%)",
+    "uk": "Доплата за водія (+15%)",
+    "it": "Supplemento autista (+15%)",
+    "ro": "Supliment șofer (+15%)",
+    "cs": "Příplatek za řidiče (+15 %)",
+    "hu": "Sofőrpótlék (+15%)",
+    "es": "Suplemento conductor (+15%)"
+  },
   "terms_acceptPrefix": {
     "en": "I accept the",
     "ru": "Я принимаю",
@@ -5373,7 +5425,7 @@ function App() {
   // Étape 1 : disponibilité seule (sans ID). Étape 2 : adresse (sans ID).
   // L'ID n'est saisi qu'au téléchargement du contrat (décision So, 9 déc 2026).
   const todayISO = new Date().toISOString().slice(0, 10);
-  const [bookingData, setBookingData] = React.useState({ name: '', email: '', phone: '', days: 1, durationUnit: 'days', startDate: '', address: '', country: '' });
+  const [bookingData, setBookingData] = React.useState({ name: '', email: '', phone: '', days: 1, durationUnit: 'days', startDate: '', address: '', country: '', driver: 'without' });
   const [bookingStep, setBookingStep] = React.useState(1);
   const [availabilityOk, setAvailabilityOk] = React.useState(false);
   const [showModal, setShowModal] = React.useState(false);
@@ -5386,13 +5438,19 @@ function App() {
     if (bookingData.durationUnit === 'weeks') return raw * 7;
     return raw;
   };
-  const calculateTotal = () => {
+  // Option chauffeur (décision So, 17 déc. 2026) : avec chauffeur = +15 % sur le prix journalier.
+  const calculateBaseTotal = () => {
     if (!selectedTractor) return 0;
     return selectedTractor.pricePerDay * getEffectiveDays();
   };
+  const calculateTotal = () => {
+    const base = calculateBaseTotal();
+    return bookingData.driver === 'with' ? Math.round(base * 1.15) : base;
+  };
+  const driverSupplement = () => calculateTotal() - calculateBaseTotal();
   const openBookingModal = t => {
     setSelectedTractor(t);
-    setBookingData({ name: '', email: '', phone: '', days: 1, durationUnit: 'days', startDate: '', address: '', country: '' });
+    setBookingData({ name: '', email: '', phone: '', days: 1, durationUnit: 'days', startDate: '', address: '', country: '', driver: 'without' });
     setBookingStep(1);
     setAvailabilityOk(false);
     setDetailTractor(null);
@@ -5452,7 +5510,8 @@ function App() {
   const finalizeBooking = daysNum => {
     const totalPrice = calculateTotal();
     const durationLabel = daysNum + ' day(s)' + (bookingData.durationUnit === 'months' ? ' (' + bookingData.days + ' month(s))' : bookingData.durationUnit === 'weeks' ? ' (' + bookingData.days + ' week(s))' : '');
-    const messageToAdmin = 'Hello, I would like to book the tractor ' + selectedTractor.name + ' (Model: ' + selectedTractor.model + '). Period: ' + durationLabel + ' from ' + bookingData.startDate + '. Amount: ' + totalPrice + ' €. Please send the IBAN for payment. Name: ' + bookingData.name + ', Email: ' + bookingData.email + ', Phone: ' + bookingData.phone + '.';
+    const driverLabel = bookingData.driver === 'with' ? 'With driver (+15% supplement included)' : 'Without driver';
+    const messageToAdmin = 'Hello, I would like to book the tractor ' + selectedTractor.name + ' (Model: ' + selectedTractor.model + '). Period: ' + durationLabel + ' from ' + bookingData.startDate + '. Driver: ' + driverLabel + '. Amount: ' + totalPrice + ' €. Please send the IBAN for payment. Name: ' + bookingData.name + ', Email: ' + bookingData.email + ', Phone: ' + bookingData.phone + '.';
     const resData = {
       tractorName: selectedTractor.name,
       model: selectedTractor.model,
@@ -5477,7 +5536,8 @@ function App() {
         email: bookingData.email,
         time: new Date().toLocaleString('en-GB'),
         phone: bookingData.phone,
-        tractor_name: selectedTractor.name
+        tractor_name: selectedTractor.name,
+        driver_option: driverLabel
       }).then(() => {
         recordReservation('En attente d\u2019envoi de l\u2019IBAN', resData).then(id => {
           setIsSubmittingBooking(false);
@@ -8636,16 +8696,79 @@ function App() {
     value: "weeks"
   }, tt('field_unit_weeks')), /*#__PURE__*/React.createElement("option", {
     value: "months"
-  }, tt('field_unit_months'))))), /*#__PURE__*/React.createElement("div", {
+  }, tt('field_unit_months'))))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
+    style: {
+      display: 'block',
+      fontSize: '11px',
+      opacity: 0.6,
+      marginBottom: '4px'
+    }
+  }, tt('driver_label')), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: '8px'
+    }
+  }, /*#__PURE__*/React.createElement("label", {
+    style: {
+      flex: 1,
+      display: 'flex',
+      alignItems: 'center',
+      gap: '8px',
+      padding: '10px',
+      borderRadius: '8px',
+      border: '1px solid ' + (bookingData.driver !== 'with' ? theme.primary : '#333'),
+      backgroundColor: theme.surfaceAlt,
+      cursor: 'pointer',
+      fontSize: '13px'
+    }
+  }, /*#__PURE__*/React.createElement("input", {
+    type: "radio",
+    name: "driver",
+    value: "without",
+    checked: bookingData.driver !== 'with',
+    onChange: handleInputChange
+  }), tt('driver_without')), /*#__PURE__*/React.createElement("label", {
+    style: {
+      flex: 1,
+      display: 'flex',
+      alignItems: 'center',
+      gap: '8px',
+      padding: '10px',
+      borderRadius: '8px',
+      border: '1px solid ' + (bookingData.driver === 'with' ? theme.primary : '#333'),
+      backgroundColor: theme.surfaceAlt,
+      cursor: 'pointer',
+      fontSize: '13px'
+    }
+  }, /*#__PURE__*/React.createElement("input", {
+    type: "radio",
+    name: "driver",
+    value: "with",
+    checked: bookingData.driver === 'with',
+    onChange: handleInputChange
+  }), tt('driver_with')))), /*#__PURE__*/React.createElement("div", {
     style: {
       backgroundColor: theme.surfaceAlt,
       borderRadius: '8px',
       padding: '12px',
       display: 'flex',
+      flexDirection: 'column',
+      gap: '6px'
+    }
+  }, bookingData.driver === 'with' && /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      fontSize: '13px',
+      opacity: 0.85
+    }
+  }, /*#__PURE__*/React.createElement("span", null, tt('driver_supplement')), /*#__PURE__*/React.createElement("span", null, "+", driverSupplement(), " €")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
       justifyContent: 'space-between',
       fontWeight: 700
     }
-  }, /*#__PURE__*/React.createElement("span", null, tt('total_label')), /*#__PURE__*/React.createElement("span", null, calculateTotal(), " €")), /*#__PURE__*/React.createElement("button", {
+  }, /*#__PURE__*/React.createElement("span", null, tt('total_label')), /*#__PURE__*/React.createElement("span", null, calculateTotal(), " €"))), /*#__PURE__*/React.createElement("button", {
     type: "submit",
     disabled: isCheckingAvailability,
     style: {
@@ -8677,10 +8800,23 @@ function App() {
       borderRadius: '8px',
       padding: '12px',
       display: 'flex',
+      flexDirection: 'column',
+      gap: '6px'
+    }
+  }, bookingData.driver === 'with' && /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      fontSize: '13px',
+      opacity: 0.85
+    }
+  }, /*#__PURE__*/React.createElement("span", null, tt('driver_supplement')), /*#__PURE__*/React.createElement("span", null, "+", driverSupplement(), " €")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
       justifyContent: 'space-between',
       fontWeight: 700
     }
-  }, /*#__PURE__*/React.createElement("span", null, tt('total_label')), /*#__PURE__*/React.createElement("span", null, calculateTotal(), " €")), /*#__PURE__*/React.createElement("label", {
+  }, /*#__PURE__*/React.createElement("span", null, tt('total_label')), /*#__PURE__*/React.createElement("span", null, calculateTotal(), " €"))), /*#__PURE__*/React.createElement("label", {
     style: {
       fontSize: '12px',
       display: 'flex',
