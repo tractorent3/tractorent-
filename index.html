@@ -1607,30 +1607,30 @@ const TRANSLATIONS = {
     "es": "Sin conductor"
   },
   "driver_with": {
-    "en": "With driver (+15%)",
-    "ru": "С водителем (+15%)",
-    "de": "Mit Fahrer (+15 %)",
-    "fr": "Avec chauffeur (+15 %)",
-    "pl": "Z kierowcą (+15%)",
-    "uk": "З водієм (+15%)",
-    "it": "Con autista (+15%)",
-    "ro": "Cu șofer (+15%)",
-    "cs": "S řidičem (+15 %)",
-    "hu": "Sofőrrel (+15%)",
-    "es": "Con conductor (+15%)"
+    "en": "With driver (+25%)",
+    "ru": "С водителем (+25%)",
+    "de": "Mit Fahrer (+25 %)",
+    "fr": "Avec chauffeur (+25 %)",
+    "pl": "Z kierowcą (+25%)",
+    "uk": "З водієм (+25%)",
+    "it": "Con autista (+25%)",
+    "ro": "Cu șofer (+25%)",
+    "cs": "S řidičem (+25 %)",
+    "hu": "Sofőrrel (+25%)",
+    "es": "Con conductor (+25%)"
   },
   "driver_supplement": {
-    "en": "Driver supplement (+15%)",
-    "ru": "Доплата за водителя (+15%)",
-    "de": "Fahrerzuschlag (+15 %)",
-    "fr": "Supplément chauffeur (+15 %)",
-    "pl": "Dopłata za kierowcę (+15%)",
-    "uk": "Доплата за водія (+15%)",
-    "it": "Supplemento autista (+15%)",
-    "ro": "Supliment șofer (+15%)",
-    "cs": "Příplatek za řidiče (+15 %)",
-    "hu": "Sofőrpótlék (+15%)",
-    "es": "Suplemento conductor (+15%)"
+    "en": "Driver supplement (+25%)",
+    "ru": "Доплата за водителя (+25%)",
+    "de": "Fahrerzuschlag (+25 %)",
+    "fr": "Supplément chauffeur (+25 %)",
+    "pl": "Dopłata za kierowcę (+25%)",
+    "uk": "Доплата за водія (+25%)",
+    "it": "Supplemento autista (+25%)",
+    "ro": "Supliment șofer (+25%)",
+    "cs": "Příplatek za řidiče (+25 %)",
+    "hu": "Sofőrpótlék (+25%)",
+    "es": "Suplemento conductor (+25%)"
   },
   "terms_acceptPrefix": {
     "en": "I accept the",
@@ -5438,14 +5438,14 @@ function App() {
     if (bookingData.durationUnit === 'weeks') return raw * 7;
     return raw;
   };
-  // Option chauffeur (décision So, 17 déc. 2026) : avec chauffeur = +15 % sur le prix journalier.
+  // Option chauffeur (décision So, 17 déc. 2026) : avec chauffeur = +25 % sur le prix journalier.
   const calculateBaseTotal = () => {
     if (!selectedTractor) return 0;
     return selectedTractor.pricePerDay * getEffectiveDays();
   };
   const calculateTotal = () => {
     const base = calculateBaseTotal();
-    return bookingData.driver === 'with' ? Math.round(base * 1.15) : base;
+    return bookingData.driver === 'with' ? Math.round(base * 1.25) : base;
   };
   const driverSupplement = () => calculateTotal() - calculateBaseTotal();
   const openBookingModal = t => {
@@ -5510,7 +5510,7 @@ function App() {
   const finalizeBooking = daysNum => {
     const totalPrice = calculateTotal();
     const durationLabel = daysNum + ' day(s)' + (bookingData.durationUnit === 'months' ? ' (' + bookingData.days + ' month(s))' : bookingData.durationUnit === 'weeks' ? ' (' + bookingData.days + ' week(s))' : '');
-    const driverLabel = bookingData.driver === 'with' ? 'With driver (+15% supplement included)' : 'Without driver';
+    const driverLabel = bookingData.driver === 'with' ? 'With driver (+25% supplement included)' : 'Without driver';
     const messageToAdmin = 'Hello, I would like to book the tractor ' + selectedTractor.name + ' (Model: ' + selectedTractor.model + '). Period: ' + durationLabel + ' from ' + bookingData.startDate + '. Driver: ' + driverLabel + '. Amount: ' + totalPrice + ' €. Please send the IBAN for payment. Name: ' + bookingData.name + ', Email: ' + bookingData.email + ', Phone: ' + bookingData.phone + '.';
     const resData = {
       tractorName: selectedTractor.name,
