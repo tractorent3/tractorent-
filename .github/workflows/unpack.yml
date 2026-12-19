@@ -1,11 +1,12 @@
 name: Unpack deploy zip
 on:
+  workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, domain-update]
     paths:
-      - 'tractorent-deploy.zip.00'
-      - 'tractorent-deploy.zip.01'
-      - 'tractorent-deploy.zip.02'
+      - 'tractorent-site.zip.00'
+      - 'tractorent-site.zip.01'
+      - 'tractorent-site.zip.02'
 permissions:
   contents: write
 jobs:
@@ -15,15 +16,15 @@ jobs:
       - uses: actions/checkout@v4
       - name: Reassemble and unpack
         run: |
-          if [ ! -f tractorent-deploy.zip.00 ] || [ ! -f tractorent-deploy.zip.01 ] || [ ! -f tractorent-deploy.zip.02 ]; then
+          if [ ! -f tractorent-site.zip.00 ] || [ ! -f tractorent-site.zip.01 ] || [ ! -f tractorent-site.zip.02 ]; then
             echo "parts missing, skipping"
             exit 0
           fi
-          cat tractorent-deploy.zip.00 tractorent-deploy.zip.01 tractorent-deploy.zip.02 > tractorent-deploy.zip
-          unzip -o tractorent-deploy.zip
-          rm tractorent-deploy.zip tractorent-deploy.zip.00 tractorent-deploy.zip.01 tractorent-deploy.zip.02
+          cat tractorent-site.zip.00 tractorent-site.zip.01 tractorent-site.zip.02 > tractorent-site.zip
+          unzip -o tractorent-site.zip
+          rm tractorent-site.zip tractorent-site.zip.00 tractorent-site.zip.01 tractorent-site.zip.02
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Unpack tractorent-deploy.zip (finished Tractorent site)" || echo "nothing to commit"
+          git commit -m "Unpack site zip (Tractorent tractorent.online)" || echo "nothing to commit"
           git push
