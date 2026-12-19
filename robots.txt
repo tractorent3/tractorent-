@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tractorrent.netlify.app/sitemap.xml
+Sitemap: https://tractorent.online/sitemap.xml
