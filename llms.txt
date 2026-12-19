@@ -4,7 +4,7 @@
 
 ## About
 
-- Website: https://tractorrent.netlify.app/
+- Website: https://tractorent.online/
 - Service: tractor rental (premium and standard models) with online booking
 - Catalogue: 42 tractors from brands including John Deere, Fendt, Kubota, New Holland, Case IH, Massey Ferguson, Claas, Deutz-Fahr, Zetor, Steyr and Valtra
 - Prices: 100-430 euros per day depending on the model, shown per day on each tractor's listing (fixed daily rate, not per hour)
@@ -27,5 +27,5 @@
 
 Tractor rental guides in 14 languages are published on the blog, covering topics such as choosing tractor horsepower, rental prices in Spain and Europe, documents needed, fuel consumption, delivery, attachments, and inspection checklists.
 
-- Blog feed: https://tractorrent.netlify.app/feed.json
-- Sitemap: https://tractorrent.netlify.app/sitemap.xml
+- Blog feed: https://tractorent.online/feed.json
+- Sitemap: https://tractorent.online/sitemap.xml
