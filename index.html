@@ -41,7 +41,7 @@
       "@id": "https://tractorent.online/#localbusiness",
       "name": "TractoRent",
       "legalName": "TRACTORENT SL",
-      "description": "Online tractor rental: premium and standard tractors from 100 to 430 euros per day, bookable directly online. Self-drive or with a driver (+25%). We deliver to your farm and collect at the end of the rental, in 2-4 days in Europe and 5-7 days in Asia. Transport is calculated by distance at rates slightly below market prices and confirmed in your quote before payment.",
+      "description": "Online tractor rental: premium and standard tractors from 100 to 430 euros per day, bookable directly online. Self-drive or with a driver (+25%). We deliver to your farm and collect at the end of the rental, in 2-4 days in Europe and 5-7 days in Asia. Delivery and collection anywhere in Europe cost a flat €1,000 in total, confirmed in your quote before payment. In Asia, delivery and collection cost a flat €1,500 in total.",
       "url": "https://tractorent.online/",
       "priceRange": "100-430 EUR per day",
       "email": "contactractorent@gmail.com",
@@ -65,7 +65,7 @@
           "name": "How much is the deposit, and when do I pay?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The deposit is 30% of the total rental price. You pay it by bank transfer after sending your request — we email you the bank details. Your booking is confirmed once the deposit is received."
+            "text": "The deposit is 30% of the rental price, plus the full delivery and collection fee (€1,000 in Europe, €1,500 in Asia), which is paid in full and is not subject to any percentage. You pay by bank transfer after sending your request — we email you the bank details. Your booking is confirmed once this payment is received."
           }
         },
         {
@@ -89,7 +89,7 @@
           "name": "How is the tractor delivered?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We deliver the tractor to your farm and collect it at the end of the rental. Delivery in 2-4 days in Europe and 5-7 days in Asia. Transport (delivery and collection) is calculated by distance at rates slightly below market prices and confirmed in your quote before payment — no hidden fees."
+            "text": "We deliver the tractor to your farm and collect it at the end of the rental. Delivery in 2-4 days in Europe and 5-7 days in Asia. Delivery and collection anywhere in Europe cost a flat €1,000 in total, confirmed in your quote before payment — no hidden fees. In Asia, delivery and collection cost a flat €1,500 in total."
           }
         },
         {
@@ -3254,7 +3254,7 @@ const TRANSLATIONS = {
     "hu": "Katalógus megtekintése"
   },
   "hero_trust": {
-    "en": "Prices incl. VAT · 30% deposit · No payment needed to send your request · We deliver to your farm · Transport priced slightly below market rates, calculated by distance and confirmed in your quote",
+    "en": "Prices incl. VAT · 30% deposit · No payment needed to send your request · We deliver to your farm · Delivery and collection: flat €1,000 anywhere in Europe, €1,500 in Asia, confirmed in your quote",
     "ru": "Цены с НДС · Залог 30% · Для отправки запроса оплата не нужна · Доставка за 2-4 дня по Европе · за 5-7 дней по Азии",
     "de": "Preise inkl. MwSt. · 30 % Anzahlung · Keine Zahlung für Ihre Anfrage nötig · Lieferung in 2-4 Tagen in Europa · in 5-7 Tagen in Asien",
     "fr": "Prix TTC · Acompte de 30 % · Aucun paiement pour envoyer votre demande · Livraison en 2-4 jours en Europe · en 5-7 jours en Asie",
@@ -3410,7 +3410,7 @@ const TRANSLATIONS = {
     "es": "¿Cuánto es el anticipo y cuándo pago?"
   },
   "faq_a1": {
-    "en": "The deposit is 30% of the total rental price. You pay it by bank transfer after sending your request — we email you the bank details. Your booking is confirmed once the deposit is received.",
+    "en": "The deposit is 30% of the rental price, plus the full delivery and collection fee (€1,000 in Europe, €1,500 in Asia), which is paid in full and is not subject to any percentage. You pay by bank transfer after sending your request — we email you the bank details. Your booking is confirmed once this payment is received.",
     "ru": "Залог составляет 30% от общей стоимости аренды. Вы платите банковским переводом после отправки запроса — реквизиты мы пришлём по email. Бронирование подтверждается после получения залога.",
     "de": "Die Anzahlung beträgt 30 % des Gesamtmietpreises. Sie zahlen per Banküberweisung nach Ihrer Anfrage — die Bankdaten senden wir per E-Mail. Ihre Buchung ist bestätigt, sobald die Anzahlung eingegangen ist.",
     "fr": "L'acompte est de 30 % du prix total de location. Vous le payez par virement après l'envoi de votre demande — nous vous envoyons les coordonnées bancaires par e-mail. Votre réservation est confirmée dès réception de l'acompte.",
@@ -3488,7 +3488,7 @@ const TRANSLATIONS = {
     "es": "¿Cómo se entrega el tractor?"
   },
   "faq_a4": {
-    "en": "We deliver the tractor to your farm and collect it at the end of the rental. Delivery in 2-4 days in Europe and 5-7 days in Asia. Transport (delivery and collection) is calculated by distance at rates slightly below market prices and confirmed in your quote before payment — no hidden fees.",
+    "en": "We deliver the tractor to your farm and collect it at the end of the rental. Delivery in 2-4 days in Europe and 5-7 days in Asia. Delivery and collection anywhere in Europe cost a flat €1,000 in total, confirmed in your quote before payment — no hidden fees. In Asia, delivery and collection cost a flat €1,500 in total.",
     "ru": "Трактор предоставляется в исправном состоянии. Доставка или получение согласовываются с нашей командой по email после вашего запроса. Доставка за 2-4 дня по Европе и за 5-7 дней по Азии.",
     "de": "Der Traktor wird in gutem, betriebsbereitem Zustand bereitgestellt. Lieferung oder Abholung werden nach Ihrer Anfrage per E-Mail mit unserem Team abgestimmt. Lieferung in 2-4 Tagen in Europa und in 5-7 Tagen in Asien.",
     "fr": "Le tracteur est fourni en bon état de fonctionnement. La livraison ou la récupération est confirmée avec notre équipe par e-mail après votre demande. Livraison en 2-4 jours en Europe et en 5-7 jours en Asie.",
@@ -5531,11 +5531,19 @@ function App() {
     if (!selectedTractor) return 0;
     return selectedTractor.pricePerDay * getEffectiveDays();
   };
-  const calculateTotal = () => {
+  // Frais de livraison aller-retour forfaitaires (décision So, 20 déc. 2026) : Europe 1 000 €, Asie 1 500 €, ajoutés au total.
+  const deliveryFee = () => {
+    const c = (bookingData.country || '').toLowerCase();
+    const asia = ['china','india','japan','korea','vietnam','thailand','indonesia','malaysia','philippines','pakistan','bangladesh','kazakhstan','uzbekistan','turkmenistan','kyrgyzstan','tajikistan','mongolia','nepal','sri lanka','myanmar','cambodia','laos','singapore','taiwan','hong kong','iran','iraq','saudi','qatar','kuwait','oman','yemen','jordan','lebanon','israel','palestine','syria','afghanistan','bhutan','brunei','maldives','emirates','uae','turkey','türkiye','azerbaijan','georgia','armenia'];
+    return asia.some(a => c.includes(a)) ? 1500 : 1000;
+  };
+  const calculateRentalTotal = () => {
     const base = calculateBaseTotal();
     return bookingData.driver === 'with' ? Math.round(base * 1.25) : base;
   };
-  const driverSupplement = () => calculateTotal() - calculateBaseTotal();
+  const calculateTotal = () => calculateRentalTotal() + deliveryFee();
+  const driverSupplement = () => calculateRentalTotal() - calculateBaseTotal();
+  const amountDueNow = () => Math.round(calculateRentalTotal() * 0.3) + deliveryFee();
   const openBookingModal = t => {
     setSelectedTractor(t);
     setBookingData({ name: '', email: '', phone: '', days: 1, durationUnit: 'days', startDate: '', address: '', country: '', driver: 'without' });
@@ -5599,7 +5607,7 @@ function App() {
     const totalPrice = calculateTotal();
     const durationLabel = daysNum + ' day(s)' + (bookingData.durationUnit === 'months' ? ' (' + bookingData.days + ' month(s))' : bookingData.durationUnit === 'weeks' ? ' (' + bookingData.days + ' week(s))' : '');
     const driverLabel = bookingData.driver === 'with' ? 'With driver (+25% supplement included)' : 'Without driver';
-    const messageToAdmin = 'Hello, I would like to book the tractor ' + selectedTractor.name + ' (Model: ' + selectedTractor.model + '). Period: ' + durationLabel + ' from ' + bookingData.startDate + '. Driver: ' + driverLabel + '. Amount: ' + totalPrice + ' €. Please send the IBAN for payment. Name: ' + bookingData.name + ', Email: ' + bookingData.email + ', Phone: ' + bookingData.phone + '.';
+    const messageToAdmin = 'Hello, I would like to book the tractor ' + selectedTractor.name + ' (Model: ' + selectedTractor.model + '). Period: ' + durationLabel + ' from ' + bookingData.startDate + '. Driver: ' + driverLabel + '. Delivery and collection: ' + deliveryFee() + ' €. Total amount: ' + totalPrice + ' €. Please send the IBAN for payment. Name: ' + bookingData.name + ', Email: ' + bookingData.email + ', Phone: ' + bookingData.phone + '.';
     const resData = {
       tractorName: selectedTractor.name,
       model: selectedTractor.model,
@@ -5895,7 +5903,7 @@ function App() {
     end.setDate(end.getDate() + (parseInt(reservation.duration, 10) || 1) - 1);
     const totalPrice = Number(reservation.totalPrice) || 0;
     const depositPct = settings.depositPercentage || 30;
-    const deposit = Math.round(totalPrice * depositPct / 100);
+    const _asiaC = ['china','india','japan','korea','vietnam','thailand','indonesia','malaysia','philippines','pakistan','bangladesh','kazakhstan','uzbekistan','mongolia','iran','iraq','saudi','qatar','kuwait','oman','jordan','lebanon','israel','syria','afghanistan','emirates','uae','turkey','türkiye','azerbaijan','georgia','armenia']; const _delivery = _asiaC.some(a => (reservation.clientCountry || '').toLowerCase().includes(a)) ? 1500 : 1000; const deposit = Math.round(Math.max(totalPrice - _delivery, 0) * depositPct / 100);
     const now = new Date();
     return {
       signingDate: now.toLocaleDateString('en-GB', {
@@ -8843,7 +8851,14 @@ function App() {
       flexDirection: 'column',
       gap: '6px'
     }
-  }, bookingData.driver === 'with' && /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      fontSize: '13px',
+      opacity: 0.85
+    }
+  }, /*#__PURE__*/React.createElement("span", null, "Delivery and collection"), /*#__PURE__*/React.createElement("span", null, "+", deliveryFee(), " €")), bookingData.driver === 'with' && /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
       justifyContent: 'space-between',
@@ -8856,7 +8871,14 @@ function App() {
       justifyContent: 'space-between',
       fontWeight: 700
     }
-  }, /*#__PURE__*/React.createElement("span", null, tt('total_label')), /*#__PURE__*/React.createElement("span", null, calculateTotal(), " €"))), /*#__PURE__*/React.createElement("button", {
+  }, /*#__PURE__*/React.createElement("span", null, tt('total_label')), /*#__PURE__*/React.createElement("span", null, calculateTotal(), " €")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      fontSize: '13px',
+      opacity: 0.85
+    }
+  }, /*#__PURE__*/React.createElement("span", null, "To confirm (30% of rental + full delivery fee)"), /*#__PURE__*/React.createElement("span", null, amountDueNow(), " €"))), /*#__PURE__*/React.createElement("button", {
     type: "submit",
     disabled: isCheckingAvailability,
     style: {
