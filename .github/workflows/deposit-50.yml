@@ -1,0 +1,33 @@
+name: Deposit 50 update (temporary)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tractorent-deposit-50.zip'
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack deposit update and self-delete
+        run: |
+          unzip -l tractorent-deposit-50.zip
+          unzip -o tractorent-deposit-50.zip
+          test -f index.html
+          test -f llms.txt
+          test -f feed.json
+          test -d countries
+          grep -q '50%' index.html
+          grep -q '50%' llms.txt
+          rm tractorent-deposit-50.zip
+          rm .github/workflows/deposit-50.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Booking deposit 50% + full delivery fee'
+          git push origin HEAD:main
