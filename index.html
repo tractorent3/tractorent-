@@ -4365,14 +4365,25 @@ function ChatWidget({
     setChatInput('');
     setIsAiLoading(true);
 
-    // Passe 2 (B16) : plus d'appel API avec clé — le chat répond en mode démo.
+    const q = userMessage.content.toLowerCase();
+    const brain = [
+      [/deliver|transport|livraison|liefer|dostaw|достав|livrare|doprava|száll|entrega|consegna/, "We always deliver and collect the tractor for you. Delivery and collection: flat \u20ac500 anywhere in Europe, \u20ac1,000 in Asia, paid in full when you confirm your booking. Delivery time: 2-4 days in Europe, 5-7 days in Asia."],
+      [/driver|chauffeur|fahrer|kierowc|водій|șofer|řidič|sofőr|conductor|autista/, "You can rent with or without a driver. With driver adds 25% to the daily rate. Without driver is the standard option."],
+      [/price|cost|prix|preis|cena|ціна|preț|ár|precio|prezzo|tarif/, "Our tractors rent from \u20ac100 to \u20ac430 per day, depending on the model. Delivery is a flat \u20ac500 in Europe (\u20ac1,000 in Asia). Open any tractor to see its exact daily price and book online."],
+      [/pay|deposit|acompte|zahlung|płatno|оплат|plată|platba|fizet|pago|pagamento|confirm/, "To confirm your booking you pay 30% of the rental price plus the full delivery fee. We send you the payment details by email after your booking request."],
+      [/cancel|annul|storn|anul|скасув|zruš|lemond|anular|annull/, "You can cancel free of charge within 24 hours of your booking request, by email to contactractorent@gmail.com. After 24 hours, cancellation is no longer possible."],
+      [/book|rent|reserve|réserv|mieten|wynaj|оренд|închir|pronáj|bérl|alquil|nolegg/, "Booking is easy: choose your tractor, pick your dates, with or without driver, and send your request. We deliver to your address. Start from the catalogue on this page."],
+      [/contact|email|phone|téléphone|telefon|kontakt/, "You can reach us at contactractorent@gmail.com. We reply by email."],
+      [/where|europe|asia|pays|country|land|kraj|країн|țară|země|ország|país|paese/, "We deliver tractors across Europe and Asia. Delivery: flat \u20ac500 in Europe (2-4 days), \u20ac1,000 in Asia (5-7 days)."],
+      [/available|disponible|verfügbar|dostęp|наявн|disponibil|dostupn|elérhet|disponible/, "Yes, tractors are available for your dates. Choose your model and dates in the booking form and we will confirm by email."],
+      [/hello|hi|bonjour|hallo|cześć|привіт|salut|ahoj|szia|hola|ciao/, "Hello! I can help with tractor rental prices, delivery, driver option and booking. What do you need?"]
+    ];
+    let answer = "I can help with prices, delivery (\u20ac500 Europe / \u20ac1,000 Asia), the driver option (+25%), payment and booking. For anything else, email us at contactractorent@gmail.com.";
+    for (const [re, txt] of brain) { if (re.test(q)) { answer = txt; break; } }
     setTimeout(() => {
-      setChatMessages(prev => [...prev, {
-        role: 'assistant',
-        content: tt('chat_notConfigured')
-      }]);
+      setChatMessages(prev => [...prev, { role: 'assistant', content: answer }]);
       setIsAiLoading(false);
-    }, 1200);
+    }, 800);
   };
   return /*#__PURE__*/React.createElement("div", {
     style: {
