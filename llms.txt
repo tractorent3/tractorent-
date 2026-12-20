@@ -29,3 +29,36 @@ Tractor rental guides in 14 languages are published on the blog, covering topics
 
 - Blog feed: https://tractorent.online/feed.json
 - Sitemap: https://tractorent.online/sitemap.xml
+
+## Countries
+
+Tractor rental pages for all 27 European Union countries, each in the local language, delivery and collection flat €500, driver +25%, from €100/day:
+
+- [All countries](https://tractorent.online/countries/)
+- [Tractor rental in Austria](https://tractorent.online/countries/austria/)
+- [Tractor rental in Belgium](https://tractorent.online/countries/belgium/)
+- [Tractor rental in Bulgaria](https://tractorent.online/countries/bulgaria/)
+- [Tractor rental in Croatia](https://tractorent.online/countries/croatia/)
+- [Tractor rental in Cyprus](https://tractorent.online/countries/cyprus/)
+- [Tractor rental in Czechia](https://tractorent.online/countries/czechia/)
+- [Tractor rental in Denmark](https://tractorent.online/countries/denmark/)
+- [Tractor rental in Estonia](https://tractorent.online/countries/estonia/)
+- [Tractor rental in Finland](https://tractorent.online/countries/finland/)
+- [Tractor rental in France](https://tractorent.online/countries/france/)
+- [Tractor rental in Germany](https://tractorent.online/countries/germany/)
+- [Tractor rental in Greece](https://tractorent.online/countries/greece/)
+- [Tractor rental in Hungary](https://tractorent.online/countries/hungary/)
+- [Tractor rental in Ireland](https://tractorent.online/countries/ireland/)
+- [Tractor rental in Italy](https://tractorent.online/countries/italy/)
+- [Tractor rental in Latvia](https://tractorent.online/countries/latvia/)
+- [Tractor rental in Lithuania](https://tractorent.online/countries/lithuania/)
+- [Tractor rental in Luxembourg](https://tractorent.online/countries/luxembourg/)
+- [Tractor rental in Malta](https://tractorent.online/countries/malta/)
+- [Tractor rental in Netherlands](https://tractorent.online/countries/netherlands/)
+- [Tractor rental in Poland](https://tractorent.online/countries/poland/)
+- [Tractor rental in Portugal](https://tractorent.online/countries/portugal/)
+- [Tractor rental in Romania](https://tractorent.online/countries/romania/)
+- [Tractor rental in Slovakia](https://tractorent.online/countries/slovakia/)
+- [Tractor rental in Slovenia](https://tractorent.online/countries/slovenia/)
+- [Tractor rental in Spain](https://tractorent.online/countries/spain/)
+- [Tractor rental in Sweden](https://tractorent.online/countries/sweden/)
