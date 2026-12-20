@@ -20,7 +20,7 @@
 1. Choose a tractor in the catalogue and select rental dates.
 2. The site confirms availability for the requested dates.
 3. The customer submits the booking request with their details, choosing self-drive or the driver option (+25%).
-4. Payment instructions are sent by email; the booking is confirmed once the deposit is received.
+4. Payment instructions are sent by email; the booking is confirmed once the deposit (50% of the rental price plus the full delivery fee) is received; the remaining balance is paid afterwards.
 5. The customer receives a payment receipt and can download the rental contract.
 
 ## Guides
