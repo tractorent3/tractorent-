@@ -4638,7 +4638,7 @@ function App() {
   // Supabase valide, le panneau Admin n'affiche que le formulaire de connexion.
   const [isAdminMode, setIsAdminMode] = React.useState(() => {
     try {
-      return sessionStorage.getItem('tractorrent_admin_mode') === '1';
+      return false; // admin séparé : jamais visible sur le site public
     } catch (e) {
       return false;
     }
@@ -4658,7 +4658,7 @@ function App() {
         sessionStorage.setItem('tractorrent_admin_unlocked', '1');
         return true;
       }
-      return sessionStorage.getItem('tractorrent_admin_unlocked') === '1';
+      return false; // admin séparé
     } catch (e) {
       return false;
     }
