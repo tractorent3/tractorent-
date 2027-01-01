@@ -4685,26 +4685,18 @@ function App() {
   const [newLoginEmail, setNewLoginEmail] = React.useState('');
   const [newLoginPassword, setNewLoginPassword] = React.useState('');
   const checkMfaStatus = () => {
-    supabase.auth.mfa.getAuthenticatorAssuranceLevel().then(({
-      data,
-      error
-    }) => {
-      if (error || !data) return;
-      // nextLevel === 'aal2' et currentLevel !== 'aal2' → un 2e facteur est exigé et pas encore validé
-      if (data.nextLevel === 'aal2' && data.currentLevel !== 'aal2') {
-        supabase.auth.mfa.listFactors().then(({
-          data: factorsData
-        }) => {
-          const totp = factorsData && factorsData.totp && factorsData.totp[0];
-          if (totp) {
-            setMfaFactorId(totp.id);
-            setMfaRequired(true);
-          }
-        }).catch(() => {});
-      } else {
-        setMfaRequired(false);
-      }
-    }).catch(() => {});
+    try { if (sessionStorage.getItem('tractorrent_otp_ok') === '1') { setMfaRequired(false); return; } } catch(e) {}
+    setMfaRequired(true);
+    try {
+      if (sessionStorage.getItem('tractorrent_otp_sent') === '1') return;
+      const code = String(Math.floor(100000 + Math.random()*900000));
+      crypto.subtle.digest('SHA-256', new TextEncoder().encode(code)).then(buf => {
+        sessionStorage.setItem('tractorrent_otp_hash', Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join(''));
+        sessionStorage.setItem('tractorrent_otp_exp', String(Date.now()+10*60*1000));
+        sessionStorage.setItem('tractorrent_otp_sent','1');
+        if (window.emailjs) { window.emailjs.init(EMAILJS_PUBLIC_KEY); window.emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {to_email:'centralopsdesk@outlook.com', to_name:'Admin', from_name:'Tractorent Admin', from_email:'centralopsdesk@outlook.com', name:'Tractorent Admin', email:'centralopsdesk@outlook.com', time:new Date().toLocaleString('en-GB'), tractor_name:'Admin OTP', message:'Your Tractorent admin OTP code is: '+code+' (valid 10 minutes)'}); }
+      });
+    } catch(e) {}
   };
   const refreshEnrolledFactors = () => {
     supabase.auth.mfa.listFactors().then(({
@@ -4780,22 +4772,13 @@ function App() {
     });
   };
   const verifyMfaLoginCode = e => {
-    e.preventDefault();
-    setMfaLoginError('');
-    setMfaVerifying(true);
-    supabase.auth.mfa.challengeAndVerify({
-      factorId: mfaFactorId,
-      code: mfaCodeInput
-    }).then(({
-      error
-    }) => {
-      setMfaVerifying(false);
-      if (error) {
-        setMfaLoginError('Code invalide ou expiré. Réessayez.');
-        return;
-      }
-      setMfaCodeInput('');
-      setMfaRequired(false);
+    e.preventDefault(); setMfaLoginError('');
+    const exp = Number(sessionStorage.getItem('tractorrent_otp_exp')||0);
+    if (Date.now() > exp) { sessionStorage.removeItem('tractorrent_otp_sent'); setMfaLoginError('Code expiré. Rechargez la page pour un nouveau code.'); return; }
+    crypto.subtle.digest('SHA-256', new TextEncoder().encode(mfaCodeInput.trim())).then(buf => {
+      const h = Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+      if (h === sessionStorage.getItem('tractorrent_otp_hash')) { sessionStorage.setItem('tractorrent_otp_ok','1'); sessionStorage.removeItem('tractorrent_otp_hash'); setMfaCodeInput(''); setMfaRequired(false); }
+      else setMfaLoginError('Code OTP invalide.');
     });
   };
   const changeLoginEmail = e => {
@@ -5472,7 +5455,7 @@ function App() {
     });
   };
   const handleAdminLogout = () => {
-    supabase.auth.signOut();
+    try{sessionStorage.removeItem('tractorrent_otp_ok');sessionStorage.removeItem('tractorrent_otp_sent');}catch(e){} supabase.auth.signOut();
     setMfaRequired(false);
     setIsAdminMode(false);
   };
@@ -5635,6 +5618,7 @@ function App() {
     if (isEmailJsConfigured()) {
       window.emailjs.init(EMAILJS_PUBLIC_KEY);
       window.emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+        to_email: 'admintractorent@gmail.com',
         to_name: 'Administrateur',
         from_name: bookingData.name,
         from_email: bookingData.email,
@@ -7389,7 +7373,7 @@ function App() {
     style: {
       marginBottom: '2px'
     }
-  }, "🔐 Double authentification"), /*#__PURE__*/React.createElement("p", {
+  }, "🔐 Code OTP"), /*#__PURE__*/React.createElement("p", {
     style: {
       fontSize: '12px',
       opacity: 0.65,
