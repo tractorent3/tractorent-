@@ -4654,7 +4654,7 @@ function App() {
   // de sécurité — l'accès aux données reste protégé par la connexion Supabase (email + mot de passe).
   const [adminAccessUnlocked, setAdminAccessUnlocked] = React.useState(() => {
     try {
-      if (new URLSearchParams(window.location.search).get('admin') === '1') {
+      if (false) {
         sessionStorage.setItem('tractorrent_admin_unlocked', '1');
         return true;
       }
